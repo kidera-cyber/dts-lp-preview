@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>【社内レビュー用 v1 叩き台】dTS｜運送を任せる。現場の動きが、データになる。｜株式会社PAL</title>
+<meta name="description" content="株式会社PALが配送ルートの運営を担いながら、日々の運行実績を蓄積・整理。見えていなかった配送コストや稼働状況を可視化し、継続的な運用改善につなげます。">
+<meta property="og:title" content="dTS｜運送を任せる。現場の動きが、データになる。｜株式会社PAL">
+<meta property="og:description" content="株式会社PALが配送ルートの運営を担いながら、日々の運行実績を蓄積・整理。見えていなかった配送コストや稼働状況を可視化し、継続的な運用改善につなげます。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","serviceType":"物流業務委託・運行データ蓄積支援","name":"dTS（deliveryTransportService）","provider":{"@type":"Organization","name":"株式会社PAL","url":"https://www.pal-style.co.jp/"},"description":"株式会社PALが配送ルートの運営を担いながら、日々の運行実績を蓄積・整理。見えていなかった配送コストや稼働状況を可視化し、継続的な運用改善につなげます。","areaServed":"JP"}
+</script>
+<style>
+  :root{
+    --navy:#0F172A; --navy-2:#1E3A5F; --navy-deep:#071627;
+    --text:#334155; --text-mute:#64748B; --text-sub:#475569;
+    --bg:#FFFFFF; --bg-soft:#F8FAFC; --bg-blue:#EEF6FF;
+    --border:#E2E8F0; --border-blue:#C7DCFA;
+    --red:#D71920; --red-dark:#C2151D; --red-soft:#FEE2E2;
+    --shadow-sm:0 2px 6px rgba(15,23,42,.05);
+    --shadow-md:0 6px 18px rgba(15,23,42,.08);
+    --shadow-lg:0 12px 32px rgba(15,23,42,.12);
+    --shadow-cta:0 8px 24px rgba(215,25,32,.30);
+    --font-jp:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --font-en:"Inter","Noto Sans JP",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;font-family:var(--font-jp);color:var(--text);line-height:1.75;font-size:16px;background:var(--bg);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4,h5,h6{margin:0;line-height:1.4;color:var(--navy);font-weight:800}
+  p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+
+  /* Preview banner */
+  #previewBanner{position:sticky;top:0;z-index:9999;background:linear-gradient(90deg,#F59E0B,#EA580C);color:#fff;text-align:center;font-weight:800;padding:8px 14px;font-size:13px;letter-spacing:.04em}
+
+  /* Header */
+  .site-header{position:sticky;top:34px;z-index:9000;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);height:68px;display:flex;align-items:center}
+  .site-header__inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--navy);font-size:17px;letter-spacing:.02em}
+  .brand__mark{width:32px;height:32px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-en);font-weight:900;font-size:13px;letter-spacing:.02em}
+  .brand small{display:block;font-size:11px;color:var(--text-mute);font-weight:600;letter-spacing:.06em;margin-top:1px}
+  .nav{display:flex;gap:4px;align-items:center}
+  .nav a{padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--text);border-radius:6px;transition:all .2s}
+  .nav a:hover{background:var(--bg-soft);color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 20px;border-radius:8px;font-weight:800;text-decoration:none;transition:all .25s ease;font-size:14px;line-height:1;white-space:nowrap;cursor:pointer;border:0}
+  .btn--red{background:var(--red);color:#fff!important;box-shadow:var(--shadow-cta)}
+  .btn--red:hover{background:var(--red-dark);transform:translateY(-1px);box-shadow:0 12px 30px rgba(215,25,32,.42)}
+  .btn--ghost{background:transparent;color:var(--navy);border:1.5px solid var(--border-blue)}
+  .btn--ghost:hover{background:var(--bg-blue);border-color:var(--navy)}
+  .btn--lg{padding:16px 32px;font-size:16px}
+  .menu-toggle{display:none;background:none;border:0;width:36px;height:36px;flex-direction:column;justify-content:center;gap:5px;cursor:pointer}
+  .menu-toggle span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px}
+
+  /* Utility */
+  .container{max-width:1120px;margin:0 auto;padding:0 24px}
+  .section{padding:88px 0}
+  .section--soft{background:var(--bg-soft)}
+  .section--blue{background:var(--bg-blue)}
+  .section--navy{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#E2E8F0}
+  .section--navy h2,.section--navy h3,.section--navy h4{color:#fff}
+  .section__eyebrow{display:inline-block;font-family:var(--font-en);font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--red);background:#FEF2F2;border:1px solid #FECACA;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  .section--navy .section__eyebrow{color:#FCA5A5;background:rgba(252,165,165,.08);border-color:rgba(252,165,165,.4)}
+  .section__title{font-size:clamp(24px,3.2vw,36px);margin:0 0 16px;letter-spacing:-.01em}
+  .section__lead{color:var(--text);font-size:15.5px;line-height:1.9;max-width:820px;margin:0 auto 32px}
+  .section--navy .section__lead{color:#CBD5E1}
+  .section__head{text-align:center;margin-bottom:48px;max-width:820px;margin-left:auto;margin-right:auto}
+
+  /* HERO */
+  .hero{background:linear-gradient(160deg,#071627 0%,#0F2A4A 60%,#12345E 100%);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(215,25,32,.10),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;bottom:-120px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(56,189,248,.10),transparent 65%);pointer-events:none}
+  .hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:52px;align-items:center;max-width:1200px;margin:0 auto;padding:0 24px}
+  .hero__eyebrow{display:inline-block;padding:5px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#7DD3FC;margin-bottom:20px}
+  .hero__eyebrow strong{color:#fff}
+  .hero__title{color:#fff;font-size:clamp(30px,4.5vw,52px);line-height:1.35;letter-spacing:-.01em;margin:0 0 20px;font-weight:900}
+  .hero__title em{color:#7DD3FC;font-style:normal}
+  .hero__sub{color:#E2E8F0;font-size:16.5px;line-height:1.9;margin:0 0 14px}
+  .hero__note{color:#94A3B8;font-size:13.5px;line-height:1.85;margin:0 0 28px}
+  .hero__badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .hero__badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(167,243,208,.10);border:1px solid rgba(167,243,208,.4);border-radius:999px;font-size:12.5px;font-weight:700;color:#A7F3D0}
+  .hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero__cta .btn--ghost{background:rgba(255,255,255,.06);color:#fff!important;border-color:rgba(255,255,255,.3)}
+  .hero__cta .btn--ghost:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6)}
+
+  /* HERO figure */
+  .hero__fig{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.30)}
+  .hero__fig-title{font-size:11px;letter-spacing:.14em;color:#7DD3FC;font-weight:800;margin-bottom:16px;text-align:center;font-family:var(--font-en)}
+  .fig-flow{display:grid;gap:14px}
+  .fig-node{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;color:#fff}
+  .fig-node__icon{width:38px;height:38px;border-radius:10px;background:rgba(125,211,252,.15);color:#7DD3FC;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .fig-node__label{font-weight:800;font-size:14px}
+  .fig-node__sub{font-size:12px;color:#94A3B8;margin-top:2px}
+  .fig-arrow{text-align:center;color:#7DD3FC;font-weight:900;font-size:16px;line-height:1}
+  .fig-loop{margin-top:14px;padding:10px 14px;background:linear-gradient(90deg,var(--red),var(--red-dark));color:#fff;border-radius:999px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.06em;box-shadow:0 6px 18px rgba(215,25,32,.32)}
+
+  /* Issues (S2) */
+  .issues-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .issue{background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:12px;padding:22px 20px;transition:all .2s;box-shadow:var(--shadow-sm)}
+  .issue:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .issue__no{font-family:var(--font-en);font-size:11px;font-weight:800;color:var(--red);letter-spacing:.1em;margin-bottom:8px}
+  .issue__q{color:var(--navy);font-size:14px;font-weight:800;line-height:1.65;margin:0}
+  .issues-conclusion{margin:40px auto 0;max-width:820px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:24px 28px;border-radius:14px;text-align:center;box-shadow:var(--shadow-lg)}
+  .issues-conclusion p{font-size:15px;line-height:1.85;color:#fff}
+  .issues-conclusion strong{color:#7DD3FC}
+
+  /* About (S3) */
+  .about-copy{max-width:860px;margin:0 auto}
+  .about-copy p{font-size:15.5px;line-height:1.95;margin-bottom:16px}
+  .about-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 8px}
+  .about-chip{background:#fff;border:1.5px solid var(--red);color:var(--red);padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px}
+  .about-chip__x{color:var(--text-mute);font-weight:600;font-size:13px;padding:8px 4px}
+
+  /* Flow (S4) */
+  .flow-title-bar{text-align:center;margin-bottom:32px;padding:14px 24px;background:linear-gradient(90deg,var(--red),var(--red-dark));color:#fff;border-radius:12px;font-weight:800;font-size:15.5px;max-width:820px;margin-left:auto;margin-right:auto}
+  .flow-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative}
+  .flow-step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 16px;box-shadow:var(--shadow-sm);position:relative;text-align:center;display:flex;flex-direction:column}
+  .flow-step__num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-family:var(--font-en);font-weight:900;font-size:12px;padding:5px 14px;border-radius:999px;letter-spacing:.06em;box-shadow:0 4px 12px rgba(15,23,42,.28)}
+  .flow-step__icon{font-size:28px;line-height:1;margin:12px 0 8px}
+  .flow-step__title{font-size:14px;font-weight:800;color:var(--navy);margin:0 0 6px;line-height:1.5}
+  .flow-step__desc{font-size:11.5px;color:var(--text-mute);line-height:1.65;margin:0}
+  .flow-loop-band{margin-top:26px;padding:14px 22px;background:linear-gradient(90deg,var(--red) 0%,#F97316 50%,var(--red) 100%);color:#fff;border-radius:999px;text-align:center;font-weight:800;font-size:14px;letter-spacing:.06em;box-shadow:0 10px 24px rgba(215,25,32,.30)}
+  .flow-loop-band::before{content:"⟵ ";opacity:.9}
+  .flow-loop-band::after{content:" ⟶";opacity:.9}
+
+  /* Data (S5) */
+  .data-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .data-chip{background:#fff;border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:8px;padding:14px 14px;font-size:13.5px;font-weight:700;color:var(--navy);text-align:center;transition:all .2s;box-shadow:var(--shadow-sm)}
+  .data-chip:hover{border-left-color:var(--red);transform:translateY(-1px)}
+  .data-note{margin-top:20px;padding:14px 20px;background:var(--bg-soft);border-left:3px solid var(--navy);border-radius:6px;color:var(--text-mute);font-size:13px;line-height:1.75}
+
+  /* Benefits (S6) */
+  .benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .benefit-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;box-shadow:var(--shadow-sm);position:relative;transition:all .25s}
+  .benefit-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .benefit-card__no{font-family:var(--font-en);font-size:28px;font-weight:900;color:var(--red);line-height:1;margin-bottom:12px}
+  .benefit-card__title{font-size:18px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.5}
+  .benefit-card__body{font-size:14.5px;color:var(--text);line-height:1.85;margin:0}
+
+  /* Improvements (S7) */
+  .improv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .improv{background:#fff;border:1px solid var(--border);border-top:3px solid #14B8A6;border-radius:10px;padding:16px 18px;font-size:13.5px;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:8px;line-height:1.55}
+  .improv::before{content:"✓";color:#14B8A6;font-weight:900;font-size:16px;flex-shrink:0}
+  .improv-note{margin-top:18px;padding:12px 16px;font-size:12.5px;color:var(--text-mute);text-align:center}
+
+  /* Scope (S8) */
+  .scope-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:16px;align-items:stretch;max-width:1120px;margin:0 auto}
+  .scope-col{background:#fff;border:1px solid var(--border);border-top:4px solid var(--navy);border-radius:14px;padding:26px 22px;box-shadow:var(--shadow-sm)}
+  .scope-col--data{border-top-color:#14B8A6}
+  .scope-col--improve{border-top-color:var(--red)}
+  .scope-col h3{font-size:16.5px;font-weight:800;color:var(--navy);margin:0 0 14px;text-align:center}
+  .scope-col ul{display:grid;gap:8px}
+  .scope-col li{padding:6px 0 6px 20px;position:relative;font-size:13.5px;color:var(--text);line-height:1.65}
+  .scope-col li::before{content:"●";position:absolute;left:0;top:6px;color:var(--navy);font-size:9px}
+  .scope-col--data li::before{color:#14B8A6}
+  .scope-col--improve li::before{color:var(--red)}
+  .scope-arrow{display:flex;align-items:center;color:var(--text-mute);font-size:22px;font-weight:900}
+  .scope-note{margin-top:22px;text-align:center;font-size:13px;color:var(--text-mute)}
+
+  /* Steps (S9) */
+  .steps-list{max-width:900px;margin:0 auto;display:grid;gap:12px}
+  .step-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow-sm)}
+  .step-item__no{flex-shrink:0;width:44px;height:44px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-weight:900;font-size:16px}
+  .step-item__label{font-weight:800;color:var(--navy);font-size:15.5px;line-height:1.55}
+  .steps-note{margin-top:24px;padding:16px 22px;background:var(--bg-blue);border:1px solid var(--border-blue);border-radius:10px;text-align:center;font-size:13.5px;color:var(--navy);font-weight:600}
+
+  /* Case (S10) */
+  .case-card{max-width:1000px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;padding:36px 32px;box-shadow:var(--shadow-md)}
+  .case-badge{display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #FBBF24;padding:4px 12px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:14px}
+  .case-title{font-size:20px;font-weight:800;color:var(--navy);margin:0 0 24px;line-height:1.55}
+  .case-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:16px;align-items:stretch}
+  .case-col{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:18px 18px}
+  .case-col--before{border-left:4px solid #EF4444}
+  .case-col--support{border-left:4px solid var(--navy)}
+  .case-col--after{border-left:4px solid #14B8A6}
+  .case-col h4{font-size:12px;font-weight:800;color:var(--text-mute);letter-spacing:.08em;margin:0 0 10px}
+  .case-col ul{display:grid;gap:6px}
+  .case-col li{padding-left:16px;position:relative;font-size:13px;color:var(--text);line-height:1.65}
+  .case-col li::before{content:"•";position:absolute;left:0;color:var(--text-mute)}
+  .case-arrow{display:flex;align-items:center;color:var(--text-mute);font-size:20px;font-weight:900}
+
+  /* Mid CTA */
+  .mid-cta{background:linear-gradient(90deg,var(--navy),var(--navy-2));color:#fff;padding:48px 0;text-align:center}
+  .mid-cta h3{color:#fff;font-size:22px;margin:0 0 12px;font-weight:800}
+  .mid-cta p{color:#CBD5E1;font-size:15px;margin:0 0 24px}
+
+  /* FAQ */
+  .faq-list{max-width:900px;margin:0 auto;display:grid;gap:10px}
+  .faq{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .faq summary{padding:18px 22px;font-weight:800;color:var(--navy);cursor:pointer;font-size:14.5px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";color:var(--red);font-weight:900;font-size:18px;transition:transform .2s}
+  .faq[open] summary::after{content:"−"}
+  .faq[open] summary{border-bottom:1px solid var(--border)}
+  .faq__body{padding:16px 22px 20px;color:var(--text);font-size:14px;line-height:1.9}
+  .faq__body small{display:block;margin-top:8px;color:var(--text-mute);font-size:12px}
+
+  /* Final CTA */
+  .final-cta{background:linear-gradient(160deg,#071627,#12345E);color:#fff;padding:88px 0;text-align:center}
+  .final-cta h2{color:#fff;font-size:clamp(24px,3.2vw,34px);margin:0 0 18px;line-height:1.5}
+  .final-cta__body{color:#CBD5E1;font-size:15.5px;line-height:1.9;max-width:720px;margin:0 auto 30px}
+  .final-cta__checks{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px;color:#A7F3D0;font-size:13px;font-weight:700}
+  .final-cta__checks span::before{content:"✔ ";color:#34D399}
+
+  /* Footer */
+  .footer{background:#071627;color:#94A3B8;padding:36px 0;text-align:center;font-size:13px}
+  .footer a{color:#7DD3FC;text-decoration:underline}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .site-header__inner{gap:12px}
+    .nav a{font-size:12.5px;padding:8px 8px}
+    .hero__inner{grid-template-columns:1fr;gap:40px}
+    .issues-grid{grid-template-columns:repeat(2,1fr)}
+    .flow-grid{grid-template-columns:repeat(3,1fr);row-gap:26px}
+    .data-grid{grid-template-columns:repeat(3,1fr)}
+    .benefits-grid{grid-template-columns:1fr}
+    .improv-grid{grid-template-columns:repeat(2,1fr)}
+    .scope-grid,.case-grid{grid-template-columns:1fr}
+    .scope-arrow,.case-arrow{transform:rotate(90deg);justify-content:center;padding:4px 0}
+  }
+  @media (max-width:768px){
+    .section{padding:64px 0}
+    .nav{display:none}
+    .menu-toggle{display:flex}
+    .flow-grid{grid-template-columns:repeat(2,1fr)}
+    .data-grid{grid-template-columns:repeat(2,1fr)}
+    .hero{padding:60px 0 72px}
+    .hero__badges{gap:6px}
+    .hero__cta{flex-direction:column}
+    .hero__cta .btn{width:100%}
+    .flow-loop-band{font-size:12.5px;padding:12px 18px}
+    .case-card{padding:24px 20px}
+    .final-cta{padding:64px 0}
+  }
+  @media (max-width:480px){
+    .container{padding:0 16px}
+    .hero__inner{padding:0 16px;gap:32px}
+    .issues-grid{grid-template-columns:1fr}
+    .flow-grid{grid-template-columns:1fr}
+    .data-grid{grid-template-columns:1fr}
+    .improv-grid{grid-template-columns:1fr}
+    .site-header__inner{padding:0 16px}
+    .brand small{display:none}
+  }
+
+  /* Mobile nav */
+  .mobile-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.98);z-index:9998;padding:80px 24px 24px;overflow-y:auto}
+  .mobile-nav.open{display:block}
+  .mobile-nav a{display:block;padding:14px 8px;color:#fff;font-weight:700;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}
+  .mobile-nav .btn{margin-top:24px;width:100%}
+</style>
+</head>
+<body>
+
+<!-- Preview banner -->
+<div id="previewBanner">🛠 v1 叩き台（社内レビュー用）／ noindex ／ 本番URLではありません</div>
+
+<!-- Header -->
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a class="brand" href="#hero">
+      <span class="brand__mark">dTS</span>
+      <span>dTS<small>by 株式会社PAL</small></span>
+    </a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#issues">課題</a>
+      <a href="#about">dTSとは</a>
+      <a href="#flow">仕組み</a>
+      <a href="#benefits">メリット</a>
+      <a href="#scope">対応範囲</a>
+      <a href="#case">事例</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contact" class="btn btn--red">配送ルートについて相談する</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="モバイルナビ">
+  <a href="#issues">課題</a>
+  <a href="#about">dTSとは</a>
+  <a href="#flow">仕組み</a>
+  <a href="#benefits">メリット</a>
+  <a href="#scope">対応範囲</a>
+  <a href="#case">事例</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact" class="btn btn--red">配送ルートについて相談する</a>
+</nav>
+
+<!-- S1 HERO -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <div>
+      <span class="hero__eyebrow">株式会社 PAL の <strong>dTS</strong> ／ 運行データ蓄積 × 継続改善</span>
+      <h1 class="hero__title" id="hero-title">運送を任せる。<br><em>現場の動きが、データになる。</em></h1>
+      <p class="hero__sub">株式会社PALが配送ルートの運営を担いながら、<br>日々の運行実績を蓄積・整理。見えていなかった配送コストや稼働状況を可視化し、継続的な運用改善につなげます。</p>
+      <p class="hero__note">システムを導入するだけでは、物流は変わりません。<br>PALは、実際の運送とデータ活用を一体で支援します。</p>
+      <div class="hero__badges">
+        <span class="hero__badge">株式会社 PAL</span>
+        <span class="hero__badge">一部ルートから相談可</span>
+        <span class="hero__badge">現運送会社との併存 OK</span>
+      </div>
+      <div class="hero__cta">
+        <a href="#contact" class="btn btn--red btn--lg">配送ルートについて相談する</a>
+        <a href="#about" class="btn btn--ghost btn--lg">dTS の考え方を見る</a>
+      </div>
+    </div>
+    <aside class="hero__fig" aria-label="dTS の循環図">
+      <p class="hero__fig-title">HOW dTS WORKS</p>
+      <div class="fig-flow">
+        <div class="fig-node"><span class="fig-node__icon">🏢</span><div><div class="fig-node__label">荷主企業</div><div class="fig-node__sub">配送ルートを委託</div></div></div>
+        <div class="fig-arrow">▼</div>
+        <div class="fig-node"><span class="fig-node__icon">🚚</span><div><div class="fig-node__label">PAL が運送を実行</div><div class="fig-node__sub">配送・積み降ろし・進捗管理</div></div></div>
+        <div class="fig-arrow">▼</div>
+        <div class="fig-node"><span class="fig-node__icon">📊</span><div><div class="fig-node__label">データを整理・可視化</div><div class="fig-node__sub">走行・待機・稼働状況</div></div></div>
+        <div class="fig-arrow">▼</div>
+        <div class="fig-node"><span class="fig-node__icon">🔧</span><div><div class="fig-node__label">PAL と荷主で改善</div><div class="fig-node__sub">ルート・配車・運用ルール</div></div></div>
+      </div>
+      <div class="fig-loop">運送・データ蓄積・改善を継続的に繰り返す</div>
+    </aside>
+  </div>
+</section>
+
+<!-- S2 ISSUES -->
+<section class="section section--soft" id="issues">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">ISSUES</span>
+      <h2 class="section__title">その配送コスト、実態まで把握できていますか？</h2>
+      <p class="section__lead">請求金額は把握していても、運行実態が見えていない――そんな荷主企業が増えています。<br>データを集めるための業務を新たに増やすだけでは、現場に定着しません。</p>
+    </div>
+    <div class="issues-grid">
+      <div class="issue"><div class="issue__no">01</div><p class="issue__q">請求金額は分かるが、運行実態が分からない</p></div>
+      <div class="issue"><div class="issue__no">02</div><p class="issue__q">どのルートに時間がかかっているか分からない</p></div>
+      <div class="issue"><div class="issue__no">03</div><p class="issue__q">待機・積み降ろし時間を把握できていない</p></div>
+      <div class="issue"><div class="issue__no">04</div><p class="issue__q">車両台数が適正か判断できない</p></div>
+      <div class="issue"><div class="issue__no">05</div><p class="issue__q">配車が担当者の経験に依存している</p></div>
+      <div class="issue"><div class="issue__no">06</div><p class="issue__q">運送会社ごとに実績の管理方法が異なる</p></div>
+      <div class="issue"><div class="issue__no">07</div><p class="issue__q">データ収集を始めても、入力が定着しない</p></div>
+      <div class="issue"><div class="issue__no">08</div><p class="issue__q">数字は集まっても、改善につながらない</p></div>
+    </div>
+    <div class="issues-conclusion">
+      <p>配送の改善には、まず現場の実態を正しく知る必要があります。<br>けれど、データ収集のために業務を増やしても、現場に定着しません。<br><strong>「運送を実際に担う相手」が、そのままデータを整えていく。</strong>それが dTS の考え方です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- S3 ABOUT dTS -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">ABOUT dTS</span>
+      <h2 class="section__title">運送とデータ化を、別々に考えない。</h2>
+    </div>
+    <div class="about-copy">
+      <p>dTS は、単体の運行管理システムではありません。</p>
+      <p>PAL が荷主企業の <strong>配送ルート・運送業務を担いながら</strong>、日々の運行情報を蓄積し、配送の実態を見えるようにしていくサービスです。</p>
+      <p>運送を行う過程で得られる実績を整理するため、<strong>荷主側がデータ収集のためだけに新しい業務を増やす必要はありません。</strong>蓄積した実績をもとに、配送ルート・車両台数・作業時間・待機時間・配車方法などの改善につなげます。</p>
+      <div class="about-chips">
+        <span class="about-chip">運送実行</span>
+        <span class="about-chip__x">×</span>
+        <span class="about-chip">データ蓄積</span>
+        <span class="about-chip__x">×</span>
+        <span class="about-chip">継続改善</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S4 FLOW -->
+<section class="section section--blue" id="flow">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">HOW IT WORKS</span>
+      <h2 class="section__title">運送を任せることで、<br>改善に使えるデータが蓄積されます。</h2>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-step__num">STEP 1</div>
+        <div class="flow-step__icon">📝</div>
+        <div class="flow-step__title">配送ルートをPALにお任せ</div>
+        <p class="flow-step__desc">既存ルートの引き継ぎや、一部ルートからの委託について相談します。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">STEP 2</div>
+        <div class="flow-step__icon">🚚</div>
+        <div class="flow-step__title">PALが日々の運送を実行</div>
+        <p class="flow-step__desc">実際の配送業務を行いながら、運行状況や作業実績を記録します。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">STEP 3</div>
+        <div class="flow-step__icon">📊</div>
+        <div class="flow-step__title">運行実績をデータ化</div>
+        <p class="flow-step__desc">走行・待機・積み降ろし・配送件数・遅延などの実績を蓄積・整理。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">STEP 4</div>
+        <div class="flow-step__icon">🔍</div>
+        <div class="flow-step__title">配送の実態を可視化</div>
+        <p class="flow-step__desc">ルート別・車両別・ドライバー別などの状況を確認できる状態に。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">STEP 5</div>
+        <div class="flow-step__icon">🔧</div>
+        <div class="flow-step__title">改善案を実行</div>
+        <p class="flow-step__desc">ルート・配車・台数・時間帯・運用ルールなどを見直します。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step__num">STEP 6</div>
+        <div class="flow-step__icon">🔁</div>
+        <div class="flow-step__title">運送を続けながら継続改善</div>
+        <p class="flow-step__desc">改善後もデータを蓄積し、変化や新たな課題を確認します。</p>
+      </div>
+    </div>
+    <div class="flow-loop-band">運送・データ蓄積・改善を継続的に繰り返す</div>
+  </div>
+</section>
+
+<!-- S5 DATA -->
+<section class="section" id="data">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">DATA POINTS</span>
+      <h2 class="section__title">日々の配送から、<br>改善に必要な実績を蓄積。</h2>
+      <p class="section__lead">案件や運用条件に応じて、アプリ・端末・既存データ・運行記録などを組み合わせ、必要な実績を蓄積・整理します。</p>
+    </div>
+    <div class="data-grid">
+      <div class="data-chip">配送日</div>
+      <div class="data-chip">配送先</div>
+      <div class="data-chip">配送件数</div>
+      <div class="data-chip">出発・到着時刻</div>
+      <div class="data-chip">走行時間</div>
+      <div class="data-chip">走行距離</div>
+      <div class="data-chip">待機時間</div>
+      <div class="data-chip">積み降ろし時間</div>
+      <div class="data-chip">休憩時間</div>
+      <div class="data-chip">遅延状況</div>
+      <div class="data-chip">車両稼働時間</div>
+      <div class="data-chip">ルート別実績</div>
+      <div class="data-chip">ドライバー別実績</div>
+      <div class="data-chip">配送完了状況</div>
+      <div class="data-chip">イレギュラー発生状況</div>
+    </div>
+    <p class="data-note">※ 取得方法は案件ごとに設計します。全てを自動取得するわけではなく、既存の運行記録や日報も活用できます。</p>
+  </div>
+</section>
+
+<!-- S6 BENEFITS -->
+<section class="section section--soft" id="benefits">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">WHY PAL</span>
+      <h2 class="section__title">データを集めるだけで終わらない。<br>運送の実行まで担うPALだから、改善を現場に反映できます。</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-card__no">01</div>
+        <h3 class="benefit-card__title">荷主側の入力負担を抑えられる</h3>
+        <p class="benefit-card__body">データ収集を目的とした業務を新たに増やすのではなく、日々の配送業務の中で実績を蓄積します。</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card__no">02</div>
+        <h3 class="benefit-card__title">現場の実態に沿ったデータが得られる</h3>
+        <p class="benefit-card__body">計画値や請求情報だけでなく、実際の走行時間・待機時間・作業時間などを把握できます。</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card__no">03</div>
+        <h3 class="benefit-card__title">分析結果を運行に反映できる</h3>
+        <p class="benefit-card__body">PALが実際の配送運営に関わるため、分析結果をルート・配車・運用ルールの見直しにつなげられます。</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card__no">04</div>
+        <h3 class="benefit-card__title">継続的に改善できる</h3>
+        <p class="benefit-card__body">一度だけの診断ではなく、運送を続けることで実績が蓄積され、改善前後の変化も確認できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mid CTA 1 -->
+<section class="mid-cta">
+  <div class="container">
+    <h3>1ルートから、現場の見える化を始められます。</h3>
+    <p>まずは現在の配送状況をお聞かせください。</p>
+    <a href="#contact" class="btn btn--red btn--lg">配送ルートについて相談する</a>
+  </div>
+</section>
+
+<!-- S7 IMPROVEMENTS -->
+<section class="section" id="improvements">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">IMPROVEMENTS</span>
+      <h2 class="section__title">蓄積したデータを、配送の見直しに活用。</h2>
+      <p class="section__lead">案件により内容は異なりますが、以下のようなテーマで見直しに取り組めます。</p>
+    </div>
+    <div class="improv-grid">
+      <div class="improv">配送ルートの見直し</div>
+      <div class="improv">車両台数の適正化</div>
+      <div class="improv">配車計画の見直し</div>
+      <div class="improv">待機時間の削減</div>
+      <div class="improv">積み降ろし工程の改善</div>
+      <div class="improv">配送時間帯の見直し</div>
+      <div class="improv">ドライバーの稼働平準化</div>
+      <div class="improv">運送会社ごとの実績比較</div>
+      <div class="improv">配送コスト構造の把握</div>
+      <div class="improv">運行実績の報告業務効率化</div>
+      <div class="improv">物流管理者向けの管理データ整備</div>
+      <div class="improv">法令対応に必要な実績把握</div>
+    </div>
+    <p class="improv-note">※ 改善内容・効果は案件ごとに異なります。「必ずコストが下がる」等の断定はしません。</p>
+  </div>
+</section>
+
+<!-- S8 SCOPE -->
+<section class="section section--blue" id="scope">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">SCOPE</span>
+      <h2 class="section__title">運送だけでも、データ化だけでもない。<br>配送運営全体を支援します。</h2>
+    </div>
+    <div class="scope-grid">
+      <div class="scope-col">
+        <h3>① 運送の実行</h3>
+        <ul>
+          <li>配送ルートの運営</li>
+          <li>車両・ドライバーの手配</li>
+          <li>配送進捗の管理</li>
+          <li>イレギュラー対応</li>
+          <li>協力会社との連携</li>
+        </ul>
+      </div>
+      <div class="scope-arrow">→</div>
+      <div class="scope-col scope-col--data">
+        <h3>② データの蓄積・可視化</h3>
+        <ul>
+          <li>運行実績の取得</li>
+          <li>実績データの整理</li>
+          <li>ルート別・車両別の集計</li>
+          <li>配送状況の可視化</li>
+          <li>レポート作成</li>
+        </ul>
+      </div>
+      <div class="scope-arrow">→</div>
+      <div class="scope-col scope-col--improve">
+        <h3>③ 継続的な改善</h3>
+        <ul>
+          <li>ボトルネックの特定</li>
+          <li>配送ルートの再設計</li>
+          <li>車両台数の見直し</li>
+          <li>運用ルールの調整</li>
+          <li>改善後の効果確認</li>
+        </ul>
+      </div>
+    </div>
+    <p class="scope-note">別々のサービスではなく、ひとつの流れとして提供します。</p>
+  </div>
+</section>
+
+<!-- S9 STEPS -->
+<section class="section" id="steps">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">HOW TO START</span>
+      <h2 class="section__title">まずは、現在の配送状況をお聞かせください。</h2>
+    </div>
+    <div class="steps-list">
+      <div class="step-item"><div class="step-item__no">1</div><p class="step-item__label">お問い合わせ・ヒアリング</p></div>
+      <div class="step-item"><div class="step-item__no">2</div><p class="step-item__label">現在の配送ルート・運営状況を確認</p></div>
+      <div class="step-item"><div class="step-item__no">3</div><p class="step-item__label">対象ルートと運用方法を設計</p></div>
+      <div class="step-item"><div class="step-item__no">4</div><p class="step-item__label">一部ルートまたは特定拠点から開始</p></div>
+      <div class="step-item"><div class="step-item__no">5</div><p class="step-item__label">配送実績を蓄積・可視化</p></div>
+      <div class="step-item"><div class="step-item__no">6</div><p class="step-item__label">改善案の検討・実行</p></div>
+      <div class="step-item"><div class="step-item__no">7</div><p class="step-item__label">対象範囲を段階的に拡大</p></div>
+    </div>
+    <p class="steps-note">全ルート一括切替ではなく、<strong>1ルートからのスモールスタート</strong>が可能です。</p>
+  </div>
+</section>
+
+<!-- S10 CASE -->
+<section class="section section--soft" id="case">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">CASE STUDY</span>
+      <h2 class="section__title">複数ルートの運行実績を可視化し、<br>配車と車両台数を見直し</h2>
+    </div>
+    <div class="case-card">
+      <span class="case-badge">※ 掲載可否を個別確認中の仮置き事例</span>
+      <h3 class="case-title">実際の運送を担いながら、共通データで議論できる状態を構築</h3>
+      <div class="case-grid">
+        <div class="case-col case-col--before">
+          <h4>BEFORE / 導入前の状態</h4>
+          <ul>
+            <li>配車が担当者の経験に依存</li>
+            <li>実績が複数の資料に分散</li>
+            <li>ルート別の拘束時間が不明</li>
+            <li>車両台数が適正か判断できない</li>
+          </ul>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-col case-col--support">
+          <h4>SUPPORT / PALの支援</h4>
+          <ul>
+            <li>配送ルートの運営</li>
+            <li>運行実績のデータ化</li>
+            <li>車両別・ルート別の稼働状況を整理</li>
+            <li>シミュレーションと現場調整を実施</li>
+          </ul>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-col case-col--after">
+          <h4>AFTER / 導入後の状態</h4>
+          <ul>
+            <li>配送実態を共通データで確認できる状態</li>
+            <li>配車計画を継続的に見直せる</li>
+            <li>車両台数・拘束時間の改善余地を把握</li>
+            <li>荷主・PAL・協力会社が同じ情報をもとに協議</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mid CTA 2 -->
+<section class="mid-cta">
+  <div class="container">
+    <h3>導入検討前の段階でも、ご相談いただけます。</h3>
+    <p>「まずは話を聞いてみたい」という段階からお気軽にどうぞ。</p>
+    <a href="#contact" class="btn btn--red btn--lg">配送ルートについて相談する</a>
+  </div>
+</section>
+
+<!-- S11 FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__eyebrow">FAQ</span>
+      <h2 class="section__title">よくあるご質問</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq"><summary>現在利用している運送会社があっても相談できますか？</summary><div class="faq__body">はい。現行の運送会社を維持したまま、一部ルートからPALに切り替えるご相談も承ります。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>一部の配送ルートだけ依頼できますか？</summary><div class="faq__body">はい。1ルート・1拠点・特定曜日・繁忙期のみなど、範囲を絞ってのご依頼も対応しています。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>新しいシステムを導入する必要がありますか？</summary><div class="faq__body">荷主側で新規システムの導入・運用は原則不要です。運行に応じて必要な範囲で、アプリや端末をPAL側でご用意します。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>荷主側でデータを入力する必要はありますか？</summary><div class="faq__body">基本的には不要です。運送業務の中でPAL側が実績を記録・整理します。ただし、既存の管理台帳等がある場合はご共有いただくとよりスムーズです。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>既存の運行データや配送実績も活用できますか？</summary><div class="faq__body">はい。過去の運行記録・請求データ・配送日報などがあれば、それらを含めて整理・分析に活用します。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>配送ルートの見直しだけ依頼できますか？</summary><div class="faq__body">可能です。ルート設計の助言・シミュレーションのみのご相談から始めることもできます。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>複数の拠点や運送会社をまとめて管理できますか？</summary><div class="faq__body">拠点・運送会社ごとにフォーマットや取得方法が異なることが多いため、案件ごとに整理方法を設計します。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>どのようなデータを取得できますか？</summary><div class="faq__body">走行時間、待機時間、積み降ろし時間、配送件数、遅延状況、車両稼働状況などです。取得方法・取得可能な粒度は案件により異なります。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>データを取得した後、改善まで支援してもらえますか？</summary><div class="faq__body">はい。データ蓄積後、ルート・配車・車両台数・運用ルール等の見直しについて、実際の運送を担いながら反映していきます。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>導入までどれくらいかかりますか？</summary><div class="faq__body">対象ルートの規模・引き継ぎ内容によります。一部ルートの試験導入であれば数週間〜、規模により数ヶ月ほどの準備期間をいただくケースもあります。<small>※ 案件により内容は異なります。</small></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- S12 FINAL CTA -->
+<section class="final-cta" id="contact">
+  <div class="container">
+    <h2>まずは、1ルートから。<br>運送とデータ化を、一緒に始めませんか。</h2>
+    <p class="final-cta__body">現在の配送ルート、車両台数、運送コスト、管理方法などをお聞かせください。<br>PALが運送業務を担いながら、どのような実績を蓄積し、どのような改善につなげられるかを整理します。</p>
+    <a href="mailto:info@pal-style.co.jp?subject=dTS%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%9B%B8%E8%AB%87" class="btn btn--red btn--lg">配送ルートについて相談する</a>
+    <div class="final-cta__checks">
+      <span>一部ルートから相談可能</span>
+      <span>現在の運送会社がある場合も相談可能</span>
+      <span>導入検討前の段階でも相談可能</span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>© 株式会社PAL / dTS （deliveryTransportService） ／ <a href="https://www.pal-style.co.jp/" target="_blank" rel="noopener">https://www.pal-style.co.jp/</a></p>
+    <p style="margin-top:8px;font-size:11.5px;color:#64748B">※ 本ページは社内レビュー用の v1 叩き台です。実績数値・企業名は掲載可否を確認中のため、仮置きです。</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  (function(){
+    var btn = document.getElementById('menuToggle');
+    var nav = document.getElementById('mobileNav');
+    if(btn && nav){
+      btn.addEventListener('click', function(){
+        nav.classList.toggle('open');
+        document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+      });
+      nav.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          nav.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
