@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>【社内レビュー用 v1 叩き台】dTS｜運送を任せる。現場の動きが、データになる。｜株式会社PAL</title>
-<meta name="description" content="株式会社PALが配送ルートの運営を担いながら、日々の運行実績を蓄積・整理。見えていなかった配送コストや稼働状況を可視化し、継続的な運用改善につなげます。">
-<meta property="og:title" content="dTS｜運送を任せる。現場の動きが、データになる。｜株式会社PAL">
-<meta property="og:description" content="株式会社PALが配送ルートの運営を担いながら、日々の運行実績を蓄積・整理。見えていなかった配送コストや稼働状況を可視化し、継続的な運用改善につなげます。">
+<title>【社内レビュー用 v2 叩き台】DTS｜食品の定期配送・ルート配送なら株式会社PAL</title>
+<meta name="description" content="株式会社PALのDTSは、保冷トラックによる食品の定期配送・ルート配送を支援します。車両・ドライバーの手配から、日々の運行管理、配送実績をもとにした改善まで一貫して対応します。">
+<meta property="og:title" content="DTS｜食品配送を、車両手配から運行管理まで｜株式会社PAL">
+<meta property="og:description" content="株式会社PALのDTSは、保冷トラックによる食品の定期配送・ルート配送を支援します。車両・ドライバーの手配から、日々の運行管理、配送実績をもとにした改善まで一貫して対応します。">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","serviceType":"物流業務委託・運行データ蓄積支援","name":"dTS（deliveryTransportService）","provider":{"@type":"Organization","name":"株式会社PAL","url":"https://www.pal-style.co.jp/"},"description":"株式会社PALが配送ルートの運営を担いながら、日々の運行実績を蓄積・整理。見えていなかった配送コストや稼働状況を可視化し、継続的な運用改善につなげます。","areaServed":"JP"}
+{"@context":"https://schema.org","@type":"Service","serviceType":"食品の定期配送・ルート配送サービス","name":"DTS","provider":{"@type":"Organization","name":"株式会社PAL","url":"https://www.pal-style.co.jp/"},"description":"株式会社PALが保冷トラックによる食品の定期配送・ルート配送を支援。車両・ドライバーの手配から日々の運行管理、配送実績をもとにした改善まで一貫して対応します。","areaServed":"JP"}
 </script>
 <style>
   :root{
@@ -22,6 +22,7 @@
     --bg:#FFFFFF; --bg-soft:#F8FAFC; --bg-blue:#EEF6FF;
     --border:#E2E8F0; --border-blue:#C7DCFA;
     --red:#D71920; --red-dark:#C2151D; --red-soft:#FEE2E2;
+    --cool:#38BDF8; --cool-2:#0EA5E9;
     --shadow-sm:0 2px 6px rgba(15,23,42,.05);
     --shadow-md:0 6px 18px rgba(15,23,42,.08);
     --shadow-lg:0 12px 32px rgba(15,23,42,.12);
@@ -37,17 +38,15 @@
   p{margin:0}
   ul,ol{margin:0;padding:0;list-style:none}
 
-  /* Preview banner */
   #previewBanner{position:sticky;top:0;z-index:9999;background:linear-gradient(90deg,#F59E0B,#EA580C);color:#fff;text-align:center;font-weight:800;padding:8px 14px;font-size:13px;letter-spacing:.04em}
 
-  /* Header */
   .site-header{position:sticky;top:34px;z-index:9000;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);height:68px;display:flex;align-items:center}
   .site-header__inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
   .brand{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--navy);font-size:17px;letter-spacing:.02em}
-  .brand__mark{width:32px;height:32px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-en);font-weight:900;font-size:13px;letter-spacing:.02em}
+  .brand__mark{width:36px;height:32px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-en);font-weight:900;font-size:13px;letter-spacing:.04em}
   .brand small{display:block;font-size:11px;color:var(--text-mute);font-weight:600;letter-spacing:.06em;margin-top:1px}
-  .nav{display:flex;gap:4px;align-items:center}
-  .nav a{padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--text);border-radius:6px;transition:all .2s}
+  .nav{display:flex;gap:2px;align-items:center}
+  .nav a{padding:8px 10px;font-size:13px;font-weight:600;color:var(--text);border-radius:6px;transition:all .2s}
   .nav a:hover{background:var(--bg-soft);color:var(--navy)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 20px;border-radius:8px;font-weight:800;text-decoration:none;transition:all .25s ease;font-size:14px;line-height:1;white-space:nowrap;cursor:pointer;border:0}
   .btn--red{background:var(--red);color:#fff!important;box-shadow:var(--shadow-cta)}
@@ -58,7 +57,6 @@
   .menu-toggle{display:none;background:none;border:0;width:36px;height:36px;flex-direction:column;justify-content:center;gap:5px;cursor:pointer}
   .menu-toggle span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px}
 
-  /* Utility */
   .container{max-width:1120px;margin:0 auto;padding:0 24px}
   .section{padding:88px 0}
   .section--soft{background:var(--bg-soft)}
@@ -70,107 +68,103 @@
   .section__title{font-size:clamp(24px,3.2vw,36px);margin:0 0 16px;letter-spacing:-.01em}
   .section__lead{color:var(--text);font-size:15.5px;line-height:1.9;max-width:820px;margin:0 auto 32px}
   .section--navy .section__lead{color:#CBD5E1}
-  .section__head{text-align:center;margin-bottom:48px;max-width:820px;margin-left:auto;margin-right:auto}
+  .section__head{text-align:center;margin-bottom:48px;max-width:880px;margin-left:auto;margin-right:auto}
 
   /* HERO */
-  .hero{background:linear-gradient(160deg,#071627 0%,#0F2A4A 60%,#12345E 100%);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(215,25,32,.10),transparent 65%);pointer-events:none}
-  .hero::after{content:"";position:absolute;bottom:-120px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(56,189,248,.10),transparent 65%);pointer-events:none}
+  .hero{background:linear-gradient(160deg,#071627 0%,#0F2A4A 55%,#12345E 100%);color:#fff;padding:96px 0 88px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-100px;right:-100px;width:520px;height:520px;background:radial-gradient(circle,rgba(56,189,248,.14),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;bottom:-120px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(215,25,32,.10),transparent 65%);pointer-events:none}
   .hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:52px;align-items:center;max-width:1200px;margin:0 auto;padding:0 24px}
-  .hero__eyebrow{display:inline-block;padding:5px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#7DD3FC;margin-bottom:20px}
+  .hero__eyebrow{display:inline-block;padding:5px 14px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#7DD3FC;margin-bottom:20px}
   .hero__eyebrow strong{color:#fff}
-  .hero__title{color:#fff;font-size:clamp(30px,4.5vw,52px);line-height:1.35;letter-spacing:-.01em;margin:0 0 20px;font-weight:900}
+  .hero__title{color:#fff;font-size:clamp(30px,4.6vw,52px);line-height:1.35;letter-spacing:-.01em;margin:0 0 22px;font-weight:900}
   .hero__title em{color:#7DD3FC;font-style:normal}
   .hero__sub{color:#E2E8F0;font-size:16.5px;line-height:1.9;margin:0 0 14px}
   .hero__note{color:#94A3B8;font-size:13.5px;line-height:1.85;margin:0 0 28px}
   .hero__badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
   .hero__badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(167,243,208,.10);border:1px solid rgba(167,243,208,.4);border-radius:999px;font-size:12.5px;font-weight:700;color:#A7F3D0}
+  .hero__badge--warn{background:rgba(252,165,165,.10);border-color:rgba(252,165,165,.4);color:#FCA5A5}
   .hero__cta{display:flex;flex-wrap:wrap;gap:12px}
   .hero__cta .btn--ghost{background:rgba(255,255,255,.06);color:#fff!important;border-color:rgba(255,255,255,.3)}
   .hero__cta .btn--ghost:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6)}
 
-  /* HERO figure */
-  .hero__fig{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.30)}
-  .hero__fig-title{font-size:11px;letter-spacing:.14em;color:#7DD3FC;font-weight:800;margin-bottom:16px;text-align:center;font-family:var(--font-en)}
-  .fig-flow{display:grid;gap:14px}
-  .fig-node{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;color:#fff}
-  .fig-node__icon{width:38px;height:38px;border-radius:10px;background:rgba(125,211,252,.15);color:#7DD3FC;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-  .fig-node__label{font-weight:800;font-size:14px}
-  .fig-node__sub{font-size:12px;color:#94A3B8;margin-top:2px}
-  .fig-arrow{text-align:center;color:#7DD3FC;font-weight:900;font-size:16px;line-height:1}
-  .fig-loop{margin-top:14px;padding:10px 14px;background:linear-gradient(90deg,var(--red),var(--red-dark));color:#fff;border-radius:999px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.06em;box-shadow:0 6px 18px rgba(215,25,32,.32)}
+  /* HERO figure - truck & route */
+  .hero__fig{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:28px 26px;box-shadow:0 20px 60px rgba(0,0,0,.30)}
+  .hero__fig-title{font-size:11px;letter-spacing:.14em;color:#7DD3FC;font-weight:800;margin-bottom:18px;text-align:center;font-family:var(--font-en)}
+  .fig-scene{display:grid;grid-template-columns:1fr;gap:14px}
+  .fig-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;color:#fff}
+  .fig-row__icon{width:44px;height:44px;border-radius:12px;background:rgba(56,189,248,.18);color:#7DD3FC;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .fig-row__label{font-weight:800;font-size:14px;line-height:1.4}
+  .fig-row__sub{font-size:12px;color:#94A3B8;margin-top:2px;line-height:1.55}
+  .fig-arrow{text-align:center;color:#7DD3FC;font-weight:900;font-size:16px;line-height:1;margin:2px 0}
+  .fig-loop{margin-top:16px;padding:11px 14px;background:linear-gradient(90deg,var(--red),var(--red-dark));color:#fff;border-radius:999px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.06em;box-shadow:0 6px 18px rgba(215,25,32,.32)}
+  .fig-scene__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center}
+  .fig-scene__tag{font-size:11px;padding:3px 10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#CBD5E1;font-weight:600}
 
-  /* Issues (S2) */
-  .issues-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .issue{background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:12px;padding:22px 20px;transition:all .2s;box-shadow:var(--shadow-sm)}
+  /* Issues */
+  .issues-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .issue{background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:12px;padding:18px 16px;transition:all .2s;box-shadow:var(--shadow-sm)}
   .issue:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
   .issue__no{font-family:var(--font-en);font-size:11px;font-weight:800;color:var(--red);letter-spacing:.1em;margin-bottom:8px}
-  .issue__q{color:var(--navy);font-size:14px;font-weight:800;line-height:1.65;margin:0}
-  .issues-conclusion{margin:40px auto 0;max-width:820px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:24px 28px;border-radius:14px;text-align:center;box-shadow:var(--shadow-lg)}
+  .issue__q{color:var(--navy);font-size:13.5px;font-weight:800;line-height:1.65;margin:0}
+  .issues-conclusion{margin:36px auto 0;max-width:860px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:24px 28px;border-radius:14px;text-align:center;box-shadow:var(--shadow-lg)}
   .issues-conclusion p{font-size:15px;line-height:1.85;color:#fff}
   .issues-conclusion strong{color:#7DD3FC}
 
-  /* About (S3) */
-  .about-copy{max-width:860px;margin:0 auto}
+  /* About */
+  .about-copy{max-width:880px;margin:0 auto}
   .about-copy p{font-size:15.5px;line-height:1.95;margin-bottom:16px}
   .about-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 8px}
   .about-chip{background:#fff;border:1.5px solid var(--red);color:var(--red);padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px}
   .about-chip__x{color:var(--text-mute);font-weight:600;font-size:13px;padding:8px 4px}
 
-  /* Flow (S4) */
-  .flow-title-bar{text-align:center;margin-bottom:32px;padding:14px 24px;background:linear-gradient(90deg,var(--red),var(--red-dark));color:#fff;border-radius:12px;font-weight:800;font-size:15.5px;max-width:820px;margin-left:auto;margin-right:auto}
-  .flow-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative}
-  .flow-step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 16px;box-shadow:var(--shadow-sm);position:relative;text-align:center;display:flex;flex-direction:column}
-  .flow-step__num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-family:var(--font-en);font-weight:900;font-size:12px;padding:5px 14px;border-radius:999px;letter-spacing:.06em;box-shadow:0 4px 12px rgba(15,23,42,.28)}
-  .flow-step__icon{font-size:28px;line-height:1;margin:12px 0 8px}
-  .flow-step__title{font-size:14px;font-weight:800;color:var(--navy);margin:0 0 6px;line-height:1.5}
-  .flow-step__desc{font-size:11.5px;color:var(--text-mute);line-height:1.65;margin:0}
-  .flow-loop-band{margin-top:26px;padding:14px 22px;background:linear-gradient(90deg,var(--red) 0%,#F97316 50%,var(--red) 100%);color:#fff;border-radius:999px;text-align:center;font-weight:800;font-size:14px;letter-spacing:.06em;box-shadow:0 10px 24px rgba(215,25,32,.30)}
-  .flow-loop-band::before{content:"⟵ ";opacity:.9}
-  .flow-loop-band::after{content:" ⟶";opacity:.9}
+  /* Coverage cards (対応する食品配送) */
+  .coverage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+  .coverage{background:#fff;border:1px solid var(--border);border-top:3px solid var(--cool);border-radius:12px;padding:22px 20px;box-shadow:var(--shadow-sm);transition:all .2s}
+  .coverage:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .coverage__icon{font-size:26px;line-height:1;margin-bottom:12px}
+  .coverage__title{font-size:15.5px;font-weight:800;color:var(--navy);margin:0 0 6px;line-height:1.55}
+  .coverage__desc{font-size:13px;color:var(--text-mute);line-height:1.7;margin:0}
+  .coverage-note{padding:14px 20px;background:var(--bg-soft);border-left:3px solid var(--navy);border-radius:6px;color:var(--text);font-size:13px;line-height:1.85}
+  .coverage-note strong{color:var(--navy)}
 
-  /* Data (S5) */
-  .data-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-  .data-chip{background:#fff;border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:8px;padding:14px 14px;font-size:13.5px;font-weight:700;color:var(--navy);text-align:center;transition:all .2s;box-shadow:var(--shadow-sm)}
-  .data-chip:hover{border-left-color:var(--red);transform:translateY(-1px)}
-  .data-note{margin-top:20px;padding:14px 20px;background:var(--bg-soft);border-left:3px solid var(--navy);border-radius:6px;color:var(--text-mute);font-size:13px;line-height:1.75}
+  /* Not covered box */
+  .notcover-box{max-width:860px;margin:24px auto 0;background:#FEF3C7;border:1px solid #FBBF24;border-left:4px solid #F59E0B;border-radius:10px;padding:18px 22px}
+  .notcover-box p{font-size:13.5px;color:#78350F;font-weight:700;margin:0 0 8px;line-height:1.7}
+  .notcover-box ul{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px}
+  .notcover-box li{font-size:12.5px;color:#92400E;padding-left:16px;position:relative}
+  .notcover-box li::before{content:"要確認";position:absolute;left:-4px;top:0;background:#F59E0B;color:#fff;font-size:9px;padding:1px 6px;border-radius:3px;font-weight:900;letter-spacing:.05em;display:none}
+  .notcover-box li{padding-left:0;padding-right:6px}
+  .notcover-box li::after{content:" ※要確認";color:#B45309;font-size:11px;font-weight:600}
 
-  /* Benefits (S6) */
-  .benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .benefit-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;box-shadow:var(--shadow-sm);position:relative;transition:all .25s}
-  .benefit-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-  .benefit-card__no{font-family:var(--font-en);font-size:28px;font-weight:900;color:var(--red);line-height:1;margin-bottom:12px}
-  .benefit-card__title{font-size:18px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.5}
-  .benefit-card__body{font-size:14.5px;color:var(--text);line-height:1.85;margin:0}
+  /* Tasks (PALに任せられる業務) */
+  .tasks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .task-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;box-shadow:var(--shadow-sm)}
+  .task-card__label{display:inline-block;font-family:var(--font-en);font-size:10.5px;font-weight:800;color:var(--red);letter-spacing:.1em;background:#FEF2F2;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+  .task-card__title{font-size:17px;font-weight:800;color:var(--navy);margin:0 0 14px;line-height:1.55}
+  .task-card ul{display:grid;gap:6px}
+  .task-card li{padding:4px 0 4px 20px;position:relative;font-size:13.5px;color:var(--text);line-height:1.65}
+  .task-card li::before{content:"✓";position:absolute;left:0;top:5px;color:var(--red);font-weight:900;font-size:12px}
 
-  /* Improvements (S7) */
-  .improv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .improv{background:#fff;border:1px solid var(--border);border-top:3px solid #14B8A6;border-radius:10px;padding:16px 18px;font-size:13.5px;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:8px;line-height:1.55}
-  .improv::before{content:"✓";color:#14B8A6;font-weight:900;font-size:16px;flex-shrink:0}
-  .improv-note{margin-top:18px;padding:12px 16px;font-size:12.5px;color:var(--text-mute);text-align:center}
+  /* Strengths */
+  .strengths-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .strength-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px 28px;box-shadow:var(--shadow-sm);position:relative;transition:all .25s}
+  .strength-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .strength-card__no{font-family:var(--font-en);font-size:32px;font-weight:900;color:var(--red);line-height:1;margin-bottom:10px}
+  .strength-card__title{font-size:17px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.55}
+  .strength-card__body{font-size:14px;color:var(--text);line-height:1.85;margin:0}
 
-  /* Scope (S8) */
-  .scope-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:16px;align-items:stretch;max-width:1120px;margin:0 auto}
-  .scope-col{background:#fff;border:1px solid var(--border);border-top:4px solid var(--navy);border-radius:14px;padding:26px 22px;box-shadow:var(--shadow-sm)}
-  .scope-col--data{border-top-color:#14B8A6}
-  .scope-col--improve{border-top-color:var(--red)}
-  .scope-col h3{font-size:16.5px;font-weight:800;color:var(--navy);margin:0 0 14px;text-align:center}
-  .scope-col ul{display:grid;gap:8px}
-  .scope-col li{padding:6px 0 6px 20px;position:relative;font-size:13.5px;color:var(--text);line-height:1.65}
-  .scope-col li::before{content:"●";position:absolute;left:0;top:6px;color:var(--navy);font-size:9px}
-  .scope-col--data li::before{color:#14B8A6}
-  .scope-col--improve li::before{color:var(--red)}
-  .scope-arrow{display:flex;align-items:center;color:var(--text-mute);font-size:22px;font-weight:900}
-  .scope-note{margin-top:22px;text-align:center;font-size:13px;color:var(--text-mute)}
-
-  /* Steps (S9) */
-  .steps-list{max-width:900px;margin:0 auto;display:grid;gap:12px}
-  .step-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow-sm)}
-  .step-item__no{flex-shrink:0;width:44px;height:44px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-weight:900;font-size:16px}
-  .step-item__label{font-weight:800;color:var(--navy);font-size:15.5px;line-height:1.55}
+  /* Steps */
+  .steps-list{max-width:900px;margin:0 auto;display:grid;gap:14px}
+  .step-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;display:flex;gap:20px;box-shadow:var(--shadow-sm)}
+  .step-item__no{flex-shrink:0;width:48px;height:48px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-weight:900;font-size:14px;letter-spacing:.04em}
+  .step-item__body{flex:1}
+  .step-item__title{font-weight:800;color:var(--navy);font-size:15.5px;line-height:1.5;margin:0 0 4px}
+  .step-item__desc{font-size:13.5px;color:var(--text-mute);line-height:1.75;margin:0}
   .steps-note{margin-top:24px;padding:16px 22px;background:var(--bg-blue);border:1px solid var(--border-blue);border-radius:10px;text-align:center;font-size:13.5px;color:var(--navy);font-weight:600}
+  .steps-note strong{color:var(--red)}
 
-  /* Case (S10) */
+  /* Case */
   .case-card{max-width:1000px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;padding:36px 32px;box-shadow:var(--shadow-md)}
   .case-badge{display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #FBBF24;padding:4px 12px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:14px}
   .case-title{font-size:20px;font-weight:800;color:var(--navy);margin:0 0 24px;line-height:1.55}
@@ -187,7 +181,7 @@
 
   /* Mid CTA */
   .mid-cta{background:linear-gradient(90deg,var(--navy),var(--navy-2));color:#fff;padding:48px 0;text-align:center}
-  .mid-cta h3{color:#fff;font-size:22px;margin:0 0 12px;font-weight:800}
+  .mid-cta h3{color:#fff;font-size:22px;margin:0 0 12px;font-weight:800;line-height:1.55}
   .mid-cta p{color:#CBD5E1;font-size:15px;margin:0 0 24px}
 
   /* FAQ */
@@ -200,57 +194,54 @@
   .faq[open] summary{border-bottom:1px solid var(--border)}
   .faq__body{padding:16px 22px 20px;color:var(--text);font-size:14px;line-height:1.9}
   .faq__body small{display:block;margin-top:8px;color:var(--text-mute);font-size:12px}
+  .faq__body.warn{background:#FFFBEB;border-top:1px solid #FDE68A}
 
   /* Final CTA */
   .final-cta{background:linear-gradient(160deg,#071627,#12345E);color:#fff;padding:88px 0;text-align:center}
   .final-cta h2{color:#fff;font-size:clamp(24px,3.2vw,34px);margin:0 0 18px;line-height:1.5}
   .final-cta__body{color:#CBD5E1;font-size:15.5px;line-height:1.9;max-width:720px;margin:0 auto 30px}
-  .final-cta__checks{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px;color:#A7F3D0;font-size:13px;font-weight:700}
+  .final-cta__checks{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;margin-top:22px;color:#A7F3D0;font-size:13px;font-weight:700}
   .final-cta__checks span::before{content:"✔ ";color:#34D399}
+  .final-cta__notcover{margin-top:12px;color:#FCA5A5;font-size:12.5px;font-weight:600}
+  .final-cta__notcover::before{content:"× "}
 
   /* Footer */
   .footer{background:#071627;color:#94A3B8;padding:36px 0;text-align:center;font-size:13px}
   .footer a{color:#7DD3FC;text-decoration:underline}
 
-  /* Responsive */
   @media (max-width:1024px){
     .site-header__inner{gap:12px}
     .nav a{font-size:12.5px;padding:8px 8px}
     .hero__inner{grid-template-columns:1fr;gap:40px}
     .issues-grid{grid-template-columns:repeat(2,1fr)}
-    .flow-grid{grid-template-columns:repeat(3,1fr);row-gap:26px}
-    .data-grid{grid-template-columns:repeat(3,1fr)}
-    .benefits-grid{grid-template-columns:1fr}
-    .improv-grid{grid-template-columns:repeat(2,1fr)}
-    .scope-grid,.case-grid{grid-template-columns:1fr}
-    .scope-arrow,.case-arrow{transform:rotate(90deg);justify-content:center;padding:4px 0}
+    .coverage-grid{grid-template-columns:repeat(2,1fr)}
+    .tasks-grid{grid-template-columns:1fr}
+    .strengths-grid{grid-template-columns:1fr}
+    .case-grid{grid-template-columns:1fr}
+    .case-arrow{transform:rotate(90deg);justify-content:center;padding:4px 0}
   }
   @media (max-width:768px){
     .section{padding:64px 0}
     .nav{display:none}
     .menu-toggle{display:flex}
-    .flow-grid{grid-template-columns:repeat(2,1fr)}
-    .data-grid{grid-template-columns:repeat(2,1fr)}
+    .coverage-grid{grid-template-columns:1fr}
     .hero{padding:60px 0 72px}
     .hero__badges{gap:6px}
     .hero__cta{flex-direction:column}
     .hero__cta .btn{width:100%}
-    .flow-loop-band{font-size:12.5px;padding:12px 18px}
     .case-card{padding:24px 20px}
     .final-cta{padding:64px 0}
+    .step-item{flex-direction:row;gap:14px;padding:16px 18px}
+    .step-item__no{width:40px;height:40px;font-size:12px}
   }
   @media (max-width:480px){
     .container{padding:0 16px}
     .hero__inner{padding:0 16px;gap:32px}
     .issues-grid{grid-template-columns:1fr}
-    .flow-grid{grid-template-columns:1fr}
-    .data-grid{grid-template-columns:1fr}
-    .improv-grid{grid-template-columns:1fr}
     .site-header__inner{padding:0 16px}
     .brand small{display:none}
   }
 
-  /* Mobile nav */
   .mobile-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.98);z-index:9998;padding:80px 24px 24px;overflow-y:auto}
   .mobile-nav.open{display:block}
   .mobile-nav a{display:block;padding:14px 8px;color:#fff;font-weight:700;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}
@@ -260,71 +251,79 @@
 <body>
 
 <!-- Preview banner -->
-<div id="previewBanner">🛠 v1 叩き台（社内レビュー用）／ noindex ／ 本番URLではありません</div>
+<div id="previewBanner">🛠 v2 叩き台（社内レビュー用）／ noindex ／ 本番URLではありません</div>
 
 <!-- Header -->
 <header class="site-header" role="banner">
   <div class="site-header__inner">
     <a class="brand" href="#hero">
-      <span class="brand__mark">dTS</span>
-      <span>dTS<small>by 株式会社PAL</small></span>
+      <span class="brand__mark">DTS</span>
+      <span>DTS<small>by 株式会社PAL</small></span>
     </a>
     <nav class="nav" aria-label="メインナビゲーション">
       <a href="#issues">課題</a>
-      <a href="#about">dTSとは</a>
-      <a href="#flow">仕組み</a>
-      <a href="#benefits">メリット</a>
-      <a href="#scope">対応範囲</a>
+      <a href="#about">DTSとは</a>
+      <a href="#coverage">対応配送</a>
+      <a href="#tasks">対応業務</a>
+      <a href="#strengths">強み</a>
+      <a href="#steps">導入の流れ</a>
       <a href="#case">事例</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#contact" class="btn btn--red">配送ルートについて相談する</a>
+    <a href="#contact" class="btn btn--red">食品配送について相談する</a>
     <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
 <nav class="mobile-nav" id="mobileNav" aria-label="モバイルナビ">
-  <a href="#issues">課題</a>
-  <a href="#about">dTSとは</a>
-  <a href="#flow">仕組み</a>
-  <a href="#benefits">メリット</a>
-  <a href="#scope">対応範囲</a>
-  <a href="#case">事例</a>
+  <a href="#issues">食品配送で抱える課題</a>
+  <a href="#about">DTSとは</a>
+  <a href="#coverage">対応する食品配送</a>
+  <a href="#tasks">PALに任せられる業務</a>
+  <a href="#strengths">PALの強み</a>
+  <a href="#steps">運行開始までの流れ</a>
+  <a href="#case">導入事例</a>
   <a href="#faq">FAQ</a>
-  <a href="#contact" class="btn btn--red">配送ルートについて相談する</a>
+  <a href="#contact" class="btn btn--red">食品配送について相談する</a>
 </nav>
 
 <!-- S1 HERO -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
   <div class="hero__inner">
     <div>
-      <span class="hero__eyebrow">株式会社 PAL の <strong>dTS</strong> ／ 運行データ蓄積 × 継続改善</span>
-      <h1 class="hero__title" id="hero-title">運送を任せる。<br><em>現場の動きが、データになる。</em></h1>
-      <p class="hero__sub">株式会社PALが配送ルートの運営を担いながら、<br>日々の運行実績を蓄積・整理。見えていなかった配送コストや稼働状況を可視化し、継続的な運用改善につなげます。</p>
-      <p class="hero__note">システムを導入するだけでは、物流は変わりません。<br>PALは、実際の運送とデータ活用を一体で支援します。</p>
+      <span class="hero__eyebrow">株式会社 PAL の <strong>DTS</strong> ／ 食品配送・ルート配送を、車両手配から運行管理まで</span>
+      <h1 class="hero__title" id="hero-title">食品配送を、<br><em>安定して続けられる仕組みへ。</em></h1>
+      <p class="hero__sub">株式会社PALが、保冷トラックによる食品の定期配送・ルート配送を支援。<br>車両・ドライバーの手配から、日々の運行管理、配送実績をもとにした改善まで一貫して担います。</p>
+      <p class="hero__note">「車両を用意するだけの運送会社」ではなく、<br>食品配送の運行体制を一緒につくり、毎日の運行を安定させるパートナーです。</p>
       <div class="hero__badges">
         <span class="hero__badge">株式会社 PAL</span>
-        <span class="hero__badge">一部ルートから相談可</span>
-        <span class="hero__badge">現運送会社との併存 OK</span>
+        <span class="hero__badge">保冷トラック</span>
+        <span class="hero__badge">定期便・ルート配送</span>
+        <span class="hero__badge">一部の定期ルートから相談可</span>
+        <span class="hero__badge hero__badge--warn">スポット配送は非対応</span>
       </div>
       <div class="hero__cta">
-        <a href="#contact" class="btn btn--red btn--lg">配送ルートについて相談する</a>
-        <a href="#about" class="btn btn--ghost btn--lg">dTS の考え方を見る</a>
+        <a href="#contact" class="btn btn--red btn--lg">食品配送について相談する</a>
+        <a href="#coverage" class="btn btn--ghost btn--lg">対応できる配送内容を見る</a>
       </div>
     </div>
-    <aside class="hero__fig" aria-label="dTS の循環図">
-      <p class="hero__fig-title">HOW dTS WORKS</p>
-      <div class="fig-flow">
-        <div class="fig-node"><span class="fig-node__icon">🏢</span><div><div class="fig-node__label">荷主企業</div><div class="fig-node__sub">配送ルートを委託</div></div></div>
+    <aside class="hero__fig" aria-label="DTS の運送・運行管理の全体像">
+      <p class="hero__fig-title">HOW DTS WORKS</p>
+      <div class="fig-scene">
+        <div class="fig-row"><span class="fig-row__icon">🚚</span><div><div class="fig-row__label">保冷トラックで食品を配送</div><div class="fig-row__sub">食品センター／工場 → 店舗・拠点</div></div></div>
         <div class="fig-arrow">▼</div>
-        <div class="fig-node"><span class="fig-node__icon">🚚</span><div><div class="fig-node__label">PAL が運送を実行</div><div class="fig-node__sub">配送・積み降ろし・進捗管理</div></div></div>
+        <div class="fig-row"><span class="fig-row__icon">📋</span><div><div class="fig-row__label">日々の運行管理</div><div class="fig-row__sub">配車／進捗確認／遅延・欠車調整</div></div></div>
         <div class="fig-arrow">▼</div>
-        <div class="fig-node"><span class="fig-node__icon">📊</span><div><div class="fig-node__label">データを整理・可視化</div><div class="fig-node__sub">走行・待機・稼働状況</div></div></div>
-        <div class="fig-arrow">▼</div>
-        <div class="fig-node"><span class="fig-node__icon">🔧</span><div><div class="fig-node__label">PAL と荷主で改善</div><div class="fig-node__sub">ルート・配車・運用ルール</div></div></div>
+        <div class="fig-row"><span class="fig-row__icon">🔧</span><div><div class="fig-row__label">運行実績をもとに改善</div><div class="fig-row__sub">ルート／台数／時間帯の見直し</div></div></div>
       </div>
-      <div class="fig-loop">運送・データ蓄積・改善を継続的に繰り返す</div>
+      <div class="fig-loop">車両手配・運行管理・改善を継続的に</div>
+      <div class="fig-scene__tags">
+        <span class="fig-scene__tag">食品センター発</span>
+        <span class="fig-scene__tag">食品工場発</span>
+        <span class="fig-scene__tag">店舗納品</span>
+        <span class="fig-scene__tag">拠点間輸送</span>
+      </div>
     </aside>
   </div>
 </section>
@@ -334,152 +333,157 @@
   <div class="container">
     <div class="section__head">
       <span class="section__eyebrow">ISSUES</span>
-      <h2 class="section__title">その配送コスト、実態まで把握できていますか？</h2>
-      <p class="section__lead">請求金額は把握していても、運行実態が見えていない――そんな荷主企業が増えています。<br>データを集めるための業務を新たに増やすだけでは、現場に定着しません。</p>
+      <h2 class="section__title">食品配送のこんな課題を、<br>抱えていませんか？</h2>
+      <p class="section__lead">食品物流は、納品時間・温度管理・車両確保など、他の配送とは異なる制約が重なります。<br>「車両を用意するだけの運送会社」では、これらの課題は解決しません。</p>
     </div>
     <div class="issues-grid">
-      <div class="issue"><div class="issue__no">01</div><p class="issue__q">請求金額は分かるが、運行実態が分からない</p></div>
-      <div class="issue"><div class="issue__no">02</div><p class="issue__q">どのルートに時間がかかっているか分からない</p></div>
-      <div class="issue"><div class="issue__no">03</div><p class="issue__q">待機・積み降ろし時間を把握できていない</p></div>
-      <div class="issue"><div class="issue__no">04</div><p class="issue__q">車両台数が適正か判断できない</p></div>
-      <div class="issue"><div class="issue__no">05</div><p class="issue__q">配車が担当者の経験に依存している</p></div>
-      <div class="issue"><div class="issue__no">06</div><p class="issue__q">運送会社ごとに実績の管理方法が異なる</p></div>
-      <div class="issue"><div class="issue__no">07</div><p class="issue__q">データ収集を始めても、入力が定着しない</p></div>
-      <div class="issue"><div class="issue__no">08</div><p class="issue__q">数字は集まっても、改善につながらない</p></div>
+      <div class="issue"><div class="issue__no">01</div><p class="issue__q">食品を決められた時間までに届ける必要がある</p></div>
+      <div class="issue"><div class="issue__no">02</div><p class="issue__q">安定して保冷車両を確保できない</p></div>
+      <div class="issue"><div class="issue__no">03</div><p class="issue__q">ドライバー不足で定期ルートの維持が難しい</p></div>
+      <div class="issue"><div class="issue__no">04</div><p class="issue__q">配送先ごとに納品時間や条件が異なる</p></div>
+      <div class="issue"><div class="issue__no">05</div><p class="issue__q">遅延・欠車発生時の調整負担が大きい</p></div>
+      <div class="issue"><div class="issue__no">06</div><p class="issue__q">配車・運行管理が特定の担当者に依存している</p></div>
+      <div class="issue"><div class="issue__no">07</div><p class="issue__q">複数店舗への配送管理が複雑になっている</p></div>
+      <div class="issue"><div class="issue__no">08</div><p class="issue__q">現在の運送会社だけでは車両確保が不安</p></div>
+      <div class="issue"><div class="issue__no">09</div><p class="issue__q">配送ルートや車両台数が適正か判断できない</p></div>
+      <div class="issue"><div class="issue__no">10</div><p class="issue__q">食品配送の実績をまとめて把握できていない</p></div>
     </div>
     <div class="issues-conclusion">
-      <p>配送の改善には、まず現場の実態を正しく知る必要があります。<br>けれど、データ収集のために業務を増やしても、現場に定着しません。<br><strong>「運送を実際に担う相手」が、そのままデータを整えていく。</strong>それが dTS の考え方です。</p>
+      <p>食品配送に必要なのは、車両を用意するだけの運送会社ではありません。<br><strong>配送条件を理解し、毎日の運行を安定して管理できるパートナー</strong>です。</p>
     </div>
   </div>
 </section>
 
-<!-- S3 ABOUT dTS -->
+<!-- S3 ABOUT DTS -->
 <section class="section" id="about">
   <div class="container">
     <div class="section__head">
-      <span class="section__eyebrow">ABOUT dTS</span>
-      <h2 class="section__title">運送とデータ化を、別々に考えない。</h2>
+      <span class="section__eyebrow">ABOUT DTS</span>
+      <h2 class="section__title">食品の配送体制を、<br>設計から運行まで。</h2>
     </div>
     <div class="about-copy">
-      <p>dTS は、単体の運行管理システムではありません。</p>
-      <p>PAL が荷主企業の <strong>配送ルート・運送業務を担いながら</strong>、日々の運行情報を蓄積し、配送の実態を見えるようにしていくサービスです。</p>
-      <p>運送を行う過程で得られる実績を整理するため、<strong>荷主側がデータ収集のためだけに新しい業務を増やす必要はありません。</strong>蓄積した実績をもとに、配送ルート・車両台数・作業時間・待機時間・配車方法などの改善につなげます。</p>
+      <p>DTSは、株式会社PALが<strong>食品の定期配送・ルート配送を支援する運送サービス</strong>です。</p>
+      <p>配送先、荷量、納品時間、運行頻度などの条件を確認し、<strong>保冷トラック</strong>を使用した配送体制を設計。車両やドライバーの手配、日々の運行、配送進捗の管理、イレギュラー時の調整まで担います。</p>
+      <p>さらに、実際の配送実績を整理し、配送ルートや車両台数、作業時間などを継続的に見直していきます。</p>
       <div class="about-chips">
-        <span class="about-chip">運送実行</span>
+        <span class="about-chip">配送体制の設計</span>
         <span class="about-chip__x">×</span>
-        <span class="about-chip">データ蓄積</span>
+        <span class="about-chip">日々の運行管理</span>
         <span class="about-chip__x">×</span>
-        <span class="about-chip">継続改善</span>
+        <span class="about-chip">継続的な見直し</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- S4 FLOW -->
-<section class="section section--blue" id="flow">
+<!-- S4 COVERAGE -->
+<section class="section section--blue" id="coverage">
   <div class="container">
     <div class="section__head">
-      <span class="section__eyebrow">HOW IT WORKS</span>
-      <h2 class="section__title">運送を任せることで、<br>改善に使えるデータが蓄積されます。</h2>
+      <span class="section__eyebrow">COVERAGE</span>
+      <h2 class="section__title">対応する食品配送</h2>
+      <p class="section__lead">保冷トラックによる、食品の定期便・ルート配送が中心です。<br>一部の定期ルートからのご相談も承ります。</p>
     </div>
-    <div class="flow-grid">
-      <div class="flow-step">
-        <div class="flow-step__num">STEP 1</div>
-        <div class="flow-step__icon">📝</div>
-        <div class="flow-step__title">配送ルートをPALにお任せ</div>
-        <p class="flow-step__desc">既存ルートの引き継ぎや、一部ルートからの委託について相談します。</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-step__num">STEP 2</div>
-        <div class="flow-step__icon">🚚</div>
-        <div class="flow-step__title">PALが日々の運送を実行</div>
-        <p class="flow-step__desc">実際の配送業務を行いながら、運行状況や作業実績を記録します。</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-step__num">STEP 3</div>
-        <div class="flow-step__icon">📊</div>
-        <div class="flow-step__title">運行実績をデータ化</div>
-        <p class="flow-step__desc">走行・待機・積み降ろし・配送件数・遅延などの実績を蓄積・整理。</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-step__num">STEP 4</div>
-        <div class="flow-step__icon">🔍</div>
-        <div class="flow-step__title">配送の実態を可視化</div>
-        <p class="flow-step__desc">ルート別・車両別・ドライバー別などの状況を確認できる状態に。</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-step__num">STEP 5</div>
-        <div class="flow-step__icon">🔧</div>
-        <div class="flow-step__title">改善案を実行</div>
-        <p class="flow-step__desc">ルート・配車・台数・時間帯・運用ルールなどを見直します。</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-step__num">STEP 6</div>
-        <div class="flow-step__icon">🔁</div>
-        <div class="flow-step__title">運送を続けながら継続改善</div>
-        <p class="flow-step__desc">改善後もデータを蓄積し、変化や新たな課題を確認します。</p>
-      </div>
+    <div class="coverage-grid">
+      <div class="coverage"><div class="coverage__icon">🏭</div><h3 class="coverage__title">食品センターから店舗への配送</h3><p class="coverage__desc">複数店舗への定時ルート配送を、日々の運行体制で支援します。</p></div>
+      <div class="coverage"><div class="coverage__icon">🍱</div><h3 class="coverage__title">食品工場から物流センターへの配送</h3><p class="coverage__desc">工場発の定期便を、保冷トラックで安定運行します。</p></div>
+      <div class="coverage"><div class="coverage__icon">🚛</div><h3 class="coverage__title">物流センター間の食品輸送</h3><p class="coverage__desc">拠点間の食品輸送を、既存ルートの引き継ぎからでも対応します。</p></div>
+      <div class="coverage"><div class="coverage__icon">🗓️</div><h3 class="coverage__title">定期便・ルート配送</h3><p class="coverage__desc">曜日・時間帯が決まった定期運行を中心にご相談を承ります。</p></div>
+      <div class="coverage"><div class="coverage__icon">❄️</div><h3 class="coverage__title">温度管理が必要な商品の配送</h3><p class="coverage__desc">保冷トラックによる、温度管理を伴う食品配送に対応します。</p></div>
+      <div class="coverage"><div class="coverage__icon">🔁</div><h3 class="coverage__title">既存ルートの引き継ぎ</h3><p class="coverage__desc">現在の運送会社と併用しながら、一部ルートからの切り替えも可能です。</p></div>
     </div>
-    <div class="flow-loop-band">運送・データ蓄積・改善を継続的に繰り返す</div>
+    <p class="coverage-note"><strong>対応車両：</strong>保冷トラックを使用します。<br>温度管理の方法・対応温度帯は案件により異なります。冷凍配送についてはご相談ください（要確認）。</p>
+
+    <div class="notcover-box" role="note" aria-label="現時点で断定していない項目">
+      <p>⚠ 以下は現時点で断定していません。ご希望があれば個別に確認いたします。</p>
+      <ul>
+        <li>冷凍配送</li>
+        <li>チルド配送（温度帯の正式表現）</li>
+        <li>生鮮食品への対応</li>
+        <li>加工食品への対応</li>
+        <li>飲料配送</li>
+        <li>早朝・深夜配送</li>
+        <li>365日運行</li>
+        <li>全国対応</li>
+        <li>小口配送</li>
+        <li>長距離輸送</li>
+        <li>特殊車両</li>
+        <li>食品以外の配送</li>
+      </ul>
+    </div>
+
+    <div class="notcover-box" role="note" style="background:#FEE2E2;border-color:#EF4444;border-left-color:#DC2626;margin-top:14px">
+      <p style="color:#7F1D1D">✕ DTSでは、現時点で以下には対応していません。</p>
+      <ul style="gap:6px 14px">
+        <li style="color:#B91C1C">スポット配送</li>
+        <li style="color:#B91C1C">単発配送</li>
+        <li style="color:#B91C1C">急な配送依頼への対応</li>
+        <li style="color:#B91C1C">当日配送</li>
+        <li style="color:#B91C1C">1日だけの車両手配</li>
+        <li style="color:#B91C1C">緊急便・臨時便</li>
+      </ul>
+      <p style="color:#7F1D1D;margin-top:8px;font-size:12.5px;font-weight:600">DTSは<strong>定期便・ルート配送</strong>を中心としたサービスです。</p>
+    </div>
   </div>
 </section>
 
-<!-- S5 DATA -->
-<section class="section" id="data">
+<!-- S5 TASKS -->
+<section class="section" id="tasks">
   <div class="container">
     <div class="section__head">
-      <span class="section__eyebrow">DATA POINTS</span>
-      <h2 class="section__title">日々の配送から、<br>改善に必要な実績を蓄積。</h2>
-      <p class="section__lead">案件や運用条件に応じて、アプリ・端末・既存データ・運行記録などを組み合わせ、必要な実績を蓄積・整理します。</p>
+      <span class="section__eyebrow">SERVICES</span>
+      <h2 class="section__title">食品配送に必要な業務を、<br>まとめてお任せいただけます。</h2>
     </div>
-    <div class="data-grid">
-      <div class="data-chip">配送日</div>
-      <div class="data-chip">配送先</div>
-      <div class="data-chip">配送件数</div>
-      <div class="data-chip">出発・到着時刻</div>
-      <div class="data-chip">走行時間</div>
-      <div class="data-chip">走行距離</div>
-      <div class="data-chip">待機時間</div>
-      <div class="data-chip">積み降ろし時間</div>
-      <div class="data-chip">休憩時間</div>
-      <div class="data-chip">遅延状況</div>
-      <div class="data-chip">車両稼働時間</div>
-      <div class="data-chip">ルート別実績</div>
-      <div class="data-chip">ドライバー別実績</div>
-      <div class="data-chip">配送完了状況</div>
-      <div class="data-chip">イレギュラー発生状況</div>
-    </div>
-    <p class="data-note">※ 取得方法は案件ごとに設計します。全てを自動取得するわけではなく、既存の運行記録や日報も活用できます。</p>
-  </div>
-</section>
-
-<!-- S6 BENEFITS -->
-<section class="section section--soft" id="benefits">
-  <div class="container">
-    <div class="section__head">
-      <span class="section__eyebrow">WHY PAL</span>
-      <h2 class="section__title">データを集めるだけで終わらない。<br>運送の実行まで担うPALだから、改善を現場に反映できます。</h2>
-    </div>
-    <div class="benefits-grid">
-      <div class="benefit-card">
-        <div class="benefit-card__no">01</div>
-        <h3 class="benefit-card__title">荷主側の入力負担を抑えられる</h3>
-        <p class="benefit-card__body">データ収集を目的とした業務を新たに増やすのではなく、日々の配送業務の中で実績を蓄積します。</p>
+    <div class="tasks-grid">
+      <div class="task-card">
+        <span class="task-card__label">配送体制の設計</span>
+        <h3 class="task-card__title">配送条件を整理し、運行体制をつくる</h3>
+        <ul>
+          <li>配送条件の確認</li>
+          <li>配送先・納品時間の整理</li>
+          <li>配送ルートの設計</li>
+          <li>車両台数の検討</li>
+          <li>保冷トラックの手配</li>
+          <li>運行スケジュールの作成</li>
+        </ul>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-card__no">02</div>
-        <h3 class="benefit-card__title">現場の実態に沿ったデータが得られる</h3>
-        <p class="benefit-card__body">計画値や請求情報だけでなく、実際の走行時間・待機時間・作業時間などを把握できます。</p>
+      <div class="task-card">
+        <span class="task-card__label">日々の食品配送</span>
+        <h3 class="task-card__title">保冷トラックによる、毎日の運行</h3>
+        <ul>
+          <li>定期便の運行</li>
+          <li>ルート配送</li>
+          <li>店舗への配送</li>
+          <li>拠点間輸送</li>
+          <li>食品センター・食品工場からの出荷対応</li>
+          <li>荷積み・荷下ろし</li>
+          <li>配送完了の確認</li>
+        </ul>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-card__no">03</div>
-        <h3 class="benefit-card__title">分析結果を運行に反映できる</h3>
-        <p class="benefit-card__body">PALが実際の配送運営に関わるため、分析結果をルート・配車・運用ルールの見直しにつなげられます。</p>
+      <div class="task-card">
+        <span class="task-card__label">運行管理</span>
+        <h3 class="task-card__title">配車から遅延・欠車対応まで</h3>
+        <ul>
+          <li>配車管理</li>
+          <li>配送進捗の確認</li>
+          <li>ドライバーへの運行指示</li>
+          <li>遅延時の調整</li>
+          <li>欠車時の代替対応</li>
+          <li>配送先との連絡・調整</li>
+          <li>協力運送会社との連携</li>
+        </ul>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-card__no">04</div>
-        <h3 class="benefit-card__title">継続的に改善できる</h3>
-        <p class="benefit-card__body">一度だけの診断ではなく、運送を続けることで実績が蓄積され、改善前後の変化も確認できます。</p>
+      <div class="task-card">
+        <span class="task-card__label">運行後の見直し</span>
+        <h3 class="task-card__title">実績をもとに、次の運行に活かす</h3>
+        <ul>
+          <li>配送実績の整理</li>
+          <li>ルート別の稼働確認</li>
+          <li>車両台数の見直し</li>
+          <li>待機時間の確認</li>
+          <li>納品条件の整理</li>
+          <li>運行方法の改善</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -488,141 +492,139 @@
 <!-- Mid CTA 1 -->
 <section class="mid-cta">
   <div class="container">
-    <h3>1ルートから、現場の見える化を始められます。</h3>
-    <p>まずは現在の配送状況をお聞かせください。</p>
-    <a href="#contact" class="btn btn--red btn--lg">配送ルートについて相談する</a>
+    <h3>一部の定期ルートから、ご相談いただけます。</h3>
+    <p>現在の運送会社と併用しながらの切り替えも可能です。</p>
+    <a href="#contact" class="btn btn--red btn--lg">食品配送について相談する</a>
   </div>
 </section>
 
-<!-- S7 IMPROVEMENTS -->
-<section class="section" id="improvements">
+<!-- S6 STRENGTHS -->
+<section class="section section--soft" id="strengths">
   <div class="container">
     <div class="section__head">
-      <span class="section__eyebrow">IMPROVEMENTS</span>
-      <h2 class="section__title">蓄積したデータを、配送の見直しに活用。</h2>
-      <p class="section__lead">案件により内容は異なりますが、以下のようなテーマで見直しに取り組めます。</p>
+      <span class="section__eyebrow">WHY PAL</span>
+      <h2 class="section__title">食品配送を、毎日安定して動かすために。</h2>
     </div>
-    <div class="improv-grid">
-      <div class="improv">配送ルートの見直し</div>
-      <div class="improv">車両台数の適正化</div>
-      <div class="improv">配車計画の見直し</div>
-      <div class="improv">待機時間の削減</div>
-      <div class="improv">積み降ろし工程の改善</div>
-      <div class="improv">配送時間帯の見直し</div>
-      <div class="improv">ドライバーの稼働平準化</div>
-      <div class="improv">運送会社ごとの実績比較</div>
-      <div class="improv">配送コスト構造の把握</div>
-      <div class="improv">運行実績の報告業務効率化</div>
-      <div class="improv">物流管理者向けの管理データ整備</div>
-      <div class="improv">法令対応に必要な実績把握</div>
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <div class="strength-card__no">01</div>
+        <h3 class="strength-card__title">食品配送に合わせた運行体制</h3>
+        <p class="strength-card__body">納品時間、配送先、荷量など、食品物流特有の条件を確認したうえで配送体制を設計します。</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-card__no">02</div>
+        <h3 class="strength-card__title">保冷トラックを使用した配送</h3>
+        <p class="strength-card__body">食品配送に対応する保冷トラックを手配し、日々の定期運行を担います。温度管理の方法・対応温度帯は案件により異なります。</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-card__no">03</div>
+        <h3 class="strength-card__title">車両・ドライバーの手配から対応</h3>
+        <p class="strength-card__body">車両だけでなく、ドライバーの手配、配車、運行指示まで一貫して対応します。</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-card__no">04</div>
+        <h3 class="strength-card__title">日々の運行を管理</h3>
+        <p class="strength-card__body">配送の実行だけでなく、進捗確認、遅延対応、欠車時の調整なども行います。</p>
+      </div>
+      <div class="strength-card" style="grid-column:1/-1">
+        <div class="strength-card__no">05</div>
+        <h3 class="strength-card__title">運行実績をもとに改善</h3>
+        <p class="strength-card__body">実際の配送結果を整理し、ルート・台数・待機時間などを継続的に見直します。データはあくまで改善のための材料であり、DTSの主役は毎日の安定した運行そのものです。</p>
+      </div>
     </div>
-    <p class="improv-note">※ 改善内容・効果は案件ごとに異なります。「必ずコストが下がる」等の断定はしません。</p>
   </div>
 </section>
 
-<!-- S8 SCOPE -->
-<section class="section section--blue" id="scope">
-  <div class="container">
-    <div class="section__head">
-      <span class="section__eyebrow">SCOPE</span>
-      <h2 class="section__title">運送だけでも、データ化だけでもない。<br>配送運営全体を支援します。</h2>
-    </div>
-    <div class="scope-grid">
-      <div class="scope-col">
-        <h3>① 運送の実行</h3>
-        <ul>
-          <li>配送ルートの運営</li>
-          <li>車両・ドライバーの手配</li>
-          <li>配送進捗の管理</li>
-          <li>イレギュラー対応</li>
-          <li>協力会社との連携</li>
-        </ul>
-      </div>
-      <div class="scope-arrow">→</div>
-      <div class="scope-col scope-col--data">
-        <h3>② データの蓄積・可視化</h3>
-        <ul>
-          <li>運行実績の取得</li>
-          <li>実績データの整理</li>
-          <li>ルート別・車両別の集計</li>
-          <li>配送状況の可視化</li>
-          <li>レポート作成</li>
-        </ul>
-      </div>
-      <div class="scope-arrow">→</div>
-      <div class="scope-col scope-col--improve">
-        <h3>③ 継続的な改善</h3>
-        <ul>
-          <li>ボトルネックの特定</li>
-          <li>配送ルートの再設計</li>
-          <li>車両台数の見直し</li>
-          <li>運用ルールの調整</li>
-          <li>改善後の効果確認</li>
-        </ul>
-      </div>
-    </div>
-    <p class="scope-note">別々のサービスではなく、ひとつの流れとして提供します。</p>
-  </div>
-</section>
-
-<!-- S9 STEPS -->
+<!-- S7 STEPS -->
 <section class="section" id="steps">
   <div class="container">
     <div class="section__head">
       <span class="section__eyebrow">HOW TO START</span>
-      <h2 class="section__title">まずは、現在の配送状況をお聞かせください。</h2>
+      <h2 class="section__title">現在の食品配送を確認し、<br>安定した運行体制をつくります。</h2>
     </div>
     <div class="steps-list">
-      <div class="step-item"><div class="step-item__no">1</div><p class="step-item__label">お問い合わせ・ヒアリング</p></div>
-      <div class="step-item"><div class="step-item__no">2</div><p class="step-item__label">現在の配送ルート・運営状況を確認</p></div>
-      <div class="step-item"><div class="step-item__no">3</div><p class="step-item__label">対象ルートと運用方法を設計</p></div>
-      <div class="step-item"><div class="step-item__no">4</div><p class="step-item__label">一部ルートまたは特定拠点から開始</p></div>
-      <div class="step-item"><div class="step-item__no">5</div><p class="step-item__label">配送実績を蓄積・可視化</p></div>
-      <div class="step-item"><div class="step-item__no">6</div><p class="step-item__label">改善案の検討・実行</p></div>
-      <div class="step-item"><div class="step-item__no">7</div><p class="step-item__label">対象範囲を段階的に拡大</p></div>
+      <div class="step-item">
+        <div class="step-item__no">STEP 1</div>
+        <div class="step-item__body">
+          <p class="step-item__title">配送条件を確認</p>
+          <p class="step-item__desc">配送する食品、配送先、荷量、納品時間、運行頻度、現在の課題を確認します。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__no">STEP 2</div>
+        <div class="step-item__body">
+          <p class="step-item__title">定期運行の体制を設計</p>
+          <p class="step-item__desc">配送ルート、必要車両、ドライバー、運行スケジュールを設計します。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__no">STEP 3</div>
+        <div class="step-item__body">
+          <p class="step-item__title">保冷トラックによる運行を開始</p>
+          <p class="step-item__desc">PALが日々の配送、進捗確認、配送先対応を担います。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__no">STEP 4</div>
+        <div class="step-item__body">
+          <p class="step-item__title">運行実績を確認</p>
+          <p class="step-item__desc">走行時間、待機時間、納品状況などを整理します。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__no">STEP 5</div>
+        <div class="step-item__body">
+          <p class="step-item__title">配送体制を見直す</p>
+          <p class="step-item__desc">実績をもとに、ルート、台数、時間帯、運行方法などを改善します。</p>
+        </div>
+      </div>
     </div>
-    <p class="steps-note">全ルート一括切替ではなく、<strong>1ルートからのスモールスタート</strong>が可能です。</p>
+    <p class="steps-note">全ルート一括切替ではなく、<strong>一部の定期ルートからのスモールスタート</strong>が可能です。<br>スポット配送・単発配送には対応していません。</p>
   </div>
 </section>
 
-<!-- S10 CASE -->
+<!-- S8 CASE -->
 <section class="section section--soft" id="case">
   <div class="container">
     <div class="section__head">
       <span class="section__eyebrow">CASE STUDY</span>
-      <h2 class="section__title">複数ルートの運行実績を可視化し、<br>配車と車両台数を見直し</h2>
+      <h2 class="section__title">複数店舗への食品定期配送をPALが運営。<br>車両手配と日々の運行管理を一元化。</h2>
     </div>
     <div class="case-card">
       <span class="case-badge">※ 掲載可否を個別確認中の仮置き事例</span>
-      <h3 class="case-title">実際の運送を担いながら、共通データで議論できる状態を構築</h3>
+      <h3 class="case-title">保冷トラックによる定期配送を安定運行し、荷主側の調整負担を軽減</h3>
       <div class="case-grid">
         <div class="case-col case-col--before">
           <h4>BEFORE / 導入前の状態</h4>
           <ul>
-            <li>配車が担当者の経験に依存</li>
-            <li>実績が複数の資料に分散</li>
-            <li>ルート別の拘束時間が不明</li>
-            <li>車両台数が適正か判断できない</li>
+            <li>複数店舗への定期配送を実施</li>
+            <li>保冷車両の確保が不安定</li>
+            <li>配車調整を荷主側が実施</li>
+            <li>遅延・欠車時の対応負担が大きい</li>
+            <li>配送実績が複数の資料に分散</li>
           </ul>
         </div>
         <div class="case-arrow">→</div>
         <div class="case-col case-col--support">
-          <h4>SUPPORT / PALの支援</h4>
+          <h4>SUPPORT / PALの対応</h4>
           <ul>
-            <li>配送ルートの運営</li>
-            <li>運行実績のデータ化</li>
-            <li>車両別・ルート別の稼働状況を整理</li>
-            <li>シミュレーションと現場調整を実施</li>
+            <li>配送先と納品条件を整理</li>
+            <li>定期配送ルートを設計</li>
+            <li>保冷トラックとドライバーを手配</li>
+            <li>日々の配車・進捗を管理</li>
+            <li>遅延・欠車発生時の調整</li>
+            <li>運行実績を整理</li>
           </ul>
         </div>
         <div class="case-arrow">→</div>
         <div class="case-col case-col--after">
           <h4>AFTER / 導入後の状態</h4>
           <ul>
-            <li>配送実態を共通データで確認できる状態</li>
-            <li>配車計画を継続的に見直せる</li>
-            <li>車両台数・拘束時間の改善余地を把握</li>
-            <li>荷主・PAL・協力会社が同じ情報をもとに協議</li>
+            <li>定期配送の運行体制を安定化</li>
+            <li>荷主側の配車・調整業務を軽減</li>
+            <li>配送状況をまとめて把握</li>
+            <li>配送ルートごとの課題を確認</li>
+            <li>実績をもとに車両台数や運行方法を見直せる状態</li>
           </ul>
         </div>
       </div>
@@ -634,12 +636,12 @@
 <section class="mid-cta">
   <div class="container">
     <h3>導入検討前の段階でも、ご相談いただけます。</h3>
-    <p>「まずは話を聞いてみたい」という段階からお気軽にどうぞ。</p>
-    <a href="#contact" class="btn btn--red btn--lg">配送ルートについて相談する</a>
+    <p>「話を聞いてみたい」段階から歓迎しています。</p>
+    <a href="#contact" class="btn btn--red btn--lg">食品配送について相談する</a>
   </div>
 </section>
 
-<!-- S11 FAQ -->
+<!-- S9 FAQ -->
 <section class="section" id="faq">
   <div class="container">
     <div class="section__head">
@@ -647,44 +649,49 @@
       <h2 class="section__title">よくあるご質問</h2>
     </div>
     <div class="faq-list">
-      <details class="faq"><summary>現在利用している運送会社があっても相談できますか？</summary><div class="faq__body">はい。現行の運送会社を維持したまま、一部ルートからPALに切り替えるご相談も承ります。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>一部の配送ルートだけ依頼できますか？</summary><div class="faq__body">はい。1ルート・1拠点・特定曜日・繁忙期のみなど、範囲を絞ってのご依頼も対応しています。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>新しいシステムを導入する必要がありますか？</summary><div class="faq__body">荷主側で新規システムの導入・運用は原則不要です。運行に応じて必要な範囲で、アプリや端末をPAL側でご用意します。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>荷主側でデータを入力する必要はありますか？</summary><div class="faq__body">基本的には不要です。運送業務の中でPAL側が実績を記録・整理します。ただし、既存の管理台帳等がある場合はご共有いただくとよりスムーズです。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>既存の運行データや配送実績も活用できますか？</summary><div class="faq__body">はい。過去の運行記録・請求データ・配送日報などがあれば、それらを含めて整理・分析に活用します。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>配送ルートの見直しだけ依頼できますか？</summary><div class="faq__body">可能です。ルート設計の助言・シミュレーションのみのご相談から始めることもできます。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>複数の拠点や運送会社をまとめて管理できますか？</summary><div class="faq__body">拠点・運送会社ごとにフォーマットや取得方法が異なることが多いため、案件ごとに整理方法を設計します。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>どのようなデータを取得できますか？</summary><div class="faq__body">走行時間、待機時間、積み降ろし時間、配送件数、遅延状況、車両稼働状況などです。取得方法・取得可能な粒度は案件により異なります。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>データを取得した後、改善まで支援してもらえますか？</summary><div class="faq__body">はい。データ蓄積後、ルート・配車・車両台数・運用ルール等の見直しについて、実際の運送を担いながら反映していきます。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>導入までどれくらいかかりますか？</summary><div class="faq__body">対象ルートの規模・引き継ぎ内容によります。一部ルートの試験導入であれば数週間〜、規模により数ヶ月ほどの準備期間をいただくケースもあります。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>どのような食品を配送できますか？</summary><div class="faq__body">保冷トラックで運べる食品を中心に、案件ごとに対応可否をご相談します。生鮮食品・加工食品・飲料など、具体的な品目は個別にご確認ください（要確認）。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>保冷トラックでの配送に対応していますか？</summary><div class="faq__body">はい。DTSは保冷トラックによる食品配送を中心に対応します。温度管理の方法・対応温度帯は案件により異なるため、詳細はご相談時に確認します。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>冷凍食品の配送にも対応していますか？</summary><div class="faq__body">現時点では「冷凍配送」と断定していません。対応可能かどうかは、車両条件・配送先・温度帯を踏まえて個別にご確認します（要確認）。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>定期便やルート配送を依頼できますか？</summary><div class="faq__body">はい。DTSは食品の<strong>定期便・ルート配送を中心とした運送サービス</strong>です。曜日・時間帯・配送先が決まっている運行を得意としています。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq faq--warn"><summary>スポット配送には対応していますか？</summary><div class="faq__body warn">現時点では、<strong>単発・スポットでの配送には対応していません</strong>。定期便や継続的なルート配送を中心にご相談を承っています。「1日だけ」「急な依頼」「臨時便」等も同様に、現時点では対応していません。<small>※ 定期便・ルート配送以外はご相談時にお申し付けください。</small></div></details>
+      <details class="faq"><summary>一部の定期ルートだけでも依頼できますか？</summary><div class="faq__body">はい。全ルート一括切替ではなく、<strong>一部の定期ルート・特定拠点</strong>からのご依頼が可能です。既存ルートの一部から切り替えるご相談も承ります。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>現在の運送会社と併用できますか？</summary><div class="faq__body">はい。現在の運送会社を維持したまま、一部ルートからPALに切り替えるご相談も可能です。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>店舗への定時配送にも対応できますか？</summary><div class="faq__body">はい。食品センターや工場からの店舗定時配送に対応します。配送先ごとの納品時間の調整もご相談ください。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>食品工場や物流センター間の輸送も依頼できますか？</summary><div class="faq__body">はい。食品工場から物流センターへの配送、物流センター間の食品輸送にも対応します。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>車両とドライバーの両方を手配できますか？</summary><div class="faq__body">はい。保冷トラックだけでなく、ドライバーの手配、配車、運行指示まで一貫してPALがご対応します。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>遅延や欠車時の調整も任せられますか？</summary><div class="faq__body">はい。日々の運行管理として、遅延時の調整、欠車時の代替対応、配送先との連絡調整までPALが担います。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>配送実績はどのように報告されますか？</summary><div class="faq__body">走行時間、待機時間、納品状況、車両稼働状況などを整理してご報告します。報告の頻度・粒度・形式は案件ごとに設計します。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>対応エリアはどこですか？</summary><div class="faq__body">対応エリアは案件により異なります。全国対応と断定はしておりませんので、ご相談時に配送先・拠点をご共有ください（要確認）。<small>※ 案件により内容は異なります。</small></div></details>
+      <details class="faq"><summary>相談から運行開始までどのくらいかかりますか？</summary><div class="faq__body">対象ルートの規模・引き継ぎ内容によります。一部ルートの試験導入であれば数週間〜、規模により数ヶ月ほどの準備期間をいただくケースもあります。<small>※ 案件により内容は異なります。</small></div></details>
     </div>
   </div>
 </section>
 
-<!-- S12 FINAL CTA -->
+<!-- S10 FINAL CTA -->
 <section class="final-cta" id="contact">
   <div class="container">
-    <h2>まずは、1ルートから。<br>運送とデータ化を、一緒に始めませんか。</h2>
-    <p class="final-cta__body">現在の配送ルート、車両台数、運送コスト、管理方法などをお聞かせください。<br>PALが運送業務を担いながら、どのような実績を蓄積し、どのような改善につなげられるかを整理します。</p>
-    <a href="mailto:info@pal-style.co.jp?subject=dTS%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%9B%B8%E8%AB%87" class="btn btn--red btn--lg">配送ルートについて相談する</a>
+    <h2>食品の定期配送を、<br>PALにお任せください。</h2>
+    <p class="final-cta__body">現在の配送先、納品時間、荷量、運行頻度などをお聞かせください。<br>保冷トラックとドライバーの手配から、日々の運行管理、配送実績をもとにした見直しまで、PALがどのような体制で支援できるかをご提案します。</p>
+    <a href="mailto:info@pal-style.co.jp?subject=DTS%E9%A3%9F%E5%93%81%E9%85%8D%E9%80%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E7%9B%B8%E8%AB%87" class="btn btn--red btn--lg">食品配送について相談する</a>
     <div class="final-cta__checks">
-      <span>一部ルートから相談可能</span>
-      <span>現在の運送会社がある場合も相談可能</span>
-      <span>導入検討前の段階でも相談可能</span>
+      <span>定期便・ルート配送の相談</span>
+      <span>保冷トラックによる食品配送</span>
+      <span>一部の定期ルートから相談可能</span>
+      <span>現在の運送会社との併用も相談可能</span>
     </div>
+    <p class="final-cta__notcover">スポット配送・単発配送には対応していません</p>
   </div>
 </section>
 
 <!-- Footer -->
 <footer class="footer">
   <div class="container">
-    <p>© 株式会社PAL / dTS （deliveryTransportService） ／ <a href="https://www.pal-style.co.jp/" target="_blank" rel="noopener">https://www.pal-style.co.jp/</a></p>
-    <p style="margin-top:8px;font-size:11.5px;color:#64748B">※ 本ページは社内レビュー用の v1 叩き台です。実績数値・企業名は掲載可否を確認中のため、仮置きです。</p>
+    <p>© 株式会社PAL / DTS ／ <a href="https://www.pal-style.co.jp/" target="_blank" rel="noopener">https://www.pal-style.co.jp/</a></p>
+    <p style="margin-top:8px;font-size:11.5px;color:#64748B">※ 本ページは社内レビュー用の v2 叩き台です。実績数値・企業名は掲載可否を確認中のため、仮置きです。対応温度帯・冷凍対応・エリア等は案件ごとにご確認ください。</p>
   </div>
 </footer>
 
 <script>
-  // Mobile nav toggle
   (function(){
     var btn = document.getElementById('menuToggle');
     var nav = document.getElementById('mobileNav');
