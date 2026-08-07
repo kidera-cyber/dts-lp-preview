@@ -579,6 +579,41 @@
       .issue2024-arrow{transform:rotate(90deg);height:24px;font-size:18px}
     }
   
+    /* v6.1：導入の流れ 5STEP 横一列フロー */
+    .flow5{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;gap:8px;align-items:stretch;margin:0}
+    .flow5__step{background:#fff;border:1px solid #E2E8F0;border-top:4px solid #0F172A;border-radius:12px;padding:20px 18px;position:relative;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+    .flow5__step--active{border-top-color:#D71920;background:linear-gradient(180deg,#FFF5F5 0%,#fff 40%);box-shadow:0 8px 20px rgba(215,25,32,.12)}
+    .flow5__badge{display:inline-block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#D71920;background:#FEF2F2;border:1px solid #FECACA;border-radius:999px;padding:3px 10px;margin:0 0 12px;align-self:flex-start}
+    .flow5__step--active .flow5__badge{background:#D71920;color:#fff;border-color:#D71920}
+    .flow5__title{font-size:14.5px;font-weight:800;color:#0F172A;margin:0 0 8px;line-height:1.5}
+    .flow5__desc{font-size:12px;line-height:1.7;color:#334155;margin:0}
+    .flow5__arrow{display:flex;align-items:center;justify-content:center;color:#D71920;font-family:'Inter',sans-serif;font-size:20px;font-weight:900}
+    /* 継続改善ループ帯 */
+    .flow5__loop{margin:22px auto 8px;max-width:820px;background:linear-gradient(90deg,#FEF2F2 0%,#fff 50%,#FEF2F2 100%);border:1px solid #FECACA;border-radius:999px;padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
+    .flow5__loop-arrow{color:#D71920;font-size:22px;font-weight:900;line-height:1;flex-shrink:0}
+    .flow5__loop-text{font-size:14px;font-weight:800;color:#0F172A;line-height:1.5}
+    .flow5__loop-text small{display:block;font-size:11.5px;font-weight:500;color:#64748B;margin-top:2px}
+    /* フロー直後の相談導線 */
+    .steps-cta{margin-top:32px;background:#0F172A;color:#fff;border-radius:14px;padding:28px 32px;text-align:center}
+    .steps-cta__title{font-size:17px;font-weight:800;color:#fff;margin:0 0 8px;line-height:1.55}
+    .steps-cta__body{font-size:13.5px;color:rgba(255,255,255,.88);line-height:1.9;margin:0 0 18px}
+    .steps-cta .btn{background:#D71920;color:#fff;padding:14px 26px;border-radius:8px;font-weight:800;text-decoration:none;display:inline-block;font-size:14px;box-shadow:0 6px 18px rgba(215,25,32,.35)}
+    .steps-cta .btn:hover{background:#C2151D;transform:translateY(-1px)}
+    /* モバイル：タイムライン型（縦、STEP番号を左） */
+    @media (max-width:1024px){
+      .flow5{grid-template-columns:1fr;gap:0;position:relative}
+      .flow5__arrow{transform:rotate(90deg);padding:4px 0;font-size:16px;height:20px}
+      .flow5__step{padding:16px 18px 16px 68px;border-top:1px solid #E2E8F0;border-left:4px solid #0F172A;border-radius:10px}
+      .flow5__step--active{border-left-color:#D71920;border-top-color:#E2E8F0}
+      .flow5__badge{position:absolute;left:16px;top:16px;margin:0}
+      .flow5__loop{border-radius:12px;padding:14px 20px;flex-direction:row;text-align:left}
+    }
+    @media (max-width:520px){
+      .flow5__step{padding:14px 16px 14px 16px;border-left-width:3px}
+      .flow5__badge{position:static;margin-bottom:8px}
+      .steps-cta{padding:22px 20px}
+      .steps-cta__title{font-size:15px}
+    }
     /* v6：FAQ 2 カラム化 + 直後の相談導線 */
     .faq-list--2col{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;max-width:1000px;margin:0 auto}
     .faq-list--2col .faq{align-self:start}
@@ -920,21 +955,61 @@
   </div>
 </section>
 
-<!-- S11 STEPS -->
+<!-- S11 STEPS（v6.1：縦積み → 横一列フロー + 改善ループ帯 + 直後 CTA） -->
 <section class="section" id="steps">
   <div class="container">
     <div class="section__head">
       <span class="section__eyebrow">HOW TO START</span>
       <h2 class="section__title">現在の食品配送を確認し、<br>安定した運行体制をつくります。</h2>
     </div>
-    <div class="steps-list">
-      <div class="step-item"><div class="step-item__no">STEP 1</div><div class="step-item__body"><p class="step-item__title">配送条件を確認</p><p class="step-item__desc">配送する食品、配送先、荷量、納品時間、運行頻度、現在の課題を確認します。</p></div></div>
-      <div class="step-item"><div class="step-item__no">STEP 2</div><div class="step-item__body"><p class="step-item__title">定期運行の体制を設計</p><p class="step-item__desc">配送ルート、必要車両、ドライバー、運行スケジュール、DTSでの運行情報取得方法を設計します。</p></div></div>
-      <div class="step-item"><div class="step-item__no">STEP 3</div><div class="step-item__body"><p class="step-item__title">保冷トラックによる運行を開始</p><p class="step-item__desc">PALが日々の配送、進捗確認、配送先対応を担います。同時にDTSで運行実績を取得します。</p></div></div>
-      <div class="step-item"><div class="step-item__no">STEP 4</div><div class="step-item__body"><p class="step-item__title">運行実績を確認</p><p class="step-item__desc">走行時間、待機時間、納品状況などをDTSで整理し、共通データで確認できる状態にします。</p></div></div>
-      <div class="step-item"><div class="step-item__no">STEP 5</div><div class="step-item__body"><p class="step-item__title">配送体制を見直す</p><p class="step-item__desc">実績をもとに、ルート、台数、時間帯、運行方法などを改善します。</p></div></div>
+
+    <!-- 横一列フロー（PC） / タイムライン型（SP） -->
+    <div class="flow5" role="list" aria-label="配送開始から改善までの 5 STEP">
+      <div class="flow5__step" role="listitem">
+        <div class="flow5__badge">STEP 1</div>
+        <p class="flow5__title">配送条件を確認</p>
+        <p class="flow5__desc">配送する食品、配送先、荷量、納品時間などを確認します。</p>
+      </div>
+      <div class="flow5__arrow" aria-hidden="true">→</div>
+      <div class="flow5__step" role="listitem">
+        <div class="flow5__badge">STEP 2</div>
+        <p class="flow5__title">運行体制を設計</p>
+        <p class="flow5__desc">配送ルート、必要車両、ドライバー、運行方法を設計します。</p>
+      </div>
+      <div class="flow5__arrow" aria-hidden="true">→</div>
+      <div class="flow5__step flow5__step--active" role="listitem">
+        <div class="flow5__badge">STEP 3</div>
+        <p class="flow5__title">定期運行を開始</p>
+        <p class="flow5__desc">PAL が日々の配送、進捗管理、配送対応を担います。</p>
+      </div>
+      <div class="flow5__arrow" aria-hidden="true">→</div>
+      <div class="flow5__step" role="listitem">
+        <div class="flow5__badge">STEP 4</div>
+        <p class="flow5__title">運行実績を確認</p>
+        <p class="flow5__desc">走行時間、待機時間、配送状況などを整理します。</p>
+      </div>
+      <div class="flow5__arrow" aria-hidden="true">→</div>
+      <div class="flow5__step" role="listitem">
+        <div class="flow5__badge">STEP 5</div>
+        <p class="flow5__title">配送体制を見直す</p>
+        <p class="flow5__desc">実績をもとに、ルート・台数・運行方法を改善します。</p>
+      </div>
     </div>
+
+    <!-- 継続改善ループ帯 -->
+    <div class="flow5__loop" aria-label="改善は継続的に続きます">
+      <span class="flow5__loop-arrow" aria-hidden="true">↺</span>
+      <span class="flow5__loop-text">運行しながら、継続的に見直す。<small>見直し後も、運行を続けながら改善を重ねます。</small></span>
+    </div>
+
     <p class="steps-note">全ルート一括切替ではなく、<strong>一部の定期ルートからのスモールスタート</strong>が可能です。</p>
+
+    <!-- v6.1 追加：フロー直後の相談導線 -->
+    <div class="steps-cta">
+      <p class="steps-cta__title">まずは現在の配送条件をお聞かせください。</p>
+      <p class="steps-cta__body">配送する食品、納品先、時間帯、必要な車両台数などを確認し、PAL で対応できる運行体制をご案内します。</p>
+      <a href="#contact" class="btn btn--red">食品の定期配送について相談する</a>
+    </div>
   </div>
 </section>
 
