@@ -578,7 +578,25 @@
       .issue2024-grid{grid-template-columns:1fr;gap:8px}
       .issue2024-arrow{transform:rotate(90deg);height:24px;font-size:18px}
     }
-  </style>
+  
+    /* v6：FAQ 2 カラム化 + 直後の相談導線 */
+    .faq-list--2col{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;max-width:1000px;margin:0 auto}
+    .faq-list--2col .faq{align-self:start}
+    .faq-list--2col .faq summary{line-height:1.55}
+    .faq-cta{max-width:1000px;margin:40px auto 0;background:linear-gradient(135deg,#0F172A 0%,#1E3A5F 100%);color:#fff;border-radius:14px;padding:32px 36px;text-align:center;box-shadow:0 12px 32px rgba(15,23,42,.15)}
+    .faq-cta__title{font-size:19px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.55}
+    .faq-cta__body{font-size:14px;color:rgba(255,255,255,.88);line-height:1.9;margin:0 0 20px}
+    .faq-cta .btn{background:#D71920;color:#fff;padding:14px 28px;border-radius:8px;font-weight:800;text-decoration:none;display:inline-block;font-size:14.5px;box-shadow:0 6px 20px rgba(215,25,32,.35);transition:all .2s}
+    .faq-cta .btn:hover{background:#C2151D;transform:translateY(-1px)}
+    .faq-cta__notes{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .faq-cta__notes li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:11.5px;color:rgba(255,255,255,.88);font-weight:600}
+    @media (max-width:768px){
+      .faq-list--2col{grid-template-columns:1fr}
+      .faq-cta{padding:24px 22px}
+      .faq-cta__title{font-size:16px}
+      .faq-cta__body{font-size:13px}
+    }
+</style>
 </section>
 
 <!-- S3 ABOUT DTS -->
@@ -968,27 +986,28 @@
       <span class="section__eyebrow">FAQ</span>
       <h2 class="section__title">よくあるご質問</h2>
     </div>
-    <div class="faq-list">
-      <!-- v3.2 追加：物流2024年問題 関連4問（先頭に配置し、背景理解 → DTS へ誘導） -->
-      <details class="faq"><summary>物流の 2024 年問題によって、食品配送にはどのような影響がありますか？</summary><div class="faq__body">2024 年 4 月からトラックドライバーの時間外労働に上限規制が適用され、<strong>長時間労働を前提とした運行体制の見直し</strong>が必要になっています。食品配送では、配送時間だけでなく、積み込み、待機、荷下ろしなども含めた拘束時間を確認し、無理のないルートや車両体制を設計することが重要です。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>DTS は 2024 年問題への対応に活用できますか？</summary><div class="faq__body">DTS では、PAL が食品配送を担いながら、走行時間、待機時間、作業時間などの<strong>運行実績を取得・整理</strong>します。その実績をもとに、配送ルート、車両台数、運行スケジュールなどの見直しを支援します。ただし、DTS の利用のみで法令対応や 2024 年問題への対応を保証するものではありません。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>ドライバーの拘束時間や待機時間も確認できますか？</summary><div class="faq__body">配送条件や DTS の運用方法に応じて、<strong>運転時間、待機時間、作業時間、休憩時間</strong>などを取得・整理します。取得できる項目や精度は案件ごとに異なります。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>荷主側でも配送体制を見直す必要がありますか？</summary><div class="faq__body">配送先での待機時間、納品時間、荷役方法などは、<strong>運送会社だけでは改善できない場合</strong>があります。PAL では、運行実績をもとに、荷主企業や配送先と確認すべき課題を整理します。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>DTSは運行管理システムですか？</summary><div class="faq__body">DTSは、運行管理システムだけを提供するサービスではありません。<strong>株式会社PALが保冷トラックによる食品配送を担い、その運行実績をDTSで取得・管理し、配送体制の改善まで支援するサービス</strong>です。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>荷主側でDTSを操作する必要はありますか？</summary><div class="faq__body">基本的な運行情報の入力・管理はPAL側で行います。荷主企業に日々のシステム入力をお願いすることを前提としていません。運用方法は案件に応じて設計します。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>どのような情報を取得できますか？</summary><div class="faq__body">走行時間、待機時間、作業時間、休憩時間、配送完了状況などの運行実績を取得・整理します。取得できる項目や方法は、配送条件によって異なります。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>配送状況をリアルタイムで確認できますか？</summary><div class="faq__body">確認できる情報や共有方法は、案件やシステムの運用条件によって異なります。詳細は配送体制の設計時にご案内します。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>どのような食品を配送できますか？</summary><div class="faq__body">保冷トラックで運べる食品を中心に、案件ごとに対応可否をご相談します。生鮮食品・加工食品・飲料など、具体的な品目は個別にご確認ください（要確認）。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>保冷トラックでの配送に対応していますか？</summary><div class="faq__body">はい。DTSは保冷トラックによる食品配送を中心に対応します。温度管理の方法・対応温度帯は案件により異なります。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>冷凍食品の配送にも対応していますか？</summary><div class="faq__body">現時点では「冷凍配送」と断定していません。対応可能かどうかは、車両条件・配送先・温度帯を踏まえて個別にご確認します（要確認）。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>定期便やルート配送を依頼できますか？</summary><div class="faq__body">はい。DTSは食品の<strong>定期便・ルート配送を中心とした運送サービス</strong>です。曜日・時間帯・配送先が決まっている運行を得意としています。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>一部の定期ルートだけでも依頼できますか？</summary><div class="faq__body">はい。全ルート一括切替ではなく、<strong>一部の定期ルート・特定拠点</strong>からのご依頼が可能です。既存ルートの一部から切り替えるご相談も承ります。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>現在の運送会社と併用できますか？</summary><div class="faq__body">はい。現在の運送会社を維持したまま、一部ルートからPALに切り替えるご相談も可能です。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>車両とドライバーの両方を手配できますか？</summary><div class="faq__body">はい。保冷トラックだけでなく、ドライバーの手配、配車、運行指示まで一貫してPALがご対応します。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>遅延や欠車時の調整も任せられますか？</summary><div class="faq__body">はい。日々の運行管理として、遅延時の調整、欠車時の代替対応、配送先との連絡調整までPALが担います。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>配送実績はどのように報告されますか？</summary><div class="faq__body">走行時間、待機時間、納品状況、車両稼働状況などをDTSで整理してご報告します。報告の頻度・粒度・形式は案件ごとに設計します。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>対応エリアはどこですか？</summary><div class="faq__body">対応エリアは案件により異なります。全国対応と断定はしておりませんので、ご相談時に配送先・拠点をご共有ください（要確認）。<small>※ 案件により内容は異なります。</small></div></details>
-      <details class="faq"><summary>相談から運行開始までどのくらいかかりますか？</summary><div class="faq__body">対象ルートの規模・引き継ぎ内容によります。一部ルートの試験導入であれば数週間〜、規模により数ヶ月ほどの準備期間をいただくケースもあります。<small>※ 案件により内容は異なります。</small></div></details>
+    <div class="faq-list faq-list--2col">
+      <details class="faq"><summary>どのような食品を配送できますか？</summary><div class="faq__body">食品の種類、荷量、配送条件、必要な温度帯などを確認したうえで、対応可否をご案内します。<br>現時点では、<strong>保冷トラックによる食品の定期配送・ルート配送</strong>を中心にご相談を承っています。<small>※ 対応できる食品・温度帯は案件により異なります。</small></div></details>
+      <details class="faq"><summary>保冷トラックでの配送に対応していますか？</summary><div class="faq__body">はい。食品配送に対応する<strong>保冷トラック</strong>を使用し、配送先、荷量、納品時間、運行頻度などに合わせて運行体制を設計します。<br>冷凍配送を含む具体的な対応温度帯については、配送条件を確認したうえでご案内します。</div></details>
+      <details class="faq"><summary>定期便やルート配送を依頼できますか？</summary><div class="faq__body">はい。食品センター、食品工場、物流拠点、店舗などを結ぶ<strong>定期便・ルート配送</strong>を中心に対応しています。<br>単発・スポット配送は、現時点では対応していません。</div></details>
+      <details class="faq"><summary>一部の定期ルートだけでも依頼できますか？</summary><div class="faq__body">はい。既存の配送体制をすべて切り替えるのではなく、<strong>一部の定期ルートや特定拠点</strong>からご相談いただけます。<br>現在利用している運送会社と併用しながら、段階的に開始することも可能です。<small>※ 対応可否は配送条件により異なります。</small></div></details>
+      <details class="faq"><summary>車両とドライバーの両方を手配できますか？</summary><div class="faq__body">はい。保冷トラックの手配に加え、<strong>ドライバー、配車、運行指示、配送進捗の管理</strong>まで PAL が対応します。<br>遅延や欠車などが発生した場合も、運行状況を確認しながら必要な調整を行います。</div></details>
+      <details class="faq"><summary>DTS では、どのように運行状況を管理しますか？</summary><div class="faq__body">PAL が食品配送を担いながら、DTS を活用して<strong>走行時間、待機時間、作業時間、配送完了状況</strong>などの運行実績を取得・整理します。<br>DTS は単体のシステム販売ではなく、安定した配送運営と継続的な改善を支える仕組みとして活用します。</div></details>
+      <details class="faq"><summary>物流の 2024 年問題への対応にも活用できますか？</summary><div class="faq__body">DTS では、日々の運行から走行時間、待機時間、作業時間などを把握し、<strong>配送ルート、車両台数、運行スケジュール</strong>などの見直しを支援します。<br>ただし、DTS の利用のみで法令対応や物流の 2024 年問題への対応を保証するものではありません。</div></details>
+    </div>
+
+    <!-- v6 追加：FAQ 直後の相談導線 -->
+    <div class="faq-cta">
+      <h3 class="faq-cta__title">掲載されていない配送条件も、まずはご相談ください。</h3>
+      <p class="faq-cta__body">配送する食品、納品先、荷量、時間帯、必要な車両台数などを確認し、PAL で対応できる運行体制をご案内します。</p>
+      <a href="#contact" class="btn btn--red">食品の定期配送について相談する</a>
+      <ul class="faq-cta__notes">
+        <li>保冷トラックによる食品配送</li>
+        <li>定期便・ルート配送</li>
+        <li>一部の定期ルートから相談可能</li>
+        <li>DTS による運行管理</li>
+        <li>スポット配送は非対応</li>
+      </ul>
     </div>
   </div>
 </section>
