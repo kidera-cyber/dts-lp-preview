@@ -242,14 +242,14 @@
 
   /* FAQ */
   .faq-list{max-width:900px;margin:0 auto;display:grid;gap:10px}
-  .faq{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
-  .faq summary{padding:18px 22px;font-weight:800;color:var(--navy);cursor:pointer;font-size:14.5px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .faq{background:#fff;border:1px solid #d9dee7;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+  .faq summary{padding:20px 24px;font-weight:700;color:var(--navy);cursor:pointer;font-size:15px;line-height:1.55;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px;box-sizing:border-box}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"＋";color:var(--red);font-weight:900;font-size:18px;transition:transform .2s}
+  .faq summary::after{content:"＋";color:var(--red);font-weight:900;font-size:20px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
   .faq[open] summary::after{content:"−"}
-  .faq[open] summary{border-bottom:1px solid var(--border)}
-  .faq__body{padding:16px 22px 20px;color:var(--text);font-size:14px;line-height:1.9}
-  .faq__body small{display:block;margin-top:8px;color:var(--text-mute);font-size:12px}
+  .faq[open] summary{border-bottom:0}
+  .faq__body{padding:20px 24px 22px;color:#3d4653;font-size:14.5px;line-height:1.9;border-top:1px solid #e6ebf2;flex:1}
+  .faq__body small{display:block;margin-top:10px;color:var(--text-mute);font-size:12px;line-height:1.75}
   .faq__body.warn{background:#FFFBEB;border-top:1px solid #FDE68A}
 
   /* Final CTA */
@@ -643,9 +643,16 @@
       .steps-cta__title{font-size:15px}
     }
     /* v6：FAQ 2 カラム化 + 直後の相談導線 */
-    .faq-list--2col{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;max-width:1000px;margin:0 auto}
-    .faq-list--2col .faq{align-self:start}
+    .faq-list--2col{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px 16px;max-width:1000px;margin:0 auto;align-items:stretch}
     .faq-list--2col .faq summary{line-height:1.55}
+    .faq-list--2col .faq--full{grid-column:1 / -1}
+    @media(max-width:640px){
+      .faq-list--2col{grid-template-columns:1fr;gap:10px}
+      .faq-list--2col .faq--full{grid-column:auto}
+      .faq summary{padding:16px 18px;font-size:14.5px;min-height:0}
+      .faq__body{padding:16px 18px 18px;font-size:14px}
+      .faq{height:auto}
+    }
     .faq-cta{max-width:1000px;margin:40px auto 0;background:linear-gradient(135deg,#0F172A 0%,#1E3A5F 100%);color:#fff;border-radius:14px;padding:32px 36px;text-align:center;box-shadow:0 12px 32px rgba(15,23,42,.15)}
     .faq-cta__title{font-size:19px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.55}
     .faq-cta__body{font-size:14px;color:rgba(255,255,255,.88);line-height:1.9;margin:0 0 20px}
@@ -1109,7 +1116,7 @@
       <details class="faq"><summary>一部の定期ルートだけでも依頼できますか？</summary><div class="faq__body">はい。既存の配送体制をすべて切り替えるのではなく、<strong>一部の定期ルートや特定拠点</strong>からご相談いただけます。<br>現在利用している運送会社と併用しながら、段階的に開始することも可能です。<small>※ 対応可否は配送条件により異なります。</small></div></details>
       <details class="faq"><summary>車両とドライバーの両方を手配できますか？</summary><div class="faq__body">はい。保冷トラックの手配に加え、<strong>ドライバー、配車、運行指示、配送進捗の管理</strong>まで PAL が対応します。<br>遅延や欠車などが発生した場合も、運行状況を確認しながら必要な調整を行います。</div></details>
       <details class="faq"><summary>DTS では、どのように運行状況を管理しますか？</summary><div class="faq__body">PAL が食品配送を担いながら、DTS を活用して<strong>走行時間、待機時間、作業時間、配送完了状況</strong>などの運行実績を取得・整理します。<br>DTS は単体のシステム販売ではなく、安定した配送運営と継続的な改善を支える仕組みとして活用します。</div></details>
-      <details class="faq"><summary>物流の 2024 年問題への対応にも活用できますか？</summary><div class="faq__body">DTS では、日々の運行から走行時間、待機時間、作業時間などを把握し、<strong>配送ルート、車両台数、運行スケジュール</strong>などの見直しを支援します。<br>ただし、DTS の利用のみで法令対応や物流の 2024 年問題への対応を保証するものではありません。</div></details>
+      <details class="faq faq--full"><summary>物流の 2024 年問題への対応にも活用できますか？</summary><div class="faq__body">DTS では、日々の運行から走行時間、待機時間、作業時間などを把握し、<strong>配送ルート、車両台数、運行スケジュール</strong>などの見直しを支援します。<br>ただし、DTS の利用のみで法令対応や物流の 2024 年問題への対応を保証するものではありません。</div></details>
     </div>
 
     <!-- v6 追加：FAQ 直後の相談導線 -->
