@@ -495,6 +495,34 @@
   </div>
 </section>
 
+<!-- v3.5: 診断ページへの導線バナー（食品配送チェック） -->
+<style>
+.food-check-cta{background:linear-gradient(135deg,#F0F9FF 0%,#EFF6FF 100%);border:1px solid #7DD3FC;border-radius:14px;padding:24px 28px;margin:20px auto 0;max-width:900px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 24px rgba(56,189,248,.12)}
+.food-check-cta__txt{flex:1;min-width:0}
+.food-check-cta__h{font-size:16px;font-weight:900;color:#0F172A;margin:0 0 8px;line-height:1.5;letter-spacing:-.005em}
+.food-check-cta__lead{font-size:13px;color:#475569;line-height:1.85;margin:0}
+.food-check-cta__btn{display:inline-flex;align-items:center;gap:8px;background:#D71920;color:#fff;padding:13px 24px;font-size:13.5px;font-weight:900;letter-spacing:.02em;border-radius:8px;text-decoration:none;box-shadow:0 8px 20px rgba(215,25,32,.28);transition:all .2s ease;white-space:nowrap;flex-shrink:0}
+.food-check-cta__btn::after{content:"→";margin-left:4px;transition:transform .2s}
+.food-check-cta__btn:hover{background:#B01218;color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 12px 26px rgba(215,25,32,.36)}
+.food-check-cta__btn:hover::after{transform:translateX(4px)}
+@media(max-width:640px){
+  .food-check-cta{flex-direction:column;align-items:stretch;padding:20px 20px;gap:14px}
+  .food-check-cta__btn{justify-content:center;width:100%}
+}
+</style>
+
+<section class="section food-check-section" style="padding-top:0;padding-bottom:20px">
+  <div class="container">
+    <div class="food-check-cta">
+      <div class="food-check-cta__txt">
+        <p class="food-check-cta__h">今の食品配送体制を、10 問でチェック</p>
+        <p class="food-check-cta__lead">保冷トラック、ドライバー、待機時間、配送ルート、運行管理の状態から、自社の課題を約 3 分で確認できます。</p>
+      </div>
+      <a href="food-logistics-check.html" class="food-check-cta__btn">無料で食品配送を診断する</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== v3.2 追加：物流2024年問題を「背景」として補足するセクション（LP 全体の 10% 目安、主役はあくまで DTS） ===== -->
 <section class="section section--soft" id="issue2024">
   <div class="container">
@@ -632,6 +660,19 @@
       .faq-cta__body{font-size:13px}
     }
 </style>
+</section>
+
+<!-- v3.5: 診断ページへの導線バナー（2024年問題向け） -->
+<section class="section food-check-section" style="padding-top:24px;padding-bottom:24px;background:#F8FAFC">
+  <div class="container">
+    <div class="food-check-cta">
+      <div class="food-check-cta__txt">
+        <p class="food-check-cta__h">2024 年問題への対応状況を、10 問で診断</p>
+        <p class="food-check-cta__lead">拘束時間、待機時間、車両台数、配送ルートの見直し状況を確認し、食品配送を継続できる体制になっているか、約 3 分でチェックできます。</p>
+      </div>
+      <a href="food-logistics-check.html" class="food-check-cta__btn">2024 年問題への対応状況をチェック</a>
+    </div>
+  </div>
 </section>
 
 <!-- S3 ABOUT DTS -->
