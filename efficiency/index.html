@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>配送業務効率化｜配送サービス｜株式会社PAL</title><!-- TBD:meta title・descriptionは確定文の支給待ち（PAGE 02の書式とFVのリード文で仮置き） -->
+<meta name="claude:search" content="株式会社PALの配送サービスサイト「配送業務効率化」ページのスマートフォン・タブレット・PC対応版。物流現場のお悩み、3つの改善支援、改善前と改善後を切り替えて比べる俯瞰イラスト、運行管理システムDTS、改善事例、支援形態、ご相談の流れ、FAQ、お問い合わせを掲載。ネイビーと赤の企業サイトで、番号タブ、横スワイプ、目次シートで操作できる。">
+<meta name="description" content="荷待ち時間の短縮や配送ルートの見直し、車両の効率的な活用など、物流現場で培った経験とデータをもとに、日々の配送業務をよりスムーズにするお手伝いをします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<!-- LCP：FVの庫内の写真 -->
+<link rel="preload" as="image" href="assets/img/efficiency/fv-warehouse.webp" media="(max-width:767px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/efficiency/fv-warehouse-lg.webp" media="(min-width:768px)" fetchpriority="high">
+<!-- 共通（PAGE 01・02と同じファイル・変更なし） -->
+<link rel="stylesheet" href="assets/css/pds.css">
+<!-- PAGE 03固有（スマートフォン） -->
+<link rel="stylesheet" href="assets/css/pds-efficiency.css">
+<!-- タブレット・PC（768px以上のみ適用）：PAGE 01・02と共通の pds-pc.css ＋ PAGE 03固有 -->
+<link rel="stylesheet" href="assets/css/pds-pc.css" media="(min-width:768px)">
+<link rel="stylesheet" href="assets/css/pds-efficiency-pc.css" media="(min-width:768px)">
+<style>body{margin:0;background:#FAF9F6}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"サービスTOP","item":"#"},
+ {"@type":"ListItem","position":2,"name":"配送業務効率化"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"配送を委託せず、改善だけ相談できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。配送業務の委託を前提としない改善相談も可能です。現在の配送体制や委託先を維持しながら、お客様の課題に合わせた改善方法をご提案します。"}},
+ {"@type":"Question","name":"どのような業務が改善相談の対象ですか？","acceptedAnswer":{"@type":"Answer","text":"荷待ち時間の削減、車両運用や配送ルートの見直し、配送管理や事務作業の効率化などが対象です。庫内作業から配送まで、複数の工程にまたがる課題についてもご相談いただけます。"}},
+ {"@type":"Question","name":"改善にかかる期間・費用を教えてください。","acceptedAnswer":{"@type":"Answer","text":"対象となる業務や課題、支援内容によって異なります。現在の状況やご要望をお伺いしたうえで、改善に向けた進め方や期間、費用をご案内します。"}},
+ {"@type":"Question","name":"相談時に必要な情報は何ですか？","acceptedAnswer":{"@type":"Answer","text":"現在の配送体制や、お困りの業務についてお聞かせください。運行データや配送実績などの資料をお持ちの場合は、より具体的な検討が可能です。改善したい内容が明確になっていない段階でもご相談ください。"}},
+ {"@type":"Question","name":"DTSだけを利用することはできますか？","acceptedAnswer":{"@type":"Answer","text":"DTSの利用についてもご相談いただけます。現在の配送体制やご利用目的をお伺いしたうえで、利用方法や対応条件をご案内します。"}},
+ {"@type":"Question","name":"配送業務の委託もあわせて相談できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。配送業務の委託と改善支援をあわせてご相談いただけます。関東圏を中心に、食品のチルド配送に対応しています。具体的な配送条件については、個別にご相談ください。"}}]}
+</script>
+</head>
+<body>
+<!-- ▼ WordPress組み込み時は、この .pds ブロックを固定ページ（またはテンプレート）に配置 -->
+<div class="pds pds--efficiency" id="pds-top">
+
+<!-- ===== ヘッダー（PAGE 01・02と共通） ===== -->
+<header class="pds-hd">
+  <a class="pds-logo" href="../" aria-label="株式会社PAL 配送サービス トップ"><!-- TBD:URL top -->
+    <img src="assets/img/pal-logo.png" alt="PAL" width="60" height="24">
+    <i aria-hidden="true"></i>
+    <span><small>株式会社PAL</small><b>配送サービス</b></span>
+  </a>
+  <nav class="pds-gnav pds-lg" aria-label="グローバルナビゲーション">
+    <a href="../" data-gtm="gnav_top" data-cta-position="header">サービスTOP</a><!-- TBD:URL top -->
+    <a href="../vehicle/" data-gtm="gnav_vehicle" data-cta-position="header">配送のご依頼</a><!-- TBD:URL vehicle -->
+    <a href="#fv" aria-current="page">配送業務の改善</a>
+    <a class="pds-btn pds-btn--p pds-gnav__cta" href="#contact" data-gtm="gnav_contact" data-cta-position="header">お問い合わせ<svg width="16" height="11" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  </nav>
+  <button class="pds-burger pds-not-lg" type="button" data-pds-menu-toggle aria-expanded="false" aria-controls="pds-menu" aria-label="メニューを開く">
+    <i></i><i></i><i></i><em>MENU</em>
+  </button>
+</header>
+
+<!-- ===== メニュー（PAGE 01・02と共通。「表示中」を02へ移動） ===== -->
+<nav class="pds-menu pds-not-lg" id="pds-menu" aria-label="メニュー" aria-hidden="true">
+  <a class="pds-menu__item pds-menu__item--top" href="../" data-gtm="menu_top" data-cta-position="menu"><!-- TBD:URL top -->
+    <span><b>サービスTOP</b><small>共通サービスTOP</small></span>
+    <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  </a>
+  <a class="pds-menu__item" href="../vehicle/" data-gtm="menu_vehicle" data-cta-position="menu"><!-- TBD:URL vehicle -->
+    <span class="pds-menu__num">01</span>
+    <svg class="pds-ico" width="38" height="30" viewBox="0 0 46 36" aria-hidden="true"><path d="M2 6h26v20H2zM28 13h9l7 7v6H28z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="28" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="35" cy="28" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 13h8M8 18h13" stroke="#CF1230" stroke-width="2" stroke-linecap="round"/></svg>
+    <span><b>配送のご依頼</b><small>配送車両・委託先確保</small></span>
+    <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  </a>
+  <a class="pds-menu__item" href="#fv" aria-current="page">
+    <span class="pds-menu__num">02</span>
+    <svg class="pds-ico" width="35" height="32" viewBox="0 0 44 40" aria-hidden="true"><circle cx="8" cy="31" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M36 3a6 6 0 0 1 6 6c0 5-6 11-6 11s-6-6-6-11a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 31h12c6 0 8-4 8-7" fill="none" stroke="#CF1230" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/></svg>
+    <span><b>配送業務の改善</b><small>配送業務効率化</small></span>
+    <span class="pds-menu__cur">表示中</span>
+  </a>
+  <a class="pds-btn pds-btn--p" href="#contact" style="margin-top:24px" data-gtm="menu_contact" data-cta-position="menu">お問い合わせ<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><!-- TBD:URL consult -->
+  <a class="pds-tlink" href="https://www.pal-style.co.jp/" style="color:#4A4D60;font-weight:500;font-size:13px;margin-top:8px"><span style="border:0">コーポレートサイト ↗</span></a>
+</nav>
+
+<main>
+<!-- ===== FV（ネイビー）：ページ識別 → H1 → リード → 相談可能の囲み（テキストリンク1本） → 写真コラージュ ===== -->
+<section class="pds-efv" id="fv" aria-labelledby="pds-h1" data-pds-loop>
+  <span class="pds-bgword pds-efv__word pds-wide pds-marq pds-marq--x" aria-hidden="true"><span class="pds-marq__track" data-pds-marq><span>EFFICIENCY</span><span>EFFICIENCY</span><span>EFFICIENCY</span><span>EFFICIENCY</span><span>EFFICIENCY</span><span>EFFICIENCY</span></span></span>
+  <div class="pds-in">
+    <nav class="pds-crumb" aria-label="パンくずリスト">
+      <ol><li><a href="../" data-gtm="crumb_top" data-cta-position="breadcrumb">サービスTOP</a></li><li aria-current="page">配送業務効率化</li></ol><!-- TBD:URL top -->
+    </nav>
+    <p class="pds-eid">
+      <span class="pds-eid__num">02</span>
+      <svg class="pds-eid__ico" width="32" height="29" viewBox="0 0 44 40" aria-hidden="true"><circle cx="8" cy="31" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M36 3a6 6 0 0 1 6 6c0 5-6 11-6 11s-6-6-6-11a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 31h12c6 0 8-4 8-7" fill="none" stroke="#CF1230" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/></svg>
+      <span class="pds-eid__txt"><small>EFFICIENCY</small><b>配送業務効率化</b></span>
+    </p>
+    <h1 class="pds-h1 pds-efv__h1" id="pds-h1">運ぶだけで終わらない。<br><span class="pds-h1__indent">倉庫内から配送まで、</span><br><span class="pds-ul pds-ul--draw">物流のムダを減らす。<svg aria-hidden="true" viewBox="0 0 540 26" preserveAspectRatio="none"><path pathLength="1" d="M4 16 C 90 6, 180 20, 270 11 S 430 4, 532 12" fill="none" stroke="#CF1230" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+    <p class="pds-efv__lead">物流現場で培った経験とデータをもとに、日々の配送業務をよりスムーズにするお手伝いをします。</p>
+    <!-- 相談可能の囲み＋相談導線（Figmaのボタンをテキストリンクに統合）。この囲みが画面外へ出たら追従CTAを表示 -->
+    <div class="pds-efv__ask" data-pds-fv-cta>
+      <svg class="pds-efv__askico" width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M2 2h18v12H9l-5 4v-4H2z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 8h.01M11 8h.01M15 8h.01" stroke="#CF1230" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div>
+        <p class="pds-efv__askh">配送を任せなくても、<span class="pds-hl">業務改善のご相談</span>が可能です。</p>
+                <a class="pds-tlink pds-efv__link" href="#contact" data-gtm="eff_fv_consult" data-cta-position="fv"><span>改善について相談する</span><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><!-- TBD:URL consult -->
+      </div>
+    </div>
+  </div>
+  <!-- 写真コラージュ：庫内 → 配送 → 配送管理を点線でつなぐ（順にマスクリビール） -->
+  <div class="pds-ecol" aria-label="倉庫内・配送・配送管理の現場">
+    <figure class="pds-ph pds-ecol__main pds-mask" data-pds-photo="fv-warehouse"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/fv-warehouse-lg.webp" width="1600" height="1066"><img src="assets/img/efficiency/fv-warehouse.webp" alt="倉庫内でタブレット端末を操作するスタッフ" width="900" height="600" fetchpriority="high" decoding="async"></picture><figcaption class="pds-ecol__cap"><i></i>庫内<small>WAREHOUSE</small></figcaption></figure>
+    <figure class="pds-ph pds-ecol__sub pds-ecol__sub--a pds-mask pds-mask--2" data-pds-photo="fv-delivery"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/fv-delivery-lg.webp" width="900" height="600"><img src="assets/img/efficiency/fv-delivery.webp" alt="物流施設の構内を走行するPALのチルド車" width="520" height="347" decoding="async"></picture><figcaption class="pds-ecol__cap"><i></i>配送<small>DELIVERY</small></figcaption></figure>
+    <figure class="pds-ph pds-ecol__sub pds-ecol__sub--b pds-mask pds-mask--3" data-pds-photo="fv-management"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/fv-management-lg.webp" width="900" height="507"><img src="assets/img/efficiency/fv-management.webp" alt="複数のモニターで配送状況を確認するスタッフ" width="520" height="293" decoding="async" style="object-position:30% 50%"></picture><figcaption class="pds-ecol__cap"><i></i>配送管理<small>MANAGEMENT</small></figcaption></figure><!-- TBD:写真 Figmaで「イメージ／差し替え予定」。使用許諾と実写への差し替え予定を確認 -->
+    <svg class="pds-ecol__route" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true"><path d="M38 92 C 18 104, 18 140, 44 154" /><path d="M182 228 C 204 230, 206 252, 226 254"/><circle cx="38" cy="92" r="3.5"/><circle cx="226" cy="254" r="3.5"/></svg>
+  </div>
+  <!-- タブレット・PC：常時動く装飾（背景英字・点線・ステッカー）の停止・再開ボタン。JSで表示（PAGE 01・02と同じUI） -->
+  <button class="pds-motion pds-wide" type="button" data-pds-motion aria-pressed="false" hidden><span class="pds-motion__ico" aria-hidden="true"></span><span class="pds-motion__txt">背景の動きを止める</span></button>
+</section>
+
+<!-- ===== 01 CHALLENGES：お悩みの行型リスト（課題番号1〜4。タグから改善支援へ） ===== -->
+<section class="pds-sec pds-ech" id="challenges" aria-labelledby="pds-ch-h" data-pds-section="01">
+  <div class="pds-in">
+    <p class="pds-label"><span>01</span><i></i><span>CHALLENGES</span></p>
+    <h2 class="pds-h2" id="pds-ch-h">毎日の配送で、<br class="pds-sp">こんなお困りごとは<br class="pds-sp">ありませんか？</h2>
+    <!-- SP：吹き出しとイラストを主役に。説明文は吹き出しと内容が重なるためSPでは表示しない（PCはSTEP 7で検討） -->
+    <ol class="pds-chg">
+      <li class="pds-chg__item" data-pds-slide>
+        <p class="pds-chg__q">「荷物の準備が<wbr>間に合わない…」</p>
+        <img class="pds-chg__ill" src="assets/img/efficiency/ch-01.webp" alt="腕時計を見て焦る作業服の男性" width="240" height="240" loading="lazy" decoding="async">
+                <a class="pds-iss-link" href="#service" data-eff-jump="1" data-gtm="eff_ch_01" data-cta-position="challenges" aria-label="荷待ち・出荷遅延：対応する改善支援を見る"><span class="pds-iss">1</span><span>荷待ち・<wbr>出荷遅延</span><svg width="12" height="9" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+      </li>
+      <li class="pds-chg__item" data-pds-slide>
+        <p class="pds-chg__q">「今、<wbr>トラックは<wbr>どこにいるの？」</p>
+        <img class="pds-chg__ill" src="assets/img/efficiency/ch-02.webp" alt="電話をしながらバインダーを確認する作業服の男性" width="240" height="240" loading="lazy" decoding="async">
+                <a class="pds-iss-link" href="#service" data-eff-jump="2" data-gtm="eff_ch_02" data-cta-position="challenges" aria-label="配送状況の確認・調整：対応する改善支援を見る"><span class="pds-iss">2</span><span>配送状況の確認・<wbr>調整</span><svg width="12" height="9" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+      </li>
+      <li class="pds-chg__item" data-pds-slide>
+        <p class="pds-chg__q">「もっと<wbr>効率よく<wbr>運べないかな？」</p>
+        <img class="pds-chg__ill" src="assets/img/efficiency/ch-03.webp" alt="地図を見ながら考え込む眼鏡の男性" width="240" height="240" loading="lazy" decoding="async">
+                <a class="pds-iss-link" href="#service" data-eff-jump="3" data-gtm="eff_ch_03" data-cta-position="challenges" aria-label="配送ルート・車両の見直し：対応する改善支援を見る"><span class="pds-iss">3</span><span>配送ルート・<wbr>車両の見直し</span><svg width="12" height="9" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+      </li>
+      <li class="pds-chg__item" data-pds-slide>
+        <p class="pds-chg__q">「毎日、<wbr>事務作業に<wbr>追われている…」</p>
+        <img class="pds-chg__ill" src="assets/img/efficiency/ch-04.webp" alt="書類の山を前に頭を抱える女性" width="240" height="240" loading="lazy" decoding="async">
+                <a class="pds-iss-link" href="#service" data-eff-jump="4" data-gtm="eff_ch_04" data-cta-position="challenges" aria-label="運行管理・情報共有：対応する改善支援を見る"><span class="pds-iss">4</span><span>運行管理・<wbr>情報共有</span><svg width="12" height="9" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+      </li>
+    </ol>
+    <div class="pds-chbridge">
+      <p class="pds-chbridge__h">そのお悩み、PALと一緒に<br>見直してみませんか？</p>
+          </div>
+  </div>
+</section>
+
+<!-- ===== 02 SERVICE：26年の帯＋3つの改善支援（番号タブ＋横スワイプ。pds.js の data-pds-carousel を再利用） ===== -->
+<section class="pds-sec pds-esvc" id="service" aria-labelledby="pds-svc-h" data-pds-section="02" data-pds-loop>
+  <span class="pds-bgword pds-esvc__word pds-wide pds-marq pds-marq--x" aria-hidden="true" data-pds-parallax="0.06"><span class="pds-marq__track" data-pds-marq><span>SERVICE</span><span>SERVICE</span><span>SERVICE</span><span>SERVICE</span><span>SERVICE</span><span>SERVICE</span></span></span>
+  <div class="pds-in">
+    <p class="pds-label"><span>02</span><i></i><span>SERVICE</span></p>
+    <h2 class="pds-h2" id="pds-svc-h">倉庫内の作業から配送管理まで、物流のムダをまとめて見直します。</h2>
+        <div class="pds-s26">
+      <p class="pds-s26__k"><b class="pds-n">26</b>年以上</p>
+      <p class="pds-s26__h"><small>2000年創業｜物流現場と向き合ってきた経験</small>現場を知っているからこそ、見つけられるムダがある。</p>
+          </div>
+  </div>
+  <div class="pds-tcar pds-scar" data-pds-carousel aria-roledescription="カルーセル" aria-label="3つの改善支援">
+    <div class="pds-dots pds-tnav pds-tnav--3" aria-label="改善支援を選ぶ">
+      <button type="button" aria-current="true" data-gtm="eff_svc_tab_01"><b>01</b><span>出荷から<wbr>配車までの<wbr>連携</span></button><!-- TBD:文言 タブの支援名はご依頼資料の名称（Figmaには無い） -->
+      <button type="button" aria-current="false" data-gtm="eff_svc_tab_02"><b>02</b><span>配送ルート・<wbr>車両台数の<wbr>見直し</span></button>
+      <button type="button" aria-current="false" data-gtm="eff_svc_tab_03"><b>03</b><span>配送管理<wbr>業務の<wbr>見える化</span></button>
+    </div>
+    <div class="pds-car__track">
+      <article class="pds-case pds-tcard pds-scard" id="svc-1" aria-roledescription="スライド" aria-label="01 荷待ちを減らす、倉庫内作業と配送の連携。">
+        <figure class="pds-ph pds-tcard__ph" data-pds-photo="svc-01" data-pds-lg="mask"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/svc-01-lg.webp" width="1400" height="933"><img src="assets/img/efficiency/svc-01.webp" alt="冷蔵車の荷台でカゴ車を積み込むスタッフ" width="800" height="533" loading="lazy" decoding="async" style="object-position:30% 55%"></picture><span class="pds-tcard__num">01</span></figure>
+        <p class="pds-scard__en pds-wide">SERVICE 01<br>WAREHOUSE &amp; DELIVERY</p>
+        <p class="pds-scard__iss" aria-label="対応するお悩み"><span class="pds-isstag"><span class="pds-iss">1</span>荷待ち・出荷遅延</span></p>
+                <h3 class="pds-scard__h">荷待ちを減らす、<br>倉庫内作業と配送の連携。</h3>
+        <p class="pds-tcard__txt">待機時間や作業時間などのデータと現場の状況を照らし合わせ、荷物の準備から出荷、配送までの流れを見直します。</p>
+        <ul class="pds-kw" aria-label="主な改善内容"><li>原因を見つける</li><li>出荷をスムーズにする</li><li>待ち時間を減らす</li></ul><!-- TBD:文言 キーワードは「こんな改善ができます」の短縮（SP・PC共通） -->
+      </article>
+      <article class="pds-case pds-tcard pds-scard" id="svc-2" aria-roledescription="スライド" aria-label="02 今の車両や配送ルートを、もっと効率的に。">
+        <figure class="pds-ph pds-tcard__ph" data-pds-photo="svc-02" data-pds-lg="mask"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/svc-02-lg.webp" width="1400" height="933"><img src="assets/img/efficiency/svc-02.webp" alt="物流施設の構内を走行するPALのチルド車" width="800" height="533" loading="lazy" decoding="async" style="object-position:50% 62%"></picture><span class="pds-tcard__num">02</span></figure>
+        <p class="pds-scard__en pds-wide">SERVICE 02<br>VEHICLE &amp; ROUTE</p>
+        <p class="pds-scard__iss" aria-label="対応するお悩み"><span class="pds-isstag"><span class="pds-iss">3</span>配送ルート・車両の見直し</span></p>
+                <h3 class="pds-scard__h">今の車両や配送ルートを、<br>もっと効率的に。</h3>
+        <p class="pds-tcard__txt">積載率や運行データをもとに、車両台数や配送ルートを見直します。</p>
+        <ul class="pds-kw" aria-label="主な改善内容"><li>走行距離・時間を減らす</li><li>配送コストを抑える</li><li>荷台を有効に使う</li></ul><!-- TBD:文言 キーワードは「こんな改善ができます」の短縮（SP・PC共通） -->
+      </article>
+      <article class="pds-case pds-tcard pds-scard" id="svc-3" aria-roledescription="スライド" aria-label="03 配送状況が見える、管理業務がもっとラクになる。">
+        <figure class="pds-ph pds-tcard__ph" data-pds-photo="svc-03" data-pds-lg="mask"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/svc-03-lg.webp" width="1400" height="788"><img src="assets/img/efficiency/svc-03.webp" alt="複数のモニターで配送状況を確認するスタッフ" width="800" height="450" loading="lazy" decoding="async" style="object-position:40% 45%"></picture><span class="pds-tcard__num">03</span></figure>
+        <p class="pds-scard__en pds-wide">SERVICE 03<br>DELIVERY MANAGEMENT</p><!-- TBD:写真 Figmaで「イメージ／差し替え予定」 -->
+        <p class="pds-scard__iss" aria-label="対応するお悩み"><span class="pds-isstag"><span class="pds-iss">2</span>配送状況の確認・調整</span><span class="pds-isstag"><span class="pds-iss">4</span>運行管理・情報共有</span></p>
+                <h3 class="pds-scard__h">配送状況が見える、<br>管理業務がもっとラクになる。</h3>
+        <p class="pds-tcard__txt">配送管理システム「DTS」を活用し、車両の位置や作業時間、運行状況を把握。<a class="pds-scard__dts" href="#dts" data-gtm="eff_svc_dts" data-cta-position="service">DTSについて</a></p>
+        <ul class="pds-kw" aria-label="主な改善内容"><li>確認の電話・連絡を減らす</li><li>長時間労働を防ぐ</li><li>書類・情報共有の手間を減らす</li></ul><!-- TBD:文言 キーワードは「こんな改善ができます」の短縮（SP・PC共通） -->
+      </article>
+    </div>
+  </div><!-- TBD:対応関係 お悩み1→01・2→03・3→02・4→03 は設計書の暫定案 -->
+  <!-- 「物流のムダを減らすことで、日々の現場はこう変わります。」はBENEFITSの見出しとほぼ同じ内容のため、SPでは表示しない（タブレット・PCはSTEP 7で検討） -->
+</section>
+
+<!-- ===== 03 BENEFITS：BEFORE／AFTERのポイント別ビューア ===== -->
+<section class="pds-sec pds-eba" id="benefits" aria-labelledby="pds-ba-h" data-pds-section="03">
+  <div class="pds-in">
+    <p class="pds-label"><span>03</span><i></i><span>BENEFITS</span></p>
+    <h2 class="pds-h2" id="pds-ba-h">物流のムダが減ると、<br>毎日の現場はこう変わる。</h2>
+      </div>
+  <!-- JS有効時：同じ位置でBEFORE／AFTERを切り替え。課題1〜4は番号ピンと選択ボタンが連動し、切り替えても選択を維持
+       JS無効時：BEFORE・AFTERの画像と吹き出し4つずつを縦に表示 -->
+  <div class="pds-ba" data-eff-ba data-eff-zoom><!-- 拡大機能は data-eff-zoom を外すと無効（採否はプロトタイプ確認後に判断） -->
+    <div class="pds-in">
+      <div class="pds-ba__seg" role="tablist" aria-label="改善前と改善後">
+        <button type="button" role="tab" id="ba-tab-b" aria-selected="true" aria-controls="ba-stage" data-ba-state="before" data-gtm="eff_ba_before"><b>BEFORE</b><span>日々の業務に追われる物流現場</span></button>
+        <button type="button" role="tab" id="ba-tab-a" aria-selected="false" aria-controls="ba-stage" tabindex="-1" data-ba-state="after" data-gtm="eff_ba_after"><b>AFTER</b><span>余裕を持って働ける物流現場</span></button>
+      </div>
+    </div>
+    <div class="pds-ba__stage" id="ba-stage" role="tabpanel" aria-labelledby="ba-tab-b" data-state="before">
+      <div class="pds-ba__canvas">
+        <figure class="pds-ba__img pds-ba__img--b">
+          <figcaption class="pds-ba__head"><b>BEFORE</b>日々の業務に追われる物流現場</figcaption>
+          <div class="pds-ba__pic"><img src="assets/img/efficiency/ba-before.webp" srcset="assets/img/efficiency/ba-before.webp 780w, assets/img/efficiency/ba-before-lg.webp 1446w" sizes="(min-width:1024px) 46vw, 100vw" alt="改善前の物流現場の俯瞰イラスト。倉庫内で慌てて作業する人、電話や書類に追われる事務所、待機するトラックとドライバー" width="780" height="586" loading="lazy" decoding="async" data-lg="assets/img/efficiency/ba-before-lg.webp">
+            <button type="button" class="pds-ba__pin" style="--x:36%;--y:34%" data-ba-pt="1" aria-label="改善前 課題1 荷待ち・出荷遅延の場所" data-gtm="eff_ba_pin_1"><span>1</span></button><button type="button" class="pds-ba__pin" style="--x:65%;--y:16%" data-ba-pt="2" aria-label="改善前 課題2 配送状況の確認・調整の場所" data-gtm="eff_ba_pin_2"><span>2</span></button><button type="button" class="pds-ba__pin" style="--x:42%;--y:69%" data-ba-pt="3" aria-label="改善前 課題3 配送ルート・車両の見直しの場所" data-gtm="eff_ba_pin_3"><span>3</span></button><button type="button" class="pds-ba__pin" style="--x:88%;--y:41%" data-ba-pt="4" aria-label="改善前 課題4 運行管理・情報共有の場所" data-gtm="eff_ba_pin_4"><span>4</span></button>
+            <!-- PC（1024px〜）：Figma確定デザインの吹き出し。引き出し線はJSで吹き出しと該当箇所を結ぶ（JS無効時は線なし） -->
+            <svg class="pds-ba__lines pds-lg" aria-hidden="true" focusable="false"></svg><span class="pds-ba__dots pds-lg" aria-hidden="true"><i class="pds-ba__dot" style="--x:36%;--y:34%"></i><i class="pds-ba__dot" style="--x:65%;--y:16%"></i><i class="pds-ba__dot" style="--x:88%;--y:41%"></i><i class="pds-ba__dot" style="--x:42%;--y:69%"></i></span>
+            <ul class="pds-ba__notes pds-lg"><li class="pds-ba__note" style="--l:-2%;--t:-2%" data-ax=".65" data-ay="1" data-x="36%" data-y="34%" data-ba-pt="1">出荷が間に合わず、<br>ドライバーを待たせてしまう…</li><li class="pds-ba__note" style="--r:-2%;--t:-2%" data-ax="0" data-ay=".85" data-x="65%" data-y="16%" data-ba-pt="2">確認電話ばかりで、<br>本来の業務が<br>進まない…</li><li class="pds-ba__note" style="--r:-2%;--t:47%" data-ax=".35" data-ay="0" data-x="88%" data-y="41%" data-ba-pt="4">毎日の帳票処理に追われ、<br>仕事が終わらない…</li><li class="pds-ba__note" style="--l:-2%;--b:-7%" data-ax="1" data-ay=".1" data-x="42%" data-y="69%" data-ba-pt="3">配送が長引き、<br>残業も配送コストも減らない…</li></ul></div>
+        </figure>
+        <p class="pds-ba__mid pds-lg" aria-hidden="true"><span>PALによる配送業務の改善</span><i><svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></p>
+        <figure class="pds-ba__img pds-ba__img--a">
+          <figcaption class="pds-ba__head"><b>AFTER</b>余裕を持って働ける物流現場</figcaption>
+          <div class="pds-ba__pic"><img src="assets/img/efficiency/ba-after.webp" srcset="assets/img/efficiency/ba-after.webp 780w, assets/img/efficiency/ba-after-lg.webp 1446w" sizes="(min-width:1024px) 46vw, 100vw" alt="改善後の物流現場の俯瞰イラスト。落ち着いて作業する倉庫内、モニターで配送状況を確認する事務所、スムーズに出発するトラック" width="780" height="586" loading="lazy" decoding="async" data-lg="assets/img/efficiency/ba-after-lg.webp">
+            <button type="button" class="pds-ba__pin" style="--x:36%;--y:34%" data-ba-pt="1" aria-label="改善後 課題1 荷待ち・出荷遅延の場所" data-gtm="eff_ba_pin_1"><span>1</span></button><button type="button" class="pds-ba__pin" style="--x:65%;--y:16%" data-ba-pt="2" aria-label="改善後 課題2 配送状況の確認・調整の場所" data-gtm="eff_ba_pin_2"><span>2</span></button><button type="button" class="pds-ba__pin" style="--x:42%;--y:69%" data-ba-pt="3" aria-label="改善後 課題3 配送ルート・車両の見直しの場所" data-gtm="eff_ba_pin_3"><span>3</span></button><button type="button" class="pds-ba__pin" style="--x:88%;--y:41%" data-ba-pt="4" aria-label="改善後 課題4 運行管理・情報共有の場所" data-gtm="eff_ba_pin_4"><span>4</span></button>
+            <!-- PC（1024px〜）：Figma確定デザインの吹き出し。引き出し線はJSで吹き出しと該当箇所を結ぶ（JS無効時は線なし） -->
+            <svg class="pds-ba__lines pds-lg" aria-hidden="true" focusable="false"></svg><span class="pds-ba__dots pds-lg" aria-hidden="true"><i class="pds-ba__dot" style="--x:36%;--y:34%"></i><i class="pds-ba__dot" style="--x:65%;--y:16%"></i><i class="pds-ba__dot" style="--x:88%;--y:41%"></i><i class="pds-ba__dot" style="--x:42%;--y:69%"></i></span>
+            <ul class="pds-ba__notes pds-lg"><li class="pds-ba__note" style="--l:-2%;--t:-2%" data-ax=".65" data-ay="1" data-x="36%" data-y="34%" data-ba-pt="1">出荷と配車の連携で、<br>待ち時間を低減！</li><li class="pds-ba__note" style="--r:-2%;--t:-2%" data-ax=".08" data-ay="1" data-x="65%" data-y="16%" data-ba-pt="2">配送状況が<br>ひと目で分かり、<br>確認対応の<br>負担を軽減！</li><li class="pds-ba__note" style="--r:-2%;--t:47%" data-ax=".35" data-ay="0" data-x="88%" data-y="41%" data-ba-pt="4">データ管理で<br>事務作業を減らし、<br>時間に余裕が！</li><li class="pds-ba__note" style="--l:-2%;--b:-7%" data-ax="1" data-ay=".1" data-x="42%" data-y="69%" data-ba-pt="3">車両・ルートの見直しで、<br>残業と配送コストを低減！</li></ul></div>
+        </figure>
+      </div>
+      <button type="button" class="pds-ba__zoom" aria-pressed="false" data-gtm="eff_ba_zoom" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 10.2 15 15" stroke="currentColor" stroke-width="1.8"/><path class="pds-ba__zplus" d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.6"/></svg><span>拡大</span></button>
+      <span class="pds-ba__mini" aria-hidden="true"><img src="assets/img/efficiency/ba-before.webp" alt="" width="780" height="586" loading="lazy"><i></i></span>
+      <p class="pds-ba__cap">※改善後のイメージです。</p>
+    </div>
+    <div class="pds-in">
+      <div class="pds-ba__pts" role="group" aria-label="課題を選ぶ">
+        <button type="button" data-ba-pt="1" aria-pressed="true" data-gtm="eff_ba_point_1"><span class="pds-iss">1</span><span class="pds-ba__ptl">荷待ち・<wbr>出荷遅延</span></button>
+        <button type="button" data-ba-pt="2" aria-pressed="false" data-gtm="eff_ba_point_2"><span class="pds-iss">2</span><span class="pds-ba__ptl">配送状況の<wbr>確認・調整</span></button>
+        <button type="button" data-ba-pt="3" aria-pressed="false" data-gtm="eff_ba_point_3"><span class="pds-iss">3</span><span class="pds-ba__ptl">配送ルート・<wbr>車両の見直し</span></button>
+        <button type="button" data-ba-pt="4" aria-pressed="false" data-gtm="eff_ba_point_4"><span class="pds-iss">4</span><span class="pds-ba__ptl">運行管理・<wbr>情報共有</span></button>
+      </div>
+      <ol class="pds-ba__list" aria-live="polite">
+        <li data-ba-pt="1" class="is-cur"><button type="button" class="pds-ba__ttl" data-ba-pt="1" data-gtm="eff_ba_item_1"><span class="pds-iss">1</span>荷待ち・出荷遅延</button><p class="pds-ba__b"><b>BEFORE</b>出荷が間に合わず、ドライバーを待たせてしまう…</p><p class="pds-ba__a"><b>AFTER</b>出荷と配車の連携で、待ち時間を低減！</p></li>
+        <li data-ba-pt="2"><button type="button" class="pds-ba__ttl" data-ba-pt="2" data-gtm="eff_ba_item_2"><span class="pds-iss">2</span>配送状況の確認・調整</button><p class="pds-ba__b"><b>BEFORE</b>確認電話ばかりで、本来の業務が進まない…</p><p class="pds-ba__a"><b>AFTER</b>配送状況がひと目で分かり、確認対応の負担を軽減！</p></li>
+        <li data-ba-pt="3"><button type="button" class="pds-ba__ttl" data-ba-pt="3" data-gtm="eff_ba_item_3"><span class="pds-iss">3</span>配送ルート・車両の見直し</button><p class="pds-ba__b"><b>BEFORE</b>配送が長引き、残業も配送コストも減らない…</p><p class="pds-ba__a"><b>AFTER</b>車両・ルートの見直しで、残業と配送コストを低減！</p></li>
+        <li data-ba-pt="4"><button type="button" class="pds-ba__ttl" data-ba-pt="4" data-gtm="eff_ba_item_4"><span class="pds-iss">4</span>運行管理・情報共有</button><p class="pds-ba__b"><b>BEFORE</b>毎日の帳票処理に追われ、仕事が終わらない…</p><p class="pds-ba__a"><b>AFTER</b>データ管理で事務作業を減らし、時間に余裕が！</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="pds-in">
+    <div class="pds-baend">
+      <p class="pds-baend__h">物流のムダを減らし、<br><span class="pds-ul pds-ul--sm pds-ul--onview" data-pds-draw>人がもっと活躍できる現場へ。<svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none"><path pathLength="1" d="M2 8 C 80 3, 160 10, 298 5" fill="none" stroke="#CF1230" stroke-width="3" stroke-linecap="round"/></svg></span></p>
+      <a class="pds-tlink" href="#contact" data-gtm="eff_ba_consult" data-cta-position="benefits"><span>配送業務の改善について相談する</span><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><!-- TBD:URL consult -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 DTS & DATA（ネイビー）：「リアルタイムに把握」→「改善に活用」の2段 ===== -->
+<section class="pds-sec pds-edts" id="dts" aria-labelledby="pds-dts-h" data-pds-section="04" data-pds-loop>
+  <span class="pds-bgword pds-edts__word pds-wide pds-marq pds-marq--x" aria-hidden="true" data-pds-parallax="0.06"><span class="pds-marq__track" data-pds-marq><span>DTS &amp; DATA</span><span>DTS &amp; DATA</span><span>DTS &amp; DATA</span><span>DTS &amp; DATA</span><span>DTS &amp; DATA</span><span>DTS &amp; DATA</span></span></span>
+  <div class="pds-in">
+    <p class="pds-label"><span>04</span><i></i><span>DTS &amp; DATA</span></p>
+    <h2 class="pds-h2" id="pds-dts-h">配送状況を<strong>リアルタイムに把握</strong>し、<br><strong>運行データを改善に活用</strong></h2>
+    <p class="pds-edts__lead">DTSは、トラックの位置や作業時間、配送時の温度などをリアルタイムで確認できるPALの自社開発システムです。</p>
+
+    <div class="pds-dflow" data-eff-dflow>
+    <div class="pds-dflow__step">
+      <p class="pds-dflow__no"><span class="pds-dflow__ico" aria-hidden="true"><i class="pds-dstep__live"></i></span>STEP 01</p>
+      <h3 class="pds-dflow__h">今の状況を把握する</h3>
+      <p class="pds-dflow__t">位置・温度・作業状況をリアルタイムに確認。</p><!-- TBD:文言 STEPの見出し・説明はご指示の表示イメージの文言 -->
+      <div class="pds-dvis">
+        <figure class="pds-dshot pds-dshot--map" data-eff-fade>
+          <a class="pds-dshot__frame" href="assets/img/efficiency/dts-map-lg.webp" data-eff-zoom data-pds-lg="mask" data-pds-photo="dts-map"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/dts-map-lg.webp" width="1774" height="887"><img src="assets/img/efficiency/dts-map.webp" alt="DTSの車両動態管理画面のイメージ。地図上に各車両の位置と、移動中・停車中・庫内の状態が表示されている" width="960" height="480" loading="lazy" decoding="async"></picture><span class="pds-dshot__zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5M5 7h4M7 5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="pds-sr">（拡大表示）</span></a>
+          <figcaption class="pds-dshot__note">※DTSの画面イメージです。掲載データはサンプルです。</figcaption>
+        </figure><!-- TBD:DTS画像 画面右上にログイン者の氏名と会社のコード番号が表示されている（掲載可否の確認待ち・画像は未加工） -->
+        <ul class="pds-dfeat">
+        <li data-pds-stagger style="--d:0"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 20s7-6.5 7-11.5a7 7 0 1 0-14 0C4 13.5 11 20 11 20z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="11" cy="8.5" r="2.5" fill="#CF1230"/></svg><span><b>位置</b><small>LOCATION</small></span><em>車両の位置・運行状況</em></li>
+        <li data-pds-stagger style="--d:1"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M11 5.5V11l4 2.5" fill="none" stroke="#CF1230" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>作業時間</b><small>WORKING TIME</small></span><em>荷待ち・積み降ろし時間など</em></li>
+        <li data-pds-stagger style="--d:2"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M9 3a2 2 0 0 1 4 0v9.5a4.5 4.5 0 1 1-4 0z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="11" cy="16" r="2" fill="#CF1230"/></svg><span><b>温度</b><small>TEMPERATURE</small></span><em>配送中の温度状況</em></li>
+        <li data-pds-stagger style="--d:3"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 3v15h14M7 6h9v9H7zM7 10.5h9M11.5 6v9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="19" r="1.6" fill="#CF1230"/><circle cx="16" cy="19" r="1.6" fill="#CF1230"/></svg><span><b>什器数</b><small>EQUIPMENT</small></span><em>カゴ台車などの数量</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pds-dflow__arrow" aria-hidden="true"><i></i><svg width="18" height="11" viewBox="0 0 18 11"><path d="M1 1l8 8 8-8" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
+    <div class="pds-dflow__step pds-dflow__step--2">
+      <p class="pds-dflow__no"><span class="pds-dflow__ico" aria-hidden="true"><svg width="15" height="13" viewBox="0 0 30 24"><path d="M2 22h26M5 20v-5M10 20v-8M15 20v-6M20 20v-10M25 20v-13" stroke="#fff" stroke-width="2.6"/></svg></span>STEP 02</p>
+      <h3 class="pds-dflow__h">次の配送を改善する</h3>
+      <p class="pds-dflow__t">蓄積された運行データを業務改善に活用。</p>
+      <div class="pds-dvis">
+        <figure class="pds-dshot pds-dshot--dashboard" data-eff-fade>
+          <a class="pds-dshot__frame" href="assets/img/efficiency/dts-dashboard-lg.webp" data-eff-zoom data-pds-lg="mask" data-pds-photo="dts-dashboard"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/dts-dashboard-lg.webp" width="1476" height="1065"><img src="assets/img/efficiency/dts-dashboard.webp" alt="DTSの分析ダッシュボード画面のイメージ。待機時間・作業時間・CO2排出量・平均積載率・運行台数・運行時間・移動距離を運送会社別に集計したグラフと、大店法アラートの一覧" width="960" height="693" loading="lazy" decoding="async"></picture><span class="pds-dshot__zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5M5 7h4M7 5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="pds-sr">（拡大表示）</span></a>
+          <figcaption class="pds-dshot__note">※DTSの画面イメージです。掲載データはサンプルです。</figcaption>
+        </figure>
+        <div class="pds-dmix" data-eff-mix>
+      <div><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 22h26M5 20v-5M10 20v-8M15 20v-6M20 20v-10M25 20v-13" stroke="#fff" stroke-width="2"/><path d="M4 11l7-5 5 3 9-7" fill="none" stroke="#CF1230" stroke-width="1.8" stroke-linecap="round"/></svg><b>DTSの運行データ</b><span>荷待ち時間や運行実績から、業務のムダを見つける。</span></div>
+      <i aria-hidden="true"><span>×</span></i>
+      <div><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><circle cx="11" cy="7" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M2 23c0-5 4-9 9-9s7 2 8 4" fill="none" stroke="#fff" stroke-width="2"/><path d="M18 18l3 3 6-7" fill="none" stroke="#CF1230" stroke-width="2" stroke-linecap="round"/></svg><b>PALの物流現場の知見</b><span>庫内作業から配送までの経験を活かし、現場に合った改善方法を考える。</span></div>
+    </div>
+        <p class="pds-dmix__end">データと現場の両面から、<strong class="pds-ul pds-ul--sm pds-ul--onview" data-pds-draw>物流業務の改善を支援。<svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none"><path pathLength="1" d="M2 8 C 80 3, 160 10, 298 5" fill="none" stroke="#CF1230" stroke-width="3" stroke-linecap="round"/></svg></strong></p>
+      </div>
+    </div>
+    </div>
+
+    <!-- 環境への取り組み：DTSセクション全体の補足。配送業務の効率化に加えてScope3対応も支援できることを伝える（PC・SPとも同じ情報） -->
+    <div class="pds-env" data-eff-env>
+      <p class="pds-env__k">ENVIRONMENT<i></i>環境への取り組み</p>
+      <h3 class="pds-env__h">配送<span class="pds-lg">業務</span>の効率化だけでなく、環境負荷の見える化にも。</h3>
+      <!-- PC（1024px〜）：確定済みの説明。SP・タブレットは下の簡潔な1文 -->
+      <p class="pds-env__s pds-lg">CO<sub>2</sub>排出量を自動算出し、Scope3対応を支援</p>
+      <p class="pds-env__t pds-lg">運行データを活用して配送に伴うCO<sub>2</sub>排出量を算出。企業の環境負荷の把握や、Scope3の排出量管理を支援します。</p>
+      <p class="pds-env__t pds-not-lg">運行データから<wbr>CO<sub>2</sub>排出量を<wbr>自動算出し、<wbr>企業の<wbr>Scope3対応を<wbr>支援します。</p>
+      <span class="pds-env__co2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 21 3c0 10-6 16-15 16zM5 19l8-8" fill="none" stroke="#CF1230" stroke-width="1.8" stroke-linecap="round"/></svg><span>CO<small>2</small></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 CASE STUDY：実績数値は事例名・項目名・注記と同じブロックに ===== -->
+<section class="pds-sec pds-ecase" id="case" aria-labelledby="pds-case-h" data-pds-section="05">
+  <div class="pds-in">
+    <p class="pds-label"><span>05</span><i></i><span>CASE STUDY</span></p>
+    <h2 class="pds-h2" id="pds-case-h">配送業務の改善事例</h2>
+    
+    <article class="pds-case1" aria-labelledby="pds-case1-h">
+      <p class="pds-casek">CASE 01</p>
+      <div class="pds-case__row">
+        <figure class="pds-ph pds-case__ph" data-pds-photo="case-01" data-pds-lg="mask"><picture><source media="(min-width:768px)" srcset="assets/img/efficiency/case-01-lg.webp" width="1600" height="1067"><img src="assets/img/efficiency/case-01.webp" alt="スマートフォンで物流の情報を管理するイメージ" width="600" height="400" loading="lazy" decoding="async"></picture></figure><!-- 写真 CASE 01：Achievements_image_10.jpg（2026-12-17 反映。TBD:写真 素材の利用条件の確認） -->
+        <div>
+          <p class="pds-case__client">食品スーパー製造加工A社様</p>
+          <h3 class="pds-case__h" id="pds-case1-h">「2024年問題」対応に向けた輸配送管理システム構築</h3>
+        </div>
+      </div>
+      <dl class="pds-kpi3" data-eff-count>
+        <div><dt>必要トラック数</dt><dd><span class="pds-kpi3__v"><b class="pds-n" data-to="12">12</b><span class="pds-kpi3__p">%</span></span><span class="pds-kpi3__u">削減</span></dd></div>
+        <div><dt>帳票発行枚数</dt><dd><span class="pds-kpi3__v"><b class="pds-n" data-to="75">75</b><span class="pds-kpi3__p">%</span></span><span class="pds-kpi3__u">削減</span></dd></div>
+        <div><dt>労働時間<wbr>違反リスク</dt><dd><span class="pds-kpi3__v"><b class="pds-n" data-to="87">87</b><span class="pds-kpi3__p">%</span></span><span class="pds-kpi3__u">減少</span></dd></div>
+      </dl><!-- TBD:実績 数値の計測条件（期間・比較対象）は未確認。数値・項目名・語はFigmaのまま -->
+      <p class="pds-note">※掲載の成果は個別の事例であり、同様の効果を保証するものではありません。</p>
+      <details class="pds-acc pds-case__acc" data-pds-acc data-pds-open-wide>
+        <summary>取り組みの内容<span class="pds-pm" aria-hidden="true"></span></summary>
+        <div class="pds-acc__body"><p>これまで把握しづらかった運送実態を可視化し、勤務状況や積載率を把握できる体制を構築。配送ルートの見直しによって、配送効率化と労働時間の削減を実現しました。</p></div>
+      </details>
+    </article>
+
+    <!-- CASE 02：掲載できる写真・ロゴがないため画像枠を削除（2026-12-17）。文字中心のコンパクトな紹介 -->
+    <article class="pds-case2" aria-labelledby="pds-case2-h" data-pds-stagger>
+      <div class="pds-case2__head">
+        <p class="pds-casek">CASE 02</p>
+        <p class="pds-case__client">イオンフードサプライ株式会社様</p><!-- TBD:社名 PAGE 03での掲載許諾を確認（PAGE 01では掲載済み） -->
+        <h3 class="pds-case__h" id="pds-case2-h">庫内の自動化と、生鮮食品の配送DXを同時に推進。</h3>
+      </div>
+      <div class="pds-case2__body">
+        <p class="pds-case2__t">ドライバー不足やコスト高騰を背景に、庫内作業の自動化と輸配送管理システム「DTS」を導入。生鮮物流の特性に合わせた物流改革に取り組んでいます。</p>
+        <a class="pds-tlink" href="#" data-gtm="eff_case02_more" data-cta-position="case"><span>改善事例を詳しく見る</span><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><!-- TBD:URL リンク先未確定（PAGE 01のインタビューが候補） -->
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 06 SUPPORT SCOPE：3形態の比較リスト（03を強調し、直下に「委託を前提としない相談」） ===== -->
+<section class="pds-sec pds-escope" id="scope" aria-labelledby="pds-scope-h" data-pds-section="06">
+  <div class="pds-in">
+    <p class="pds-label"><span>06</span><i></i><span>SUPPORT SCOPE</span></p>
+    <h2 class="pds-h2" id="pds-scope-h">お客様の配送体制に合わせた、<br>柔軟な物流改善を。</h2>
+        <ol class="pds-forms">
+      <li>
+        <span class="pds-forms__n">01</span>
+        <div><h3>配送も改善も<br class="pds-wide">まとめて任せたい</h3><span class="pds-tag">配送受託＋改善支援</span></div>
+        <svg class="pds-forms__ico" width="30" height="24" viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3h14v11H1zM15 7h5l3 3v4h-8z" fill="none" stroke="#202337" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6" cy="16" r="2.2" fill="#fff" stroke="#202337" stroke-width="1.6"/><circle cx="18.5" cy="16" r="2.2" fill="#fff" stroke="#202337" stroke-width="1.6"/><path d="M4 7h5M4 10h7" stroke="#CF1230" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </li>
+      <li>
+        <span class="pds-forms__n">02</span>
+        <div><h3>庫内から配送まで<br class="pds-wide">見直したい</h3><span class="pds-tag">庫内作業＋配送の改善</span></div>
+        <svg class="pds-forms__ico" width="28" height="26" viewBox="0 0 26 24" aria-hidden="true"><path d="M2 9 13 2l11 7v13H2z" fill="none" stroke="#202337" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 22v-9h12v9" fill="none" stroke="#202337" stroke-width="1.6"/><path d="M7 16h12M7 19h12" stroke="#CF1230" stroke-width="1.6"/></svg>
+      </li>
+      <li>
+        <span class="pds-forms__n">03</span>
+        <div><h3>今の配送体制のまま<br class="pds-wide">改善したい</h3><span class="pds-tag">改善相談のみ</span></div>
+        <svg class="pds-forms__ico" width="28" height="24" viewBox="0 0 22 20" aria-hidden="true"><path d="M2 2h18v12H9l-5 4v-4H2z" fill="none" stroke="#202337" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8h.01M11 8h.01M15 8h.01" stroke="#CF1230" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </li>
+    </ol>
+    <div class="pds-noco">
+      <p class="pds-noco__h">配送の委託を<span class="pds-ul pds-ul--sm pds-ul--onview" data-pds-draw>前提としないご相談<svg aria-hidden="true" viewBox="0 0 160 12" preserveAspectRatio="none"><path pathLength="1" d="M2 8 C 40 3, 90 10, 158 5" fill="none" stroke="#CF1230" stroke-width="3" stroke-linecap="round"/></svg></span>も可能です。</p>
+            <a class="pds-btn pds-btn--p" href="#contact" data-gtm="eff_scope_consult" data-cta-position="scope">配送業務の改善について相談する<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><!-- TBD:URL consult -->
+    </div>
+    <div class="pds-tovehicle">
+      <p><b>配送業務の委託をご検討のお客様へ</b></p><!-- TBD:表記 PAGE 02は「首都圏」「チルド・常温・冷凍」。ページ間で揃えるか確認 -->
+      <a class="pds-btn pds-btn--line pds-tovehicle__btn" href="../vehicle/" data-gtm="eff_scope_vehicle" data-cta-position="scope"><span class="pds-tovehicle__n">01</span><svg width="26" height="20" viewBox="0 0 46 36" aria-hidden="true"><path d="M2 6h26v20H2zM28 13h9l7 7v6H28z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="11" cy="28" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="35" cy="28" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 13h8M8 18h13" stroke="#CF1230" stroke-width="2.4" stroke-linecap="round"/></svg><span>対応エリア・車両・配送条件を詳しく見る</span><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><!-- TBD:URL vehicle -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 IMPROVEMENT PROCESS：縦の点線タイムライン（スクロール量に応じて点線が進む） ===== -->
+<section class="pds-sec pds-eproc" id="process" aria-labelledby="pds-proc-h" data-pds-section="07" data-pds-loop>
+  <div class="pds-in">
+    <p class="pds-label"><span>07</span><i></i><span>IMPROVEMENT PROCESS</span></p>
+    <h2 class="pds-h2" id="pds-proc-h">配送課題のご相談から<br class="pds-sp">業務改善まで</h2>
+    <div class="pds-pline" data-eff-pline>
+      <svg class="pds-pline__pc pds-lg" aria-hidden="true" viewBox="0 0 1000 80" preserveAspectRatio="none"><path class="pds-pline__flow" d="M4 76 L1000 4"/><circle cx="4" cy="76" r="4"/><circle cx="252" cy="58" r="4"/><circle cx="500" cy="40" r="4"/><circle cx="748" cy="22" r="4"/></svg>
+      <span class="pds-pline__lane" aria-hidden="true"><i class="pds-pline__line"></i><i class="pds-pline__prog"></i></span>
+      <ol class="pds-pline__steps">
+        <li><span class="pds-pline__n">01</span><div><h3>ヒアリング</h3><p>困りごとや改善したい業務を伺います。</p></div></li>
+        <li><span class="pds-pline__n">02</span><div><h3>現状・データ確認</h3><p>庫内・配送の現状とデータを整理します。</p></div></li>
+        <li><span class="pds-pline__n">03</span><div><h3>改善方法の検討・提案</h3><p>課題に応じた改善方法を検討します。</p></div></li>
+        <li><span class="pds-pline__n">04</span><div><h3>実施・効果検証</h3><p>合意した内容で取り組み、効果を確認します。</p></div></li>
+      </ol>
+    </div>
+    <div class="pds-hear">
+      <p class="pds-hear__h"><svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><path d="M2 2h18v12H9l-5 4v-4H2z" fill="none" stroke="#202337" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 8h.01M11 8h.01M15 8h.01" stroke="#CF1230" stroke-width="2.4" stroke-linecap="round"/></svg>ご相談時に伺いたいこと</p>
+      <ul class="pds-tags"><li class="pds-tag">困っている業務</li><li class="pds-tag">現在の配送体制</li><li class="pds-tag">対象の庫内・配送工程</li><li class="pds-tag">共有可能な運行データ（お持ちの場合）</li></ul>
+          </div>
+  </div>
+</section>
+
+<!-- ===== 08 FAQ：初期表示3問＋残り3問を展開（PAGE 01・02のFAQ部品） ===== -->
+<section class="pds-sec pds-faq-sec" id="faq" aria-labelledby="pds-faq-h" data-pds-section="08">
+  <div class="pds-in pds-faq-sec__in">
+    <div class="pds-faq-sec__head">
+      <p class="pds-label"><span>08</span><i></i><span>FAQ</span></p>
+      <h2 class="pds-h2" id="pds-faq-h">配送業務の<br class="pds-wide">改善に関する<br>よくあるご質問</h2>
+    </div>
+    <div class="pds-faq" data-pds-faq>
+      <details data-pds-acc><summary><span class="pds-faq__q" aria-hidden="true">Q.</span><span>配送を委託せず、改善だけ相談できますか？</span><span class="pds-pm" aria-hidden="true"></span></summary>
+        <div class="pds-faq__ans"><span class="pds-faq__a" aria-hidden="true">A.</span><p>はい。配送業務の委託を前提としない改善相談も可能です。現在の配送体制や委託先を維持しながら、お客様の課題に合わせた改善方法をご提案します。</p></div></details>
+      <details data-pds-acc><summary><span class="pds-faq__q" aria-hidden="true">Q.</span><span>どのような業務が改善相談の対象ですか？</span><span class="pds-pm" aria-hidden="true"></span></summary>
+        <div class="pds-faq__ans"><span class="pds-faq__a" aria-hidden="true">A.</span><p>荷待ち時間の削減、車両運用や配送ルートの見直し、配送管理や事務作業の効率化などが対象です。庫内作業から配送まで、複数の工程にまたがる課題についてもご相談いただけます。</p></div></details>
+      <details data-pds-acc><summary><span class="pds-faq__q" aria-hidden="true">Q.</span><span>改善にかかる期間・費用を教えてください。</span><span class="pds-pm" aria-hidden="true"></span></summary>
+        <div class="pds-faq__ans"><span class="pds-faq__a" aria-hidden="true">A.</span><p>対象となる業務や課題、支援内容によって異なります。現在の状況やご要望をお伺いしたうえで、改善に向けた進め方や期間、費用をご案内します。</p></div></details>
+      <details class="pds-faq__rest" data-pds-acc data-pds-open-wide>
+        <summary class="pds-faq__restbtn" data-gtm="eff_faq_more">ほかの質問を見る（3問）<span class="pds-pm" aria-hidden="true"></span></summary>
+        <div class="pds-faq__restbody">
+          <details data-pds-acc><summary><span class="pds-faq__q" aria-hidden="true">Q.</span><span>相談時に必要な情報は何ですか？</span><span class="pds-pm" aria-hidden="true"></span></summary>
+            <div class="pds-faq__ans"><span class="pds-faq__a" aria-hidden="true">A.</span><p>現在の配送体制や、お困りの業務についてお聞かせください。運行データや配送実績などの資料をお持ちの場合は、より具体的な検討が可能です。改善したい内容が明確になっていない段階でもご相談ください。</p></div></details>
+          <details data-pds-acc><summary><span class="pds-faq__q" aria-hidden="true">Q.</span><span>DTSだけを利用することはできますか？</span><span class="pds-pm" aria-hidden="true"></span></summary>
+            <div class="pds-faq__ans"><span class="pds-faq__a" aria-hidden="true">A.</span><p>DTSの利用についてもご相談いただけます。現在の配送体制やご利用目的をお伺いしたうえで、利用方法や対応条件をご案内します。</p></div></details><!-- TBD:DTS単体 DTS単体提供の条件は未確認（Figmaの編集メモ） -->
+          <details data-pds-acc><summary><span class="pds-faq__q" aria-hidden="true">Q.</span><span>配送業務の委託もあわせて相談できますか？</span><span class="pds-pm" aria-hidden="true"></span></summary>
+            <div class="pds-faq__ans"><span class="pds-faq__a" aria-hidden="true">A.</span><p>はい。配送業務の委託と改善支援をあわせてご相談いただけます。関東圏を中心に、食品のチルド配送に対応しています。具体的な配送条件については、個別にご相談ください。</p></div></details>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 09 CONTACT（PAGE 02のCONTACTを流用。ボタン1つ・タグなしはFigmaどおり） ===== -->
+<section class="pds-sec pds-contact" id="contact" aria-labelledby="pds-ct-h" data-pds-sticky-hide data-pds-section="09" data-pds-loop>
+  <svg class="pds-contact__route pds-sp" aria-hidden="true" viewBox="0 0 390 420" preserveAspectRatio="none"><path d="M-10 250 C 80 210, 120 310, 200 270 S 320 170, 400 210" fill="none" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 9" vector-effect="non-scaling-stroke"/></svg>
+  <svg class="pds-contact__route-pc pds-wide" aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice"><path d="M-20 470 C 160 420, 260 540, 420 500 S 640 360, 760 420 S 980 560, 1120 470 S 1300 330, 1460 380" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 10"></path>
+<circle cx="420" cy="500" r="6" fill="#CF1230" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2"></circle>
+<circle cx="760" cy="420" r="6" fill="#CF1230" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2"></circle>
+<circle cx="1120" cy="470" r="6" fill="#FFFFFF" fill-opacity="0.8"></circle>
+<g transform="translate(1250 330) rotate(-14)" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.4" stroke-linejoin="round"><path d="M0 8h56v40H0zM56 20h20l12 14v14H56z"></path><circle cx="16" cy="52" r="7" fill="#CF1230"></circle><circle cx="70" cy="52" r="7" fill="#CF1230"></circle></g></svg>
+  <div class="pds-in pds-contact__in" style="position:relative">
+    <div class="pds-sticker pds-esticker" aria-hidden="true" data-pds-spin="10"><svg viewBox="0 0 132 132" aria-hidden="true"><path d="M8.21 58.91 8.38 57.06Q8.39 56.98 8.45 56.93Q8.51 56.88 8.59 56.89L19.36 57.89Q19.44 57.9 19.49 57.96Q19.54 58.02 19.53 58.1L19.36 59.97Q19.35 60.05 19.29 60.1Q19.23 60.15 19.15 60.14L12 59.47Q11.93 59.46 11.93 59.5Q11.93 59.53 11.97 59.56L14.05 61.01Q14.17 61.1 14.17 61.15Q14.17 61.2 14.03 61.27L11.72 62.3Q11.67 62.33 11.66 62.36Q11.66 62.39 11.72 62.4L18.88 63.07Q18.96 63.08 19.01 63.14Q19.06 63.2 19.05 63.28L18.87 65.14Q18.87 65.22 18.81 65.27Q18.75 65.32 18.67 65.32L7.9 64.31Q7.82 64.3 7.77 64.24Q7.72 64.18 7.72 64.1L7.9 62.27Q7.91 62.11 8.04 62.04L10.71 60.86Q10.78 60.82 10.72 60.76L8.31 59.16Q8.19 59.08 8.21 58.91ZM17.46 53.43 12.59 51.83Q11.23 51.38 10.68 50.27Q10.14 49.16 10.6 47.77Q11.06 46.37 12.15 45.79Q13.25 45.22 14.62 45.67L19.48 47.27Q20.85 47.72 21.39 48.83Q21.94 49.95 21.48 51.35Q21.02 52.74 19.92 53.31Q18.83 53.88 17.46 53.43ZM18.87 49.44 13.82 47.78Q13.34 47.62 12.96 47.78Q12.57 47.94 12.43 48.37Q12.29 48.8 12.51 49.14Q12.72 49.49 13.21 49.65L18.25 51.31Q18.74 51.47 19.12 51.32Q19.5 51.17 19.64 50.74Q19.78 50.32 19.57 49.96Q19.36 49.6 18.87 49.44ZM24.72 43.13 14.24 39.61 14.18 39.59Q14.05 39.52 14.14 39.36L15.19 37.59Q15.29 37.42 15.45 37.5L22.07 40.12Q22.14 40.14 22.15 40.11Q22.17 40.08 22.12 40.04L16.6 35.54Q16.46 35.44 16.55 35.27L17.57 33.55Q17.68 33.37 17.83 33.52L25.98 40.99Q26.11 41.11 26.03 41.26L24.98 43.04Q24.89 43.19 24.72 43.13ZM26.44 25.89 24.18 28.36Q24.13 28.42 24.18 28.47L26.05 30.18Q26.11 30.23 26.16 30.17L27.46 28.76Q27.51 28.7 27.59 28.69Q27.67 28.69 27.73 28.74L28.87 29.79Q28.93 29.85 28.94 29.93Q28.94 30 28.89 30.06L27.59 31.48Q27.54 31.54 27.6 31.59L29.47 33.31Q29.53 33.36 29.59 33.31L31.84 30.84Q31.9 30.78 31.98 30.78Q32.06 30.77 32.11 30.83L33.26 31.87Q33.32 31.93 33.32 32.01Q33.33 32.09 33.27 32.15L29.57 36.19Q29.51 36.25 29.43 36.26Q29.35 36.26 29.3 36.21L21.32 28.9Q21.26 28.85 21.25 28.77Q21.25 28.69 21.3 28.63L25.01 24.58Q25.06 24.53 25.14 24.52Q25.22 24.52 25.28 24.57L26.43 25.62Q26.48 25.67 26.49 25.75Q26.49 25.83 26.44 25.89ZM40.83 13.62 41.58 14.98Q41.62 15.05 41.6 15.12Q41.58 15.2 41.51 15.24L39.76 16.21Q39.69 16.25 39.73 16.32L44.11 24.18Q44.15 24.25 44.12 24.32Q44.1 24.4 44.03 24.44L42.4 25.35Q42.33 25.39 42.25 25.37Q42.18 25.34 42.14 25.27L37.76 17.42Q37.72 17.35 37.65 17.39L35.97 18.32Q35.9 18.36 35.83 18.34Q35.75 18.32 35.71 18.25L34.96 16.89Q34.92 16.82 34.94 16.75Q34.96 16.67 35.03 16.63L40.56 13.55Q40.63 13.51 40.71 13.53Q40.79 13.55 40.83 13.62ZM48.09 19.16 46.58 14.27Q46.15 12.9 46.74 11.81Q47.32 10.72 48.73 10.29Q50.13 9.85 51.24 10.41Q52.34 10.98 52.77 12.35L54.28 17.24Q54.71 18.62 54.12 19.71Q53.52 20.8 52.12 21.23Q50.71 21.67 49.62 21.1Q48.52 20.54 48.09 19.16ZM52.16 18 50.58 12.93Q50.43 12.44 50.08 12.22Q49.73 12 49.3 12.14Q48.87 12.27 48.71 12.65Q48.55 13.02 48.7 13.51L50.28 18.59Q50.43 19.07 50.77 19.29Q51.12 19.51 51.55 19.38Q51.97 19.25 52.14 18.87Q52.31 18.49 52.16 18ZM58.36 16.59 57.88 11.2Q57.76 9.83 58.55 8.93Q59.35 8.03 60.78 7.91Q62.22 7.78 63.17 8.53Q64.12 9.28 64.24 10.65L64.3 11.25Q64.3 11.33 64.25 11.39Q64.2 11.45 64.12 11.46L62.26 11.63Q62.18 11.64 62.12 11.59Q62.06 11.53 62.05 11.45L61.99 10.82Q61.95 10.34 61.67 10.07Q61.39 9.8 60.96 9.83Q60.54 9.87 60.31 10.19Q60.08 10.51 60.13 10.98L60.61 16.4Q60.66 16.88 60.94 17.15Q61.22 17.42 61.63 17.39Q62.06 17.35 62.29 17.03Q62.52 16.71 62.48 16.24L62.36 14.96Q62.36 14.88 62.28 14.89L61.57 14.95Q61.5 14.96 61.43 14.91Q61.37 14.86 61.37 14.78L61.24 13.36Q61.23 13.28 61.28 13.22Q61.33 13.16 61.41 13.15L64.25 12.9Q64.33 12.89 64.39 12.94Q64.45 12.99 64.46 13.07L64.72 16.02Q64.85 17.39 64.04 18.29Q63.24 19.19 61.81 19.32Q60.37 19.44 59.43 18.7Q58.49 17.96 58.36 16.59ZM75.35 10.44 72.03 10.06Q71.95 10.05 71.94 10.13L71.65 12.64Q71.64 12.72 71.72 12.73L73.63 12.95Q73.71 12.96 73.76 13.02Q73.81 13.08 73.8 13.16L73.62 14.7Q73.61 14.78 73.55 14.83Q73.49 14.88 73.41 14.87L71.5 14.65Q71.42 14.64 71.41 14.72L71.12 17.25Q71.11 17.33 71.19 17.34L74.51 17.72Q74.59 17.73 74.64 17.79Q74.69 17.86 74.68 17.94L74.5 19.48Q74.49 19.56 74.43 19.61Q74.36 19.66 74.29 19.65L68.83 19.01Q68.75 19 68.71 18.94Q68.66 18.88 68.67 18.8L69.91 8.06Q69.92 7.98 69.98 7.93Q70.05 7.88 70.13 7.89L75.58 8.52Q75.66 8.53 75.71 8.59Q75.76 8.65 75.75 8.73L75.57 10.28Q75.56 10.36 75.5 10.4Q75.43 10.45 75.35 10.44ZM87.49 12.01 87 13.49Q86.97 13.56 86.9 13.6Q86.83 13.63 86.76 13.61L84.86 12.98Q84.78 12.95 84.76 13.03L81.92 21.56Q81.89 21.64 81.82 21.67Q81.75 21.71 81.68 21.68L79.9 21.09Q79.82 21.07 79.79 21Q79.75 20.93 79.78 20.85L82.62 12.32Q82.64 12.24 82.57 12.22L80.74 11.61Q80.67 11.58 80.63 11.51Q80.6 11.44 80.62 11.37L81.11 9.89Q81.14 9.82 81.21 9.78Q81.28 9.75 81.35 9.77L87.37 11.77Q87.44 11.8 87.48 11.87Q87.51 11.94 87.49 12.01ZM96.51 16.43 98.12 17.38Q98.19 17.42 98.21 17.49Q98.23 17.57 98.19 17.64L92.7 26.96Q92.65 27.03 92.58 27.04Q92.5 27.06 92.43 27.02L90.82 26.07Q90.75 26.03 90.73 25.96Q90.71 25.88 90.75 25.81L92.97 22.05Q93.01 21.98 92.94 21.94L91.56 21.13Q91.5 21.08 91.46 21.15L89.24 24.92Q89.2 24.98 89.12 25Q89.04 25.02 88.97 24.98L87.36 24.03Q87.29 23.99 87.27 23.92Q87.25 23.84 87.29 23.77L92.79 14.45Q92.83 14.38 92.9 14.36Q92.98 14.35 93.05 14.39L94.66 15.34Q94.73 15.38 94.75 15.45Q94.77 15.53 94.73 15.6L92.52 19.35Q92.48 19.42 92.55 19.46L93.93 20.27Q94 20.31 94.04 20.24L96.25 16.49Q96.29 16.42 96.36 16.4Q96.44 16.39 96.51 16.43ZM106.05 26.38 103.58 24.13Q103.52 24.07 103.47 24.13L101.76 26Q101.71 26.06 101.77 26.11L103.19 27.41Q103.25 27.46 103.25 27.54Q103.25 27.62 103.2 27.68L102.15 28.82Q102.1 28.88 102.02 28.89Q101.94 28.89 101.88 28.84L100.46 27.54Q100.41 27.49 100.35 27.55L98.64 29.43Q98.58 29.48 98.64 29.54L101.11 31.79Q101.17 31.85 101.18 31.93Q101.18 32 101.12 32.06L100.08 33.21Q100.02 33.27 99.95 33.27Q99.87 33.28 99.81 33.22L95.75 29.52Q95.69 29.47 95.69 29.39Q95.69 29.31 95.74 29.25L103.03 21.26Q103.09 21.2 103.16 21.2Q103.24 21.2 103.3 21.25L107.36 24.95Q107.42 25 107.42 25.08Q107.42 25.16 107.37 25.22L106.32 26.37Q106.27 26.43 106.19 26.43Q106.11 26.43 106.05 26.38ZM104.9 39.31 107.76 35.72Q107.79 35.66 107.76 35.62L107.44 35.18Q107.39 35.12 107.33 35.16L103.79 37.72Q103.72 37.77 103.65 37.75Q103.57 37.74 103.52 37.68L102.42 36.16Q102.38 36.09 102.39 36.02Q102.4 35.94 102.47 35.89L111.24 29.56Q111.3 29.51 111.38 29.53Q111.46 29.54 111.51 29.6L113.4 32.22Q113.91 32.94 113.97 33.74Q114.03 34.55 113.63 35.3Q113.23 36.06 112.42 36.64Q111.66 37.19 110.86 37.32Q110.07 37.45 109.37 37.17Q109.34 37.15 109.31 37.15Q109.28 37.15 109.26 37.18L106.3 41.14L106.25 41.19Q106.12 41.28 106.02 41.14L104.9 39.58Q104.79 39.44 104.9 39.31ZM111.08 32.46 108.86 34.06Q108.8 34.1 108.84 34.17L109.26 34.75Q109.55 35.16 110.06 35.18Q110.56 35.2 111.09 34.82Q111.63 34.43 111.77 33.94Q111.9 33.46 111.61 33.06L111.19 32.47Q111.14 32.41 111.08 32.46ZM111.64 43.14 117.82 39.91Q117.9 39.88 117.97 39.91Q118.05 39.93 118.08 40L118.89 41.69Q118.92 41.76 118.9 41.84Q118.87 41.91 118.8 41.95L112.41 44.76Q112.34 44.79 112.26 44.77Q112.19 44.74 112.15 44.67L111.55 43.4Q111.51 43.33 111.54 43.25Q111.56 43.18 111.64 43.14ZM109 44.01Q109.51 43.77 109.98 43.94Q110.45 44.1 110.69 44.61Q110.93 45.11 110.76 45.58Q110.59 46.04 110.09 46.28Q109.6 46.51 109.12 46.35Q108.64 46.19 108.41 45.7Q108.17 45.21 108.34 44.73Q108.51 44.25 109 44.01ZM120.43 62.89a1.44 1.44 0 1 0 -2.88 0a1.44 1.44 0 1 0 2.88 0ZM119.54 88.88 118.86 90.61Q118.83 90.68 118.76 90.71Q118.69 90.75 118.61 90.72L108.55 86.75Q108.47 86.72 108.44 86.65Q108.41 86.58 108.44 86.51L109.12 84.76Q109.15 84.69 109.23 84.66Q109.3 84.63 109.37 84.65L116.06 87.29Q116.12 87.31 116.13 87.28Q116.14 87.25 116.11 87.2L114.51 85.23Q114.42 85.11 114.44 85.07Q114.46 85.02 114.6 84.99L117.12 84.64Q117.17 84.63 117.18 84.6Q117.2 84.57 117.14 84.55L110.45 81.92Q110.38 81.89 110.35 81.81Q110.31 81.74 110.34 81.67L111.03 79.92Q111.06 79.85 111.13 79.82Q111.2 79.79 111.28 79.82L121.34 83.78Q121.42 83.81 121.45 83.88Q121.48 83.95 121.45 84.03L120.78 85.74Q120.72 85.89 120.57 85.92L117.68 86.31Q117.6 86.33 117.65 86.4L119.51 88.61Q119.6 88.72 119.54 88.88ZM109.13 91.57 113.36 94.46Q114.55 95.28 114.76 96.49Q114.98 97.7 114.15 98.92Q113.32 100.13 112.11 100.38Q110.89 100.63 109.7 99.81L105.48 96.92Q104.29 96.11 104.07 94.89Q103.86 93.67 104.69 92.45Q105.52 91.24 106.73 91Q107.94 90.76 109.13 91.57ZM106.67 95.01 111.05 98Q111.48 98.29 111.89 98.24Q112.3 98.2 112.55 97.83Q112.81 97.46 112.7 97.06Q112.59 96.67 112.17 96.38L107.78 93.38Q107.36 93.09 106.95 93.13Q106.54 93.18 106.29 93.55Q106.04 93.92 106.14 94.32Q106.25 94.72 106.67 95.01ZM99.29 99.45 108.38 105.74 108.44 105.78Q108.54 105.88 108.41 106L106.91 107.42Q106.77 107.55 106.64 107.43L101 103.07Q100.94 103.04 100.92 103.06Q100.9 103.08 100.93 103.14L104.98 108.99Q105.09 109.13 104.95 109.26L103.5 110.64Q103.35 110.78 103.24 110.6L97.49 101.15Q97.39 101 97.52 100.88L99.02 99.46Q99.15 99.34 99.29 99.45ZM92.85 115.53 95.71 113.78Q95.78 113.74 95.73 113.67L94.42 111.52Q94.37 111.45 94.31 111.49L92.67 112.49Q92.6 112.53 92.52 112.51Q92.45 112.49 92.4 112.43L91.6 111.1Q91.55 111.03 91.57 110.96Q91.59 110.88 91.66 110.84L93.3 109.84Q93.37 109.8 93.32 109.73L92 107.56Q91.96 107.49 91.89 107.53L89.03 109.27Q88.97 109.31 88.89 109.29Q88.81 109.28 88.77 109.21L87.96 107.88Q87.92 107.81 87.94 107.74Q87.96 107.66 88.03 107.62L92.71 104.76Q92.78 104.72 92.86 104.74Q92.93 104.76 92.97 104.82L98.61 114.06Q98.65 114.12 98.63 114.2Q98.61 114.28 98.55 114.32L93.86 117.18Q93.79 117.22 93.72 117.2Q93.64 117.18 93.6 117.12L92.79 115.79Q92.75 115.72 92.77 115.65Q92.78 115.57 92.85 115.53ZM75.62 123.31 75.27 121.8Q75.25 121.72 75.3 121.66Q75.34 121.59 75.42 121.57L77.36 121.12Q77.44 121.1 77.42 121.02L75.4 112.26Q75.38 112.18 75.43 112.12Q75.47 112.05 75.55 112.03L77.37 111.61Q77.45 111.59 77.52 111.64Q77.58 111.68 77.6 111.76L79.62 120.52Q79.64 120.6 79.72 120.58L81.59 120.15Q81.67 120.13 81.73 120.17Q81.8 120.21 81.82 120.29L82.17 121.8Q82.19 121.88 82.14 121.95Q82.1 122.01 82.02 122.03L75.85 123.46Q75.77 123.47 75.71 123.43Q75.64 123.39 75.62 123.31ZM70.18 115.97 70.27 121.09Q70.3 122.53 69.44 123.41Q68.57 124.29 67.1 124.32Q65.63 124.35 64.73 123.5Q63.82 122.65 63.8 121.21L63.7 116.09Q63.67 114.65 64.54 113.77Q65.42 112.89 66.89 112.86Q68.36 112.84 69.26 113.68Q70.15 114.53 70.18 115.97ZM65.95 115.95 66.05 121.26Q66.06 121.78 66.34 122.08Q66.62 122.39 67.07 122.38Q67.51 122.37 67.77 122.06Q68.03 121.74 68.02 121.23L67.92 115.92Q67.91 115.4 67.64 115.1Q67.37 114.79 66.92 114.8Q66.48 114.81 66.21 115.12Q65.94 115.44 65.95 115.95ZM59.6 115.59 58.56 120.89Q58.3 122.25 57.29 122.89Q56.27 123.53 54.86 123.25Q53.45 122.98 52.74 121.99Q52.04 121.01 52.3 119.66L52.42 119.06Q52.43 118.98 52.5 118.94Q52.56 118.9 52.64 118.91L54.48 119.27Q54.56 119.28 54.6 119.35Q54.65 119.41 54.63 119.49L54.51 120.12Q54.42 120.59 54.61 120.93Q54.81 121.27 55.23 121.35Q55.64 121.43 55.95 121.19Q56.25 120.95 56.35 120.48L57.39 115.14Q57.48 114.67 57.28 114.33Q57.09 113.99 56.68 113.91Q56.26 113.83 55.95 114.07Q55.64 114.31 55.55 114.78L55.3 116.04Q55.29 116.12 55.37 116.13L56.06 116.27Q56.14 116.28 56.18 116.35Q56.23 116.41 56.21 116.49L55.94 117.89Q55.92 117.97 55.86 118.01Q55.79 118.06 55.71 118.04L52.92 117.5Q52.84 117.48 52.79 117.42Q52.75 117.35 52.77 117.27L53.33 114.37Q53.59 113.02 54.62 112.38Q55.64 111.73 57.05 112.01Q58.46 112.28 59.16 113.26Q59.86 114.24 59.6 115.59ZM41.57 116.76 44.65 118.06Q44.73 118.09 44.76 118.02L45.74 115.69Q45.77 115.61 45.69 115.58L43.92 114.84Q43.85 114.81 43.82 114.73Q43.79 114.66 43.82 114.59L44.42 113.15Q44.45 113.08 44.52 113.05Q44.6 113.02 44.67 113.05L46.44 113.8Q46.52 113.83 46.55 113.75L47.53 111.41Q47.56 111.33 47.49 111.3L44.41 110.01Q44.33 109.98 44.3 109.9Q44.27 109.83 44.3 109.76L44.9 108.33Q44.93 108.25 45.01 108.22Q45.08 108.19 45.15 108.22L50.21 110.35Q50.29 110.38 50.32 110.45Q50.35 110.52 50.32 110.6L46.13 120.57Q46.1 120.64 46.03 120.67Q45.95 120.7 45.88 120.67L40.82 118.55Q40.75 118.52 40.72 118.45Q40.69 118.37 40.72 118.3L41.32 116.87Q41.35 116.79 41.42 116.76Q41.5 116.73 41.57 116.76ZM30.35 111.88 31.23 110.61Q31.28 110.54 31.35 110.52Q31.43 110.51 31.5 110.56L33.14 111.69Q33.21 111.73 33.26 111.67L38.35 104.26Q38.4 104.2 38.48 104.18Q38.55 104.17 38.62 104.21L40.16 105.27Q40.23 105.32 40.24 105.4Q40.26 105.47 40.21 105.54L35.11 112.95Q35.07 113.01 35.13 113.06L36.72 114.15Q36.78 114.19 36.8 114.27Q36.81 114.35 36.77 114.41L35.89 115.69Q35.84 115.76 35.76 115.77Q35.69 115.79 35.62 115.74L30.4 112.15Q30.33 112.11 30.32 112.03Q30.3 111.95 30.35 111.88ZM22.91 105.14 21.63 103.78Q21.57 103.72 21.57 103.64Q21.58 103.56 21.63 103.5L29.5 96.08Q29.56 96.03 29.64 96.03Q29.72 96.03 29.77 96.09L31.06 97.45Q31.11 97.51 31.11 97.59Q31.11 97.67 31.05 97.72L27.87 100.72Q27.81 100.78 27.87 100.83L28.97 102Q29.02 102.06 29.08 102L32.26 99Q32.32 98.95 32.4 98.95Q32.47 98.95 32.53 99.01L33.81 100.37Q33.87 100.43 33.87 100.51Q33.86 100.59 33.81 100.65L25.94 108.07Q25.88 108.12 25.8 108.12Q25.72 108.12 25.67 108.06L24.38 106.7Q24.33 106.64 24.33 106.56Q24.33 106.48 24.39 106.43L27.56 103.44Q27.61 103.38 27.56 103.33L26.46 102.16Q26.41 102.1 26.35 102.16L23.18 105.15Q23.12 105.2 23.04 105.2Q22.97 105.2 22.91 105.14ZM16.51 92.92 18.26 95.78Q18.3 95.84 18.37 95.8L20.52 94.48Q20.59 94.44 20.55 94.37L19.55 92.73Q19.51 92.67 19.52 92.59Q19.54 92.51 19.61 92.47L20.94 91.66Q21 91.62 21.08 91.64Q21.16 91.66 21.2 91.72L22.2 93.36Q22.24 93.43 22.31 93.39L24.48 92.06Q24.55 92.02 24.51 91.95L22.76 89.1Q22.72 89.03 22.74 88.95Q22.76 88.87 22.83 88.83L24.15 88.02Q24.22 87.98 24.29 88Q24.37 88.02 24.41 88.09L27.28 92.77Q27.32 92.83 27.3 92.91Q27.28 92.99 27.21 93.03L17.99 98.68Q17.92 98.72 17.85 98.7Q17.77 98.68 17.73 98.61L14.86 93.93Q14.82 93.87 14.84 93.79Q14.86 93.71 14.92 93.67L16.25 92.86Q16.32 92.82 16.39 92.84Q16.47 92.86 16.51 92.92ZM21.22 80.83 17.47 83.47Q17.42 83.53 17.44 83.57L17.62 84.08Q17.65 84.16 17.73 84.13L21.84 82.66Q21.91 82.63 21.99 82.67Q22.06 82.7 22.08 82.78L22.71 84.54Q22.74 84.61 22.71 84.68Q22.67 84.76 22.6 84.78L12.42 88.43Q12.34 88.45 12.27 88.42Q12.2 88.39 12.17 88.31L11.08 85.27Q10.78 84.44 10.95 83.65Q11.12 82.86 11.72 82.25Q12.31 81.63 13.25 81.3Q14.13 80.98 14.93 81.08Q15.73 81.17 16.33 81.64Q16.35 81.67 16.38 81.67Q16.41 81.68 16.43 81.65L20.38 78.68L20.44 78.64Q20.59 78.59 20.65 78.75L21.29 80.56Q21.35 80.73 21.22 80.83ZM13.37 85.69 15.95 84.77Q16.02 84.74 16 84.66L15.75 83.99Q15.59 83.52 15.11 83.36Q14.64 83.2 14.02 83.42Q13.39 83.64 13.12 84.07Q12.86 84.5 13.03 84.96L13.27 85.64Q13.3 85.72 13.37 85.69ZM15.81 75.27 8.97 76.65Q8.89 76.66 8.82 76.62Q8.76 76.57 8.75 76.49L8.44 74.65Q8.43 74.57 8.47 74.5Q8.52 74.44 8.6 74.42L15.51 73.5Q15.59 73.49 15.66 73.53Q15.72 73.58 15.74 73.66L15.97 75.05Q15.98 75.13 15.93 75.19Q15.89 75.26 15.81 75.27ZM18.58 75.16Q18.03 75.26 17.62 74.97Q17.22 74.68 17.13 74.12Q17.03 73.57 17.33 73.17Q17.62 72.78 18.17 72.69Q18.71 72.6 19.12 72.88Q19.53 73.17 19.62 73.71Q19.71 74.25 19.41 74.66Q19.12 75.07 18.58 75.16Z" fill="#CF1230"/></svg><svg width="26" height="18" viewBox="0 0 40 28" style="position:relative"><path d="M2 4h22v16H2zM24 10h8l6 6v4H24z" fill="none" stroke="#CF1230" stroke-width="2.4" stroke-linejoin="round"/><circle cx="10" cy="22" r="3.5" fill="#fff" stroke="#CF1230" stroke-width="2.4"/><circle cx="31" cy="22" r="3.5" fill="#fff" stroke="#CF1230" stroke-width="2.4"/></svg></div>
+    <p class="pds-label"><span>09</span><i></i><span>CONTACT</span></p>
+    <h2 class="pds-contact__h2 pds-ect__h2" id="pds-ct-h">物流の困りごと、<br>まずは私たちに<br><span class="pds-ul pds-ul--onview" data-pds-draw>お聞かせください。<svg aria-hidden="true" viewBox="0 0 540 26" preserveAspectRatio="none"><path pathLength="1" d="M4 16 C 90 6, 180 20, 270 11 S 430 4, 532 12" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></svg></span></h2>
+    <p class="pds-contact__txt">まだ具体的な改善方法が決まっていなくても大丈夫です。</p>
+    <div class="pds-contact__cta">
+      <a class="pds-btn pds-btn--n" href="#contact" data-gtm="ct_consult" data-cta-position="contact">配送業務の改善について相談する<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><!-- TBD:URL consult -->
+    </div>
+    <p class="pds-ect__ok"><svg width="14" height="11" viewBox="0 0 14 11" aria-hidden="true"><path d="M1 5.5 5 9.5 13 1.5" fill="none" stroke="#fff" stroke-width="2"/></svg>配送業務の委託を伴わないご相談も可能です。</p>
+    <!-- ほかのページへの導線：PAGE 01・02と同じデザイン（区切り線・丸型矢印） -->
+    <nav class="pds-xlinks" aria-label="ほかのページ">
+      <a href="../" data-gtm="ct_more_top" data-cta-position="contact"><span><b>サービスTOP</b></span><span class="pds-circle" aria-hidden="true"><svg width="16" height="11" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a><!-- TBD:URL top -->
+      <a href="#contact" data-gtm="ct_more_vehicle" data-cta-position="contact"><span><b>配送車両・委託先確保について詳しく見る</b><small>車両・対応エリア・配送条件</small></span><span class="pds-circle" aria-hidden="true"><svg width="16" height="11" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a><!-- TBD:URL vehicle（補足文はPAGE 01のPAGE 02導線と同じ文言） -->
+    </nav>
+  </div>
+</section>
+</main>
+
+<!-- ===== フッター（PAGE 01・02と共通。表示中を「配送業務効率化」へ） ===== -->
+<footer class="pds-ft" data-pds-sticky-hide>
+  <div class="pds-ft__in">
+    <div class="pds-ft__brand">
+      <img class="pds-ft__logo" src="assets/img/pal-logo.png" alt="PAL" width="80" height="32" loading="lazy">
+      <p class="pds-ft__name">株式会社PAL<i>｜</i>配送サービス</p>
+    </div>
+    <nav aria-label="フッター">
+      <ul class="pds-ft__main">
+        <li><a href="../">サービスTOP</a></li><!-- TBD:URL top -->
+        <li><a href="../vehicle/">配送車両・委託先確保</a></li><!-- TBD:URL vehicle -->
+        <li><a href="#fv" aria-current="page">配送業務効率化</a></li>
+      </ul>
+      <ul class="pds-ft__sub">
+        <li><a href="https://www.pal-style.co.jp/">コーポレートサイト ↗</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li><!-- TBD:URL privacy -->
+      </ul>
+    </nav>
+  </div>
+  <p class="pds-ft__copy">© PAL Co., Ltd.</p>
+</footer>
+
+<!-- ===== 追従CTA：目次＋相談（PAGE 02と同じ構成。JS無効時は表示しない） ===== -->
+<div class="pds-sticky pds-not-lg pds-vsticky" role="region" aria-label="お問い合わせと目次" aria-hidden="true" inert>
+  <button class="pds-toc-btn" type="button" data-pds-toc-open aria-haspopup="dialog" aria-controls="pds-toc" data-gtm="eff_index_open" data-cta-position="sticky">
+    <svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M6 2h13M6 8h13M6 14h13" stroke="currentColor" stroke-width="2"/><circle cx="2" cy="2" r="1.6" fill="#CF1230"/><circle cx="2" cy="8" r="1.6" fill="currentColor"/><circle cx="2" cy="14" r="1.6" fill="currentColor"/></svg><span>目次</span>
+  </button>
+  <a class="pds-btn pds-btn--p" href="#contact" data-gtm="sticky_consult" data-cta-position="sticky">配送業務の改善について相談する<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><!-- TBD:URL consult -->
+</div>
+
+<!-- ===== 目次ボトムシート（最下段は空ける） ===== -->
+<div class="pds-toc" id="pds-toc" role="dialog" aria-modal="true" aria-labelledby="pds-toc-h" hidden>
+  <div class="pds-toc__scrim" data-pds-toc-close></div>
+  <div class="pds-toc__sheet" tabindex="-1">
+    <span class="pds-toc__grip" aria-hidden="true"></span>
+    <div class="pds-toc__hd">
+      <p class="pds-toc__h" id="pds-toc-h"><small>INDEX</small>配送業務効率化</p>
+      <button type="button" class="pds-toc__x" data-pds-toc-close aria-label="目次を閉じる"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <ol class="pds-toc__list">
+      <li><a href="#challenges" data-gtm="eff_index_01"><b>01</b>お困りごと</a></li>
+      <li><a href="#service" data-gtm="eff_index_02"><b>02</b>3つの改善支援</a></li>
+      <li><a href="#benefits" data-gtm="eff_index_03"><b>03</b>改善前と改善後</a></li>
+      <li><a href="#dts" data-gtm="eff_index_04"><b>04</b>DTS・データ活用</a></li>
+      <li><a href="#case" data-gtm="eff_index_05"><b>05</b>改善事例</a></li>
+      <li><a href="#scope" data-gtm="eff_index_06"><b>06</b>支援形態</a></li>
+      <li><a href="#process" data-gtm="eff_index_07"><b>07</b>ご相談から改善まで</a></li>
+      <li><a href="#faq" data-gtm="eff_index_08"><b>08</b>よくあるご質問</a></li>
+      <li><a href="#contact" data-gtm="eff_index_09"><b>09</b>お問い合わせ</a></li>
+    </ol>
+  </div>
+</div>
+
+</div>
+<!-- ▲ .pds ここまで -->
+<script src="assets/js/pds.js" defer></script>
+<script src="assets/js/pds-efficiency.js" defer></script>
+
+<style data-preview-badge>
+#__pds_preview_badge{
+  position:fixed;right:12px;bottom:12px;z-index:99999;
+  background:#D91F26;color:#fff;font:600 11px/1.3 "Noto Sans JP",system-ui,sans-serif;
+  padding:8px 12px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.25);
+  letter-spacing:.04em;pointer-events:none;opacity:.92;
+  max-width:70vw;text-align:center;
+}
+#__pds_preview_badge small{display:block;font-weight:400;font-size:10px;opacity:.9;margin-top:2px}
+@media (max-width:420px){#__pds_preview_badge{right:8px;bottom:8px;padding:6px 9px;font-size:10px}}
+@media print{#__pds_preview_badge{display:none!important}}
+</style>
+
+<aside id="__pds_preview_badge" aria-hidden="true">社内確認用 PREVIEW<small>2026-12-17版｜業務効率化</small></aside>
+<script data-preview-noop>
+(function(){
+  // 未確定リンク (href="#") のクリックでページ先頭スクロールが発生しないようにする
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href="#"]');
+    if(!a) return;
+    e.preventDefault();
+  }, true);
+})();
+</script>
+</body>
+</html>

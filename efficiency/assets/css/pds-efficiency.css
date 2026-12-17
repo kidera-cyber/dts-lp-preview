@@ -1,0 +1,461 @@
+/* =========================================================
+   PAL 配送サービスサイト  PAGE 03「配送業務効率化」スマートフォン版
+   - 共通の pds.css（PAGE 01・02と同じファイル・変更なし）の後に読み込む
+   - すべて .pds--efficiency 配下に限定。新しい部品は pds- 接頭辞
+   - PAGE 02固有の部品（目次シート・番号タブ・横スワイプ・FAQの残り・CONTACTの導線など）は、
+     同じクラス名のまま .pds--efficiency に限定して移植（PAGE 02のファイルは読み込まない）
+   - 基準幅390px／対応320〜767px。タブレット・PCは pds-efficiency-pc.css（STEP 7）で追加
+   ========================================================= */
+
+/* ---------- 0. ページ固有のトークン・基本 ---------- */
+.pds--efficiency{--sticky-h:64px;scroll-padding-bottom:var(--sticky-h)}
+.pds--efficiency .pds-sec{scroll-margin-top:calc(var(--hd) + 4px)}
+@media (max-width:767px){.pds--efficiency .pds-sec{padding:44px 0}}
+.pds--efficiency .pds-n{font-family:var(--f-en);font-weight:700;letter-spacing:-.01em;font-style:normal}
+.pds--efficiency .pds-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pds--efficiency .pds-note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink2)}
+.pds--efficiency .pds-ul--sm>svg{bottom:-6px;height:9px;width:100%}
+.pds--efficiency .pds-menu__item[aria-current]{grid-template-columns:36px 40px minmax(0,1fr) auto}
+.pds--efficiency .pds-ft__main [aria-current="page"]{color:var(--red)}
+.pds--efficiency .pds-slot-ph{background:#E4E5EA}
+/* 背景の段（Figmaどおり）：ネイビー → オフホワイト → 白 → オフホワイト → ネイビー → 白 → オフホワイト → 白 → オフホワイト → 赤 */
+.pds-ech,.pds-eba,.pds-escope{background:var(--off)}
+.pds-esvc,.pds-ecase,.pds-eproc{background:#fff}
+.pds--efficiency .is-flash{background-color:#FBEBED!important;transition:background-color .6s}
+
+/* ---------- 1. 課題番号（1〜4）：サービス番号「01」・セクション番号「01 ―」と区別するため、
+   丸囲みの小さな数字（先頭の0なし・ネイビーの線）で統一 ---------- */
+.pds-iss{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border:1.5px solid var(--navy);border-radius:50%;background:#fff;font:700 12.5px/1 var(--f-en);color:var(--navy);letter-spacing:0}
+.pds-isstag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--navy)}
+
+/* ---------- 2. FV（ネイビー） ---------- */
+.pds-efv{position:relative;overflow:hidden;padding:0 0 26px;background:var(--navy);color:#fff}
+.pds-efv .pds-crumb ol{display:flex;flex-wrap:wrap;gap:0 8px;margin:0;padding:10px 0 0;list-style:none;font-size:12px;line-height:1.6;color:rgba(255,255,255,.7)}
+.pds-efv .pds-crumb li+li::before{content:"／";margin-right:8px;color:rgba(255,255,255,.35)}
+.pds-efv .pds-crumb a{text-decoration:none;display:inline-flex;min-height:24px;align-items:center}
+.pds-efv .pds-crumb [aria-current]{font-weight:700;color:#fff}
+.pds-eid{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding-top:12px;border-top:2px solid #fff}
+.pds-eid__num{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:36px;padding:0 4px;background:var(--red);font:700 28px/1 var(--f-en);color:#fff}
+.pds-eid__ico{flex:none;color:#fff;padding-left:10px;border-left:1px solid rgba(255,255,255,.3);width:42px;height:29px}
+.pds-eid__txt{display:flex;flex-direction:column;gap:2px}
+.pds-eid__txt small{font:600 10.5px/1 var(--f-en);letter-spacing:.16em;color:rgba(255,255,255,.75)}
+.pds-eid__txt b{font:900 15px/1.3 var(--f-h)}
+.pds-efv__h1{margin-top:18px;--h1:clamp(25px,7.6vw,30px);color:#fff}
+.pds-efv__h1 .pds-ul{color:#fff}
+.pds-efv__lead{margin:12px 0 0;font-size:14px;line-height:1.8;color:rgba(255,255,255,.86)}
+.pds-efv__ask{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;margin-top:16px;padding:12px 14px 4px;border:1px solid rgba(255,255,255,.35)}
+.pds-efv__askico{margin-top:3px}
+.pds-efv__askh{margin:0;font:700 14.5px/1.6 var(--f-h)}
+.pds-hl{box-shadow:inset 0 -3px 0 var(--red)}
+.pds-efv__askt{margin:2px 0 0;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.8)}
+.pds-efv .pds-efv__link{color:#fff}
+/* 写真コラージュ：390×300を基準に、すべて幅に比例して拡大縮小（重なり位置がずれない） */
+.pds-ecol{position:relative;margin-top:18px;margin-left:auto;max-width:560px;aspect-ratio:390/300}
+.pds-ecol>figure{position:absolute;overflow:visible;background:#2C3048}
+.pds-ecol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pds-ecol__main{right:0;top:0;width:89.75%;aspect-ratio:3/2}
+.pds-ecol__main img{object-position:62% 40%}
+.pds-ecol__sub{width:41%;outline:5px solid #fff}
+.pds-ecol__sub--a{left:5.1%;top:50%;aspect-ratio:3/2}
+.pds-ecol__sub--b{right:5.1%;top:64%;aspect-ratio:16/9}
+.pds-ecol__cap{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:5px;padding:5px 8px 5px 7px;background:var(--navy);font:700 11.5px/1 var(--f-h);color:#fff;white-space:nowrap}
+.pds-ecol__cap i{width:5px;height:5px;border-radius:50%;background:var(--red)}
+.pds-ecol__cap small{font:600 9px/1 var(--f-en);letter-spacing:.14em;color:rgba(255,255,255,.75)}
+.pds-ecol__main .pds-ecol__cap{left:auto;right:0;top:0;bottom:auto}
+.pds-ecol__route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pds-ecol__route path{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:2;stroke-linecap:round;stroke-dasharray:1.5 6;vector-effect:non-scaling-stroke}
+.pds-ecol__route circle{fill:var(--red)}
+.pds-mask--2{animation-delay:.3s}
+.pds-mask--3{animation-delay:.55s}
+.pds-ecol__route{animation:pds-efade .5s ease 1.2s both}
+@keyframes pds-efade{from{opacity:0}to{opacity:1}}
+
+/* リードは見出しとほぼ同じ問いかけのため、SPでは表示しない（HTMLには保持） */
+.pds-ech__lead{display:none}
+/* ---------- 3. 01 CHALLENGES：お悩みの行型リスト ---------- */
+.pds-chg{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0}
+.pds-chg__item{display:flex;flex-direction:column;align-items:center;padding:12px 8px 0;background:#fff;border-top:1px solid var(--line);text-align:center}
+.pds-chg__q{position:relative;z-index:1;margin:0;padding:6px 8px;width:100%;background:#fff;border:2px solid var(--navy);border-radius:2px;font:700 13.5px/1.5 var(--f-h);word-break:keep-all;text-wrap:balance}
+.pds-chg__q::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;margin-left:-6px;background:#fff;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
+.pds-chg__ill{width:min(128px,100%);height:auto;aspect-ratio:1/1;object-fit:contain;margin-top:-2px}
+.pds-chg .pds-iss-link{min-height:40px;justify-content:center;gap:5px;text-align:left;font-size:11.5px;line-height:1.35;color:var(--ink2);word-break:keep-all}
+.pds-chg .pds-iss-link>span:nth-child(2){border-bottom:0;padding:0}
+.pds-chg .pds-iss-link .pds-iss{width:18px;height:18px;font-size:11.5px}
+.pds-iss-link{word-break:keep-all;justify-content:center;text-align:left;font-size:12px;line-height:1.35}
+.pds-iss-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pds-iss-link>span:nth-child(2){border-bottom:1px solid rgba(32,35,55,.35);padding-bottom:1px}
+.pds-iss-link svg{color:var(--red);transition:transform .2s}
+.pds-iss-link:hover svg,.pds-iss-link:focus-visible svg{transform:translateX(3px)}
+.pds-iss-link:active{color:var(--red)}
+.pds-chbridge{position:relative;margin-top:20px;padding-top:28px;text-align:center}
+.pds-chbridge::before{content:"";position:absolute;left:50%;top:0;height:20px;border-left:2px dotted var(--red)}
+.pds-chbridge__h{margin:0;font:900 18px/1.55 var(--f-h)}
+.pds-chbridge__t{margin:6px 0 0;font-size:13px;line-height:1.75;color:var(--ink2)}
+
+/* ---------- 4. 02 SERVICE：26年の帯＋番号タブ＋横スワイプ ---------- */
+.pds-s26{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;margin-top:12px}
+.pds-s26__k{margin:0;padding-right:12px;border-right:1px solid var(--line);font:700 12px/1 var(--f-h);white-space:nowrap}
+.pds-s26__k .pds-n{font-size:38px;line-height:.85;color:var(--red);margin-right:2px}
+.pds-s26__h{margin:0;font:700 14px/1.6 var(--f-h)}
+.pds-s26__h small{display:block;margin-bottom:2px;font:700 10.5px/1.4 var(--f-b);color:var(--ink2)}
+.pds-s26__t{grid-column:1/-1;margin:12px 0 0;font-size:13px;line-height:1.8;color:var(--ink2)}
+/* 番号タブ（PAGE 02の .pds-tnav を3列で移植） */
+.pds-tcar{margin-top:18px}
+.pds-tnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--pad);border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.pds-tnav button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:60px;padding:8px 6px 9px 0;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ink2);-webkit-tap-highlight-color:transparent}
+.pds-tnav button+button{padding-left:8px;border-left:1px solid var(--line)}
+.pds-tnav b{font:700 20px/1 var(--f-en);color:rgba(32,35,55,.35);transition:color .2s}
+.pds-tnav span{font:700 11px/1.35 var(--f-b);letter-spacing:-.02em;word-break:keep-all}
+.pds-tnav button[aria-current="true"]{color:var(--navy)}
+.pds-tnav button[aria-current="true"] b{color:var(--red)}
+.pds-tnav button[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red)}
+.pds-tnav button+button[aria-current="true"]::after{left:8px}
+.pds-car__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% - var(--pad) * 2 - 20px);gap:12px;align-items:start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:14px var(--pad) 4px;scrollbar-width:none}
+.pds-car__track::-webkit-scrollbar{display:none}
+.pds-tcard{scroll-snap-align:start;min-width:0;transition:background-color .6s}
+.pds-tcard__ph{position:relative;aspect-ratio:5/2;overflow:visible}
+.pds-tcard__ph img{position:absolute;inset:0}
+.pds-tcard__num{position:absolute;left:0;bottom:-14px;padding:6px 10px 0 0;background:#fff;font:700 44px/.85 var(--f-en);color:var(--red)}
+.pds-scard__en{margin:24px 0 0;font:600 10.5px/1 var(--f-en);letter-spacing:.16em;color:var(--ink2)}
+.pds-scard__h{margin:6px 0 0;font:900 17.5px/1.5 var(--f-h)}
+.pds-tcard__txt{margin:6px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.pds-scard__dts{display:inline-flex;align-items:center;margin-left:6px;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pds-scard__dts::after{content:"";width:6px;height:6px;margin-left:5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.pds-checks__h{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-bottom:6px;border-bottom:2px solid var(--navy);font-size:12px;font-weight:700}
+.pds-checks__h::before{content:"";width:14px;height:2px;background:var(--red)}
+.pds-checks{list-style:none;margin:0;padding:0}
+.pds-checks li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;line-height:1.55}
+.pds-checks li::before{content:"";position:absolute;left:3px;top:13px;width:9px;height:5px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+.pds-scard__iss{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:24px 0 0}
+/* 主な改善内容：短いキーワードのタグ */
+.pds-kw{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
+.pds-kw li{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;background:var(--off);border:1px solid var(--line);font-size:12.5px;font-weight:700;line-height:1.4}
+.pds-kw li::before{content:"";flex:none;width:8px;height:4px;margin-top:-3px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+/* JS無効時：カードを縦に並べる */
+.pds--efficiency:not(.pds-js) .pds-car__track{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}
+.pds--efficiency:not(.pds-js) .pds-tnav{display:none}
+
+/* ---------- 5. 03 BENEFITS：BEFORE／AFTERのポイント別ビューア ---------- */
+.pds-ba{margin-top:16px}
+.pds-ba__seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pds-ba__seg [role="tab"]{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:56px;padding:7px 10px;border:1.5px solid var(--navy);border-radius:2px;background:#fff;color:var(--navy);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,border-color .2s}
+.pds-ba__seg b{font:700 19px/1 var(--f-en);letter-spacing:.04em}
+.pds-ba__seg span{font:700 10.5px/1.35 var(--f-b)}
+.pds-ba__seg [data-ba-state="before"][aria-selected="true"]{background:var(--navy);color:#fff}
+.pds-ba__seg [data-ba-state="after"]{border-color:var(--red);color:var(--red)}
+.pds-ba__seg [data-ba-state="after"] span{color:var(--navy)}
+.pds-ba__seg [data-ba-state="after"][aria-selected="true"]{background:var(--red);color:#fff}
+.pds-ba__seg [data-ba-state="after"][aria-selected="true"] span{color:#fff}
+.pds-ba__stage{position:relative;margin-top:10px;aspect-ratio:1446/1087;overflow:hidden;background:#F1F0EC;touch-action:pan-y}
+.pds-ba__canvas{position:absolute;inset:0;transform-origin:0 0;--s:1;--inv:1;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.pds-ba__img{position:absolute;inset:0;margin:0;transition:opacity .4s ease,visibility 0s linear 0s}
+.pds-ba__pic{position:absolute;inset:0}
+.pds-ba__head{display:none}
+.pds-ba__img img{width:100%;height:100%;object-fit:cover}
+.pds-ba__stage[data-state="before"] .pds-ba__img--a,.pds-ba__stage[data-state="after"] .pds-ba__img--b{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+/* 番号ピン：見た目28px／タップ領域44px。拡大時も大きさは変えない（--inv で打ち消し） */
+.pds-ba__pin{position:absolute;z-index:1;left:var(--x);top:var(--y);display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:transparent;cursor:pointer;font:700 15px/1 var(--f-en);color:#fff;isolation:isolate;transform:scale(var(--inv));-webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.pds-ba__pin::before{content:"";position:absolute;z-index:-1;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 1px 3px rgba(18,20,35,.35);transition:background-color .3s,transform .25s}
+.pds-ba__pin::after{content:"";position:absolute;z-index:-1;left:3px;top:3px;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--navy);background:rgba(255,255,255,.55);opacity:0;transition:opacity .25s,border-color .3s}
+.pds-ba__pin[aria-pressed="true"]::after{opacity:1}
+.pds-ba__img--a .pds-ba__pin::before{background:var(--red)}
+.pds-ba__img--a .pds-ba__pin::after{border-color:var(--red)}
+.pds-ba__pin.is-pulse::after{animation:pds-bapulse .9s ease-out 1}
+@keyframes pds-bapulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.pds-ba__zoom{position:absolute;right:8px;top:8px;z-index:2;display:flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border:1.5px solid var(--navy);border-radius:2px;background:rgba(255,255,255,.94);color:var(--navy);font:700 12px/1 var(--f-b);cursor:pointer}
+.pds-ba__zoom::before{content:"";position:absolute;inset:-4px}
+.pds-ba__zoom[aria-pressed="true"] .pds-ba__zplus{d:path("M4 6.5h5")}
+.pds-ba__mini{position:absolute;left:8px;top:8px;z-index:2;width:76px;aspect-ratio:1446/1087;border:2px solid #fff;box-shadow:0 1px 4px rgba(18,20,35,.35);background:#fff;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+.pds-ba__mini img{width:100%;height:100%;object-fit:cover}
+.pds-ba__mini i{position:absolute;border:2px solid var(--red);left:var(--mx,0);top:var(--my,0);width:var(--mw,100%);height:var(--mh,100%);transition:left .5s cubic-bezier(.3,.7,.2,1),top .5s cubic-bezier(.3,.7,.2,1)}
+.pds-ba.is-zoom .pds-ba__mini{opacity:1;visibility:visible;transition:opacity .25s}
+.pds-ba__cap{position:absolute;right:6px;bottom:4px;z-index:2;margin:0;padding:2px 6px;background:rgba(255,255,255,.85);font-size:10.5px;line-height:1.5;color:var(--ink2)}
+.pds-ba__stage[data-state="before"] .pds-ba__cap{visibility:hidden}
+/* 課題タブ（ピンと連動）：選択中は状態の色（BEFORE＝ネイビー／AFTER＝赤）で塗り、下の説明カードへ切り欠きでつなぐ */
+.pds-ba{--ba:var(--navy)}
+.pds-ba[data-state="after"]{--ba:var(--red)}
+.pds-ba__pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+.pds-ba__pts button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:62px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--navy);font:700 10.5px/1.35 var(--f-b);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s,color .2s}
+.pds-ba__ptl{word-break:keep-all}
+.pds-ba__pts button[aria-pressed="true"]{background:var(--ba);border-color:var(--ba);color:#fff}
+.pds-ba__pts button[aria-pressed="true"] .pds-iss{border-color:#fff;background:#fff;color:var(--ba)}
+.pds-ba__pts button[aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;background:var(--ba);transform:rotate(45deg);transition:background-color .2s}
+/* 選択中の課題の説明：タブの直下のカード（高さは最長の項目に固定） */
+.pds-ba__list{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.pds-ba__list li{grid-area:1/1;display:flex;flex-direction:column;gap:6px;padding:14px 14px 13px;background:#fff;border:2px solid var(--ba);visibility:hidden;opacity:0;transition:opacity .25s ease,border-color .2s}
+.pds-ba__list li.is-cur{visibility:visible;opacity:1}
+.pds-ba__ttl{display:none!important}
+.pds-ba__list p{margin:0;display:flex;align-items:baseline;gap:8px;font:700 14px/1.55 var(--f-h);transition:opacity .3s,color .3s}
+.pds-ba__list p b{flex:none;width:52px;font:700 12px/1 var(--f-en);letter-spacing:.06em}
+.pds-ba__b b{color:var(--navy)}
+.pds-ba__a{color:var(--red)}
+.pds-ba__a b{color:var(--red)}
+.pds-ba[data-state="before"] .pds-ba__a,.pds-ba[data-state="after"] .pds-ba__b{opacity:.42}
+/* JS無効時：画像を2枚縦に並べ、吹き出し4つずつを表示 */
+.pds--efficiency:not(.pds-js) .pds-ba__seg,
+.pds--efficiency:not(.pds-js) .pds-ba__pin,
+.pds--efficiency:not(.pds-js) .pds-ba__pts,
+.pds--efficiency:not(.pds-js) .pds-ba__mini,
+.pds--efficiency:not(.pds-js) .pds-ba__zoom{display:none}
+.pds--efficiency:not(.pds-js) .pds-ba__stage{aspect-ratio:auto;overflow:visible}
+.pds--efficiency:not(.pds-js) .pds-ba__canvas{position:static}
+.pds--efficiency:not(.pds-js) .pds-ba__img{position:static;opacity:1!important;visibility:visible!important;margin-bottom:12px}
+.pds--efficiency:not(.pds-js) .pds-ba__pic{position:relative;aspect-ratio:1446/1087}
+.pds--efficiency:not(.pds-js) .pds-ba__head{display:block;padding:6px var(--pad);font-weight:700;font-size:13px}
+.pds--efficiency:not(.pds-js) .pds-ba__head b{margin-right:8px;font-family:var(--f-en)}
+.pds--efficiency:not(.pds-js) .pds-ba__cap{position:static;visibility:visible}
+.pds--efficiency:not(.pds-js) .pds-ba__list{gap:8px;margin:0}
+.pds--efficiency:not(.pds-js) .pds-ba__ttl{display:flex!important;align-items:center;gap:8px;padding:0;border:0;background:none;font:700 14px/1.5 var(--f-h);color:var(--navy);text-align:left}
+.pds--efficiency:not(.pds-js) .pds-ba__list li{grid-area:auto;visibility:visible;opacity:1}
+.pds-baend{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+.pds-baend__h{margin:0;font:900 19px/1.6 var(--f-h)}
+.pds-baend .pds-tlink{margin-top:6px}
+
+/* ---------- 6. 04 DTS & DATA（ネイビー） ---------- */
+.pds-edts{background:var(--navy);color:#fff}
+.pds-edts .pds-label{color:#fff}.pds-edts .pds-label i{background:var(--red)}
+.pds-edts .pds-h2 strong{font-weight:900;box-shadow:inset 0 -3px 0 var(--red)}
+.pds-edts__lead{margin:12px 0 0;font-size:14px;line-height:1.85;color:rgba(255,255,255,.86)}
+.pds-dstep__live{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(207,18,48,.35)}
+.pds-dflow{margin-top:22px}
+.pds-dflow__no{display:flex;align-items:center;gap:10px;margin:0;font:700 13px/1 var(--f-en);letter-spacing:.14em;color:#fff}
+.pds-dflow__ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%}
+.pds-dflow__h{margin:10px 0 0;font:900 19px/1.45 var(--f-h)}
+.pds-dflow__t{margin:4px 0 14px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.86)}
+.pds-dflow__arrow{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0}
+.pds-dflow__arrow i{height:26px;border-left:2px dotted rgba(255,255,255,.55)}
+.pds-dflow__step--2{padding:16px 14px 16px;border:1px solid rgba(255,255,255,.3)}
+/* DTS画面イメージ（2026-12-17 差し替え：旧・車両位置マップの図解とトラックの動きを削除）
+   - 画像は比率を保ったまま全体を表示（トリミングなし）。SPはコンテンツ幅いっぱい
+   - 画像はリンク：JSが動かない場合も大きい画像を開ける。JSでは拡大表示（ダイアログ）を開く */
+.pds-dvis{min-width:0}
+.pds-dshot{margin:0}
+.pds-dshot__frame{position:relative;display:block;background:#fff;color:var(--navy);-webkit-tap-highlight-color:transparent}
+.pds-dshot__frame img{display:block;width:100%;height:auto}
+/* 拡大アイコンは画像の情報を隠さないよう、画像の外（注記の行の右端）に置く */
+.pds-dshot__zoom{position:absolute;right:0;top:calc(100% + 4px);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid rgba(255,255,255,.5);border-radius:50%;color:#fff;transition:background-color .2s,border-color .2s}
+.pds-dshot__frame:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pds-dshot__note{display:flex;align-items:center;min-height:32px;margin:4px 0 0;padding-right:44px;font-size:11px;line-height:1.6;color:rgba(255,255,255,.72)}
+/* STEP 01：画像の下に4項目（重いカードにせず、細い罫線で区切る）。SPは2×2 */
+.pds-dfeat{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.24)}
+.pds-dfeat li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:center;padding:12px 10px 12px 0;border-bottom:1px solid rgba(255,255,255,.24)}
+.pds-dfeat li:nth-child(even){padding-left:12px;padding-right:0;border-left:1px solid rgba(255,255,255,.24)}
+.pds-dfeat li:nth-last-child(-n+2){border-bottom:0}
+.pds-dfeat span{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}
+.pds-dfeat b{font:900 14px/1.3 var(--f-h)}
+.pds-dfeat small{font:600 8.5px/1 var(--f-en);letter-spacing:.12em;color:rgba(255,255,255,.6)}
+.pds-dfeat em{grid-column:2;font-style:normal;font-size:12px;line-height:1.55;color:rgba(255,255,255,.84)}
+/* STEP 02：画像をコンテンツ幅いっぱいに出すため、SP・タブレットでも枠線の囲みをやめる（PCと同じ見せ方） */
+.pds-dflow__step--2{padding:0;border:0}
+.pds-dvis>.pds-dmix{margin-top:18px}
+.pds-dmix__end .pds-ul{color:inherit;font-weight:900}
+/* STEP 01 → 02 の点線：スクロールに合わせて上から伸びる（--lp。JSが動かない・動きを減らす設定では最初から全部表示） */
+.pds-dflow__arrow{padding:14px 0}
+.pds-dflow__arrow i{height:40px;clip-path:inset(0 0 calc((1 - var(--lp,1)) * 100%) 0)}
+.pds-dflow__arrow svg{opacity:calc(.35 + var(--lp,1) * .65)}
+/* ENVIRONMENT：DTSの流れ（STEP 02のCO₂排出量）から続く点線 */
+.pds-env{position:relative}
+.pds-env::before{content:"";position:absolute;left:50%;bottom:100%;height:24px;border-left:2px dotted rgba(255,255,255,.55);clip-path:inset(0 0 calc((1 - var(--lp2,1)) * 100%) 0)}
+/* 表示されたときの動き（JSが .pds-wait を付けた要素のみ・初回だけ。動きを減らす設定では付けない） */
+.pds-js [data-eff-mix].pds-wait>div{opacity:0;transform:translateY(12px)}
+.pds-js [data-eff-mix].pds-wait>i span{opacity:0;transform:scale(.6)}
+.pds-js [data-eff-mix].is-in>div{opacity:1;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.pds-js [data-eff-mix].is-in>div+i+div{transition-delay:.12s}
+.pds-js [data-eff-mix].is-in>i span{opacity:1;transform:none;transition:opacity .3s ease .4s,transform .4s cubic-bezier(.2,.7,.3,1.3) .4s}
+.pds-js [data-eff-env].pds-wait{opacity:0;transform:translateY(16px)}
+.pds-js [data-eff-env].pds-wait .pds-env__co2>*{opacity:0;transform:scale(.85)}
+.pds-js [data-eff-env].is-in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.pds-js [data-eff-env].is-in .pds-env__co2>*{opacity:1;transform:none;transition:opacity .4s ease .3s,transform .5s cubic-bezier(.2,.7,.3,1) .3s}
+@media (max-width:767px){
+  /* SP：画像は上下の短いフェード（タブレット・PCは共通JSのマスクリビール） */
+  .pds-js [data-eff-fade].pds-wait{opacity:0;transform:translateY(12px)}
+  .pds-js [data-eff-fade].is-in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+}
+/* 拡大表示（JSで生成。背景のスクロールは止める） */
+.pds-dzoom{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:rgba(20,22,36,.95);opacity:0;transition:opacity .25s ease}
+.pds-dzoom[hidden]{display:none}
+.pds-dzoom.is-open{opacity:1}
+.pds-dzoom__bar{flex:none;display:flex;justify-content:flex-end;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+.pds-dzoom__close{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.pds-dzoom__close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pds-dzoom__body{flex:1;min-height:0;display:flex;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+.pds-dzoom__body:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:-2px}
+.pds-dzoom__body img{display:block;flex:none;margin:auto;max-width:none;height:auto;background:#fff}
+
+.pds-duse__h{margin:0;font:900 16px/1.55 var(--f-h)}
+.pds-duse__t{margin:6px 0 0;font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.82)}
+.pds-dmix{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.3)}
+.pds-dmix>div{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;padding:12px 0}
+.pds-dmix>div svg{grid-row:1/3;align-self:start;margin-top:2px}
+.pds-dmix>div b{font:900 14.5px/1.45 var(--f-h)}
+.pds-dmix>div span{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.82)}
+.pds-dmix>i{position:relative;display:flex;justify-content:center;height:0;border-top:1px solid rgba(255,255,255,.3);font-style:normal}
+.pds-dmix>i span{position:absolute;top:-12px;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);border:1px solid rgba(255,255,255,.5);font:700 15px/1 var(--f-en);color:#fff}
+.pds-dmix__end{display:flex;flex-wrap:wrap;margin:6px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);font:900 15px/1.6 var(--f-h)}
+.pds-dmix__end strong{font-weight:900}
+/* 環境への取り組み（SP）：見出し＋本文の2段。右にCO₂と葉のビジュアル（カード幅の約27%、画面幅に合わせて拡大） */
+.pds-env{display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,27%,200px);grid-template-rows:auto auto 1fr;align-items:stretch;margin-top:24px;padding:0;background:#fff;color:var(--navy);border-top:3px solid var(--red)}
+.pds-env>:not(.pds-env__co2){grid-column:1;padding-inline:clamp(16px,4.4vw,32px) clamp(14px,3.6vw,28px)}
+.pds-env__k{grid-row:1;display:flex;align-items:center;gap:8px;margin:0;padding-top:clamp(16px,4.2vw,30px);white-space:nowrap;font:600 10.5px/1.3 var(--f-en);letter-spacing:.14em;color:var(--red)}
+.pds-env__k i{flex:none;width:14px;height:2px;background:var(--red)}
+.pds-env__h{grid-row:2;margin:10px 0 0;font:900 clamp(16px,calc(3.4vw + 4px),21px)/1.55 var(--f-h);text-wrap:balance}
+.pds-env__t{grid-row:3;margin:8px 0 0;padding-bottom:clamp(18px,4.4vw,32px);font-size:clamp(13px,calc(1.4vw + 8.5px),15px);line-height:1.85;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.pds-env__co2{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,12px);background:var(--off);border-left:1px solid var(--line);font:700 clamp(28px,8.4vw,60px)/1 var(--f-en);color:var(--navy)}
+.pds-env__co2 small{font-size:.48em}
+.pds-env__co2 svg{width:clamp(22px,5.4vw,40px);height:clamp(22px,5.4vw,40px)}
+/* 320〜374px：文章の読みやすさを優先し、ビジュアルを少し小さくして見出しを2行に収める */
+@media (max-width:374px){
+  .pds-env{grid-template-columns:minmax(0,1fr) 72px}
+  .pds-env>:not(.pds-env__co2){padding-inline:14px 12px}
+  .pds-env__k{gap:6px;font-size:10px;letter-spacing:.12em}
+  .pds-env__k i{width:12px}
+  .pds-env__h{font-size:15px}
+  .pds-env__co2{font-size:26px}
+}
+.pds-env sub{font-size:.7em;vertical-align:baseline;position:relative;top:.15em}
+
+/* ---------- 7. 05 CASE STUDY ---------- */
+.pds-casek{margin:0;padding-top:10px;border-top:2px solid var(--navy);font:700 14px/1 var(--f-en);letter-spacing:.12em;color:var(--red)}
+.pds-case1{margin-top:18px}
+.pds-case__row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+.pds-case__ph{aspect-ratio:1/1}
+.pds-case__client{margin:0;font-size:12px;font-weight:700;line-height:1.5;color:var(--ink2)}
+.pds-case__h{margin:4px 0 0;font:900 15.5px/1.55 var(--f-h)}
+.pds-case__acc{margin-top:12px}
+.pds-case__acc .pds-acc__body p{font-size:13.5px}
+.pds-kpi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.pds-kpi3>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 12px;text-align:center}
+.pds-kpi3>div+div{border-left:1px solid var(--line)}
+.pds-kpi3 dt{min-height:2.8em;display:flex;align-items:center;font-size:11px;font-weight:700;line-height:1.4;color:var(--ink2);word-break:keep-all}
+.pds-kpi3 dd{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pds-kpi3__v{display:flex;align-items:baseline;white-space:nowrap;color:var(--red)}
+.pds-kpi3 .pds-n{font-size:clamp(50px,16vw,66px);line-height:.85;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pds-kpi3__p{font:700 clamp(20px,6vw,26px)/1 var(--f-en);margin-left:1px}
+.pds-kpi3__u{padding:2px 8px;border:1px solid var(--navy);font:700 12px/1.4 var(--f-h);color:var(--navy)}
+/* CASE 01：事例写真（2026-12-17）。SPの正方形の枠では、スマートフォンと端末の連携が見える位置に合わせる */
+.pds-case__ph img{object-position:30% 50%}
+/* CASE 02：写真・ロゴなし。オフホワイトの面に、CASE番号 → 企業名 → 見出し → 説明 → 詳細リンク（上の線はCASE 01と同じ紺2px） */
+.pds-case2{margin-top:26px;padding:0 16px 20px;background:var(--off);border-top:2px solid var(--navy)}
+.pds-case2 .pds-casek{padding-top:16px;border-top:0}
+.pds-case2 .pds-case__client{margin-top:12px}
+.pds-case2 .pds-case__h{text-wrap:balance}
+.pds-case2__t{margin:12px 0 0;font-size:13.5px;line-height:1.85;color:var(--ink2)}
+.pds-case2 .pds-tlink{margin-top:6px}
+
+/* ---------- 8. 06 SUPPORT SCOPE ---------- */
+.pds-forms{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--navy)}
+.pds-forms li{display:grid;grid-template-columns:36px minmax(0,1fr) 30px;column-gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pds-forms__n{font:700 28px/1 var(--f-en);color:var(--red)}
+.pds-forms h3{margin:0 0 6px;font:900 15px/1.5 var(--f-h)}
+.pds-forms p{margin:4px 0 8px;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.pds-forms .pds-tag{font-size:12.5px;font-weight:700;padding:4px 10px}
+.pds-forms__ico{align-self:center}
+.pds-noco{margin-top:16px;text-align:center}
+.pds-noco__h{margin:0;font:900 16.5px/1.65 var(--f-h)}
+.pds-noco__t{margin:4px 0 0;font-size:13px;line-height:1.75;color:var(--ink2)}
+.pds-noco .pds-btn{margin-top:14px;text-align:left}
+.pds-tovehicle{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.pds-tovehicle p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.pds-tovehicle p b{display:block;font:700 13.5px/1.5 var(--f-h);color:var(--navy)}
+.pds-tovehicle__btn{display:flex;align-items:center;gap:8px;justify-content:flex-start;margin-top:10px;min-height:52px;padding:6px 14px;font-size:13px;line-height:1.45}
+.pds-tovehicle__btn>span:nth-of-type(2){flex:1}
+.pds-tovehicle__n{font:700 22px/1 var(--f-en);color:var(--red)}
+
+/* ---------- 9. 07 IMPROVEMENT PROCESS：点線のタイムライン ---------- */
+.pds-pline{position:relative;margin-top:16px;--p:0}
+.pds-pline__lane{position:absolute;left:21px;top:0;bottom:0;width:2px}
+.pds-pline__line,.pds-pline__prog{position:absolute;left:0;top:14px;bottom:14px;width:2px}
+.pds-pline__line{background:repeating-linear-gradient(180deg,rgba(32,35,55,.28) 0 2px,transparent 2px 7px)}
+.pds-pline__prog{background:repeating-linear-gradient(180deg,var(--red) 0 2px,transparent 2px 7px);transform-origin:top;transform:scaleY(var(--p))}
+.pds-pline__steps{position:relative;list-style:none;margin:0;padding:0}
+.pds-pline__steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;min-height:66px;padding:5px 0}
+.pds-pline__n{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--navy);border-radius:50%;background:#fff;font:700 18px/1 var(--f-en);color:var(--red);transition:border-color .3s}
+.pds-pline__steps li.is-on .pds-pline__n{border-color:var(--red)}
+.pds-pline__steps h3{margin:0;font:900 15px/1.45 var(--f-h)}
+.pds-pline__steps p{margin:2px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.pds-hear{margin-top:16px;padding:14px 14px 16px;background:var(--off);border-top:2px solid var(--navy)}
+.pds-hear__h{display:flex;align-items:center;gap:8px;margin:0;font:900 15px/1.4 var(--f-h)}
+.pds-hear .pds-tags{margin-top:10px;gap:8px}
+.pds-hear .pds-tag{font-size:12.5px}
+.pds-hear__t{margin:10px 0 0;font-size:12.5px;font-weight:700;line-height:1.7}
+
+/* ---------- 10. 08 FAQ（PAGE 01・02の部品＋残りの質問の展開。PAGE 02から移植） ---------- */
+.pds--efficiency .pds-faq summary{font-size:14.5px}
+.pds--efficiency .pds-faq__rest{border-bottom:0!important}
+.pds--efficiency .pds-faq .pds-faq__restbtn{display:flex;justify-content:center;gap:10px;min-height:52px;font:700 13.5px/1 var(--f-b);color:var(--navy)}
+.pds--efficiency .pds-faq__rest[open]>.pds-faq__restbtn{display:none}
+.pds--efficiency .pds-faq__rest .pds-faq__restbtn .pds-pm{width:28px;height:28px}
+.pds--efficiency .pds-faq__restbody>details:last-child{border-bottom:1px solid var(--line)}
+
+/* ---------- 11. 09 CONTACT（PAGE 02の最終調整版を移植） ---------- */
+/* CONTACT（SP）：PAGE 02と同じ余白・ステッカー */
+@media (max-width:767px){.pds--efficiency .pds-contact{padding-top:78px;padding-bottom:56px}.pds-contact .pds-esticker{top:-56px;right:16px;width:76px;height:76px}}
+.pds-esticker{position:absolute;right:16px;top:-56px;width:76px;height:76px;background:#fff;transform:rotate(10deg)}
+.pds-esticker>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.pds-ect__h2{white-space:normal}
+.pds-ect__ok{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:12.5px;font-weight:700;line-height:1.5}
+.pds--efficiency .pds-contact__txt{text-wrap:pretty}
+/* ほかのページへの導線：PAGE 02（pds-vehicle.css）と同じ */
+.pds-xlinks{margin-top:22px;border-top:2px solid #fff}
+.pds-xlinks a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.45);color:#fff;text-decoration:none}
+.pds-xlinks b{display:block;font:700 15px/1.45 var(--f-h)}
+.pds-xlinks small{display:block;margin-top:2px;font-size:12px;opacity:.9}
+.pds-xlinks .pds-circle{flex:none}
+
+/* ---------- 12. 追従CTA＋目次（PAGE 02から移植） ---------- */
+.pds--efficiency .pds-vsticky{grid-template-columns:60px minmax(0,1fr)}
+.pds--efficiency .pds-vsticky .pds-btn{font-size:14px;padding:0 14px 0 16px}
+.pds-toc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:0;border:1.5px solid var(--navy);border-radius:2px;background:#fff;color:var(--navy);font:700 10.5px/1 var(--f-b);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pds-toc{position:fixed;inset:0;z-index:70}
+.pds-toc[hidden]{display:none}
+.pds-toc__scrim{position:absolute;inset:0;background:rgba(18,20,35,.5);opacity:0;transition:opacity .25s ease}
+.pds-toc__sheet{position:absolute;left:0;right:0;bottom:0;max-height:min(82vh,640px);overflow-y:auto;overscroll-behavior:contain;padding:8px var(--pad) calc(16px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--navy);transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);outline:0}
+.pds-toc.is-open .pds-toc__scrim{opacity:1}
+.pds-toc.is-open .pds-toc__sheet{transform:none}
+.pds-toc__grip{display:block;width:40px;height:4px;margin:0 auto 6px;border-radius:2px;background:rgba(32,35,55,.2)}
+.pds-toc__hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pds-toc__h{margin:0;display:flex;flex-direction:column;gap:3px;font:900 15px/1.3 var(--f-h)}
+.pds-toc__h small{font:600 10.5px/1 var(--f-en);letter-spacing:.16em;color:var(--red)}
+.pds-toc__x{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--navy);cursor:pointer}
+.pds-toc__list{list-style:none;margin:8px 0 0;padding:0;border-top:2px solid var(--navy)}
+.pds-toc__list a{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 24px 0 0;border-bottom:1px solid var(--line);font:700 14px/1.4 var(--f-h);text-decoration:none}
+.pds-toc__list b{width:24px;font:700 17px/1 var(--f-en);color:rgba(32,35,55,.4)}
+.pds-toc__list a::after{content:"";position:absolute;right:6px;top:50%;width:6px;height:6px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.5}
+.pds-toc__list a[aria-current="location"]{color:var(--red)}
+.pds-toc__list a[aria-current="location"] b{color:var(--red)}
+.pds-toc__list a[aria-current="location"]::before{content:"表示中";position:absolute;right:22px;padding:2px 6px;background:var(--red);color:#fff;font:700 10px/1.4 var(--f-b);border-radius:2px}
+
+/* ---------- 13. 動き（理解を助けるものだけ。最初から見えている要素は動かさない） ---------- */
+/* お悩みの行：控えめなスライドイン（pds.js の data-pds-slide を利用し、横ではなく下から） */
+.pds--efficiency.pds-js .pds-chg__item.pds-wait{opacity:0;transform:translateY(16px)}
+.pds--efficiency.pds-js .pds-chg__item.is-in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--d,0) * 90ms)}
+/* 実績の数値：表示時に短く数え上げ（HTMLは最終値。JSで一時的に書き換え） */
+
+/* ---------- 14. 320px前後 ---------- */
+@media (max-width:359px){
+  .pds-efv__h1{--h1:23px}
+  .pds-chg{gap:8px}
+  .pds-chg__q{font-size:12.5px;padding:5px 6px}
+  .pds-ba__pts button{font-size:9.5px;padding:6px 1px}
+  .pds-kpi3 dt{font-size:10px}
+  .pds-chg .pds-iss-link{font-size:11px}
+  .pds-s26__n .pds-n{font-size:46px}
+  .pds-tnav span{font-size:10px}
+  .pds-ba__list p{font-size:13px}
+  .pds-ba__list p b{width:46px;font-size:11px}
+  .pds-dmix>div span{font-size:11.5px}
+  .pds-dfeat li{padding-top:10px;padding-bottom:10px}
+  .pds-dfeat li:nth-child(even){padding-left:10px}
+  .pds-forms li{grid-template-columns:34px minmax(0,1fr) 26px;column-gap:8px}
+  .pds--efficiency .pds-vsticky{grid-template-columns:54px minmax(0,1fr)}
+  .pds--efficiency .pds-vsticky .pds-btn{font-size:12px;padding:0 10px 0 12px}
+  .pds-tovehicle__btn{font-size:12px;padding:6px 10px}
+}
+
+/* ---------- 15. 動きを減らす設定 ---------- */
+@media (prefers-reduced-motion:reduce){
+  .pds-pline{--p:1!important}
+  .pds-toc__sheet,.pds-toc__scrim,.pds-ba__canvas,.pds-ba__img,.pds-ba__pin,.pds-ba__mini i{transition:none!important}
+  .pds-ecol__route{animation:none!important}
+  .pds-dzoom{transition:none}
+}

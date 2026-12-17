@@ -1,0 +1,495 @@
+/* =========================================================
+   PAL 配送サービスサイト  PAGE 02「配送車両・委託先確保」タブレット・PC版
+   - 768px以上で適用（<link media="(min-width:768px)">＋各ルールも @media で限定）
+   - 読み込み順：pds.css → pds-vehicle.css（SP）→ pds-pc.css（PAGE 01と共通）→ このファイル
+   - デザイン基準：Figma最終版（フレーム幅1440px／左右余白80px／コンテンツ幅1280px）
+   - ブレークポイント：768〜1023px タブレット／1024〜1279px コンパクトPC／1280px〜 PC
+   - SPのレイアウト（pds-vehicle.css）を土台に、配置だけを上書きする
+   ========================================================= */
+
+/* ---------- 0. 共通（768px〜） ---------- */
+@media (min-width:768px){
+  /* セクションの表示順：PCはFigmaどおり「FV → GROWTH → 保有車両・対応エリア・配送条件 → …」
+     （HTMLの順番はSPの順。GROWTHにはリンク等のフォーカス対象がないため、キーボード操作の順序は変わらない） */
+  .pds--vehicle main{display:flex;flex-direction:column}
+  .pds--vehicle #fv{order:-2}
+  .pds--vehicle #growth{order:-1}
+  .pds-toc__list{display:flex;flex-direction:column}
+  .pds-toc__grow{order:-1}
+  .pds--vehicle .pds-sec>.pds-in{position:relative}
+  .pds--vehicle .pds-lead{font-size:16px}
+  .pds--vehicle .pds-h2{font-size:var(--h2)}
+  /* 背景：Figmaの順番（FV オフホワイト／GROWTH 白／車両・条件 オフホワイト／サービス 白／…） */
+  .pds-cond{background:var(--off)}
+  .pds-grow{background:#fff}
+  /* 見出し＋リード（1024px〜で左右） */
+  .pds--vehicle .pds-head2>div>.pds-h2{margin:0}
+  /* 背景英字（PAGE 01と同じマーキー。位置だけページ固有） */
+  .pds-cond__word{top:clamp(40px,5vw,72px)}
+  .pds-types__word{top:clamp(40px,5vw,72px)}
+  .pds-use__word{top:clamp(30px,4vw,56px);color:#fff;opacity:.05}
+  /* 小見出し（英字＋日本語） */
+  .pds--vehicle .pds-vh3{flex-direction:column;align-items:flex-start;gap:12px;margin:0;font-size:clamp(24px,1.95vw,28px)}
+  .pds--vehicle .pds-vh3 span{font-size:13px}
+  .pds-js .pds-seg-wrap .pds-vh3{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  /* 写真のホバー（PAGE 01と同じ3%） */
+  .pds-tcard__ph img,.pds-vrow__ph img,.pds-fleet__ph img{transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+  .pds-tcard__ph:hover img,.pds-vrow__ph:hover img,.pds-fleet__ph:hover img{transform:scale(1.03)}
+  /* 仮の画像枠 */
+  .pds-slot-ph{background:#E4E5EA}
+}
+@media (min-width:1024px){
+  .pds--vehicle .pds-head2{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,4.44vw,64px);align-items:end}
+  .pds--vehicle .pds-head2>.pds-lead,.pds--vehicle .pds-head2>.pds-use__lead{margin:0;max-width:none}
+}
+
+/* ---------- 1. ヘッダー：PAGE 01と共通（pds-pc.css）。メニューの表示中ラベル ---------- */
+@media (min-width:768px){
+  .pds--vehicle .pds-menu__item[aria-current]{grid-template-columns:44px 48px minmax(0,1fr) auto}
+}
+
+/* ---------- 2. FV ---------- */
+@media (min-width:768px){
+  .pds-vfv{padding:0 0 clamp(48px,4.44vw,64px)}
+  .pds-vfv>.pds-vfv__roadw{position:absolute;left:0;bottom:0;width:min(62%,900px);height:100%;pointer-events:none}
+  .pds-vfv__in{padding-top:clamp(16px,2vw,28px)}
+  .pds-crumb ol{padding-top:8px;font-size:13px}
+  .pds-vid{gap:18px;max-width:484px;margin-top:22px;padding-top:24px}
+  .pds-vid__num{font-size:clamp(52px,4.44vw,64px)}
+  .pds-vid__ico{width:62px;padding-left:18px}
+  .pds-vid__ico{height:auto}
+  .pds-vid__txt{gap:6px}
+  .pds-vid__txt small{font-size:13px}
+  .pds-vid__txt b{font-size:clamp(22px,1.8vw,26px)}
+  .pds-vfv__h1{--h1:clamp(40px,3.75vw,54px);margin-top:clamp(32px,3.06vw,44px)}
+  .pds-vfv__lead{max-width:34em;margin-top:clamp(28px,2.78vw,40px);font-size:15px;line-height:1.95;font-weight:400;color:var(--ink2)}
+  .pds-vfv__lead .pds-wide{display:inline!important}
+  .pds-vfv__lead .pds-wide::before{content:"\A";white-space:pre}
+  .pds-vbubble{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:12px 20px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;text-decoration:none;transition:border-color .2s}
+  .pds-vbubble:hover{border-color:var(--navy)}
+  .pds-vfv__cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+  .pds-vfv__cta .pds-btn{min-height:60px;padding:0 26px 0 30px;font-size:15px;gap:22px}
+  .pds-vfv__cta .pds-btn--s{background:transparent}
+  .pds-vfv__cta .pds-btn--s:hover{background:var(--navy)}
+  /* 写真：タブレットは本文の下に右端まで */
+  .pds-vfv__visual{margin:40px 0 0 var(--gut);height:clamp(300px,44vw,440px)}
+  .pds-vfv__ph img{object-position:50% 55%}
+  .pds-vfv .pds-vsticker{left:auto;right:28px;top:-56px;width:112px;height:112px}
+  /* 4項目＋INDEX（Figmaの横帯） */
+  .pds-vkpi{display:grid;grid-template-columns:minmax(0,1fr);margin-top:32px;background:#fff;border:1px solid var(--navy);position:relative;z-index:2}
+  .pds-tiles{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border:0}
+  .pds-tiles li{border:0!important}
+  .pds-tiles li+li{border-left:1px solid var(--line)!important}
+  .pds-tile{gap:14px;min-height:clamp(128px,10.8vw,155px);padding:clamp(18px,2vw,30px) clamp(14px,1.8vw,26px)}
+  .pds-tile i{display:none}
+  .pds-tile:hover{background:#FBF4F5}
+  .pds-tile__k{gap:8px;font-size:13px}
+  .pds-tile__k svg{width:18px;height:18px}
+  .pds-tile__v b{font-size:clamp(22px,2vw,28px)}
+  .pds-tile__v .pds-tile__jp{font-size:clamp(20px,1.95vw,28px)}
+  .pds-tile__v b.pds-n{font-size:clamp(32px,3.06vw,44px)}
+  .pds-tile__v small{font-size:clamp(12px,1vw,14px)}
+  .pds-vindex{display:flex;align-items:center;flex-wrap:wrap;gap:4px 28px;padding:14px clamp(18px,2vw,30px);background:var(--navy);color:#fff}
+  .pds-vindex p{display:flex;align-items:center;gap:10px;margin:0;font:600 12px/1 var(--f-en);letter-spacing:.16em}
+  .pds-vindex p i{display:block;width:18px;height:2px;background:var(--red)}
+  .pds-vindex a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+  .pds-vindex a svg{transition:transform .25s}
+  .pds-vindex a:hover svg{transform:translateY(3px)}
+  .pds-vindex a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+  .pds-vfv>.pds-motion{position:absolute;right:var(--gut);bottom:14px}
+}
+@media (min-width:1024px){
+  .pds-vfv{padding-bottom:64px}
+  .pds-vfv__in{width:55.56%;padding-right:clamp(24px,3vw,48px)}
+  .pds-vfv>.pds-vfv__visual{position:absolute;top:0;right:0;left:55.56%;height:calc(100% - 155px);margin:0}
+  .pds-vfv .pds-vsticker{left:-62px;right:auto;top:clamp(48px,4.4vw,64px);width:clamp(104px,8.6vw,124px);height:clamp(104px,8.6vw,124px)}
+  .pds-vfv .pds-in:has(.pds-vkpi){position:relative;z-index:2}
+  .pds-vkpi{grid-template-columns:minmax(0,4fr) minmax(0,1.08fr);margin-top:clamp(44px,4.17vw,60px)}
+  .pds-vindex{flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:16px clamp(16px,1.9vw,28px)}
+  .pds-vindex p{margin-bottom:6px}
+  .pds-vindex a{min-height:0;padding:7px 0;font-size:clamp(12.5px,1vw,14px)}
+  .pds-vindex a+a{border-top:1px solid rgba(255,255,255,.14)}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .pds-vfv__cta{gap:12px}
+  .pds-vfv__cta .pds-btn{flex:1 1 auto;justify-content:space-between;white-space:nowrap;min-height:56px;padding:0 18px 0 20px;gap:12px;font-size:14px}
+  .pds-vbubble{font-size:13px}
+  .pds-tile__v{flex-wrap:nowrap}
+}
+
+/* ---------- 3. 01 GROWTH：2031年、100台体制へ ---------- */
+@media (min-width:768px){
+  .pds-grow__sub{margin-top:24px;font-size:clamp(17px,1.39vw,20px);word-break:auto-phrase}
+  .pds-grow .pds-lead{margin-top:16px;max-width:30em;font-size:15px}
+  .pds-bars{margin-top:48px}
+  .pds-bars figcaption{padding-bottom:16px;font-size:18px}
+  .pds-bars__lg{gap:8px;font-size:13px}
+  .pds-bars__lg i{width:22px;height:8px}
+  .pds-bars__lg i+i{margin-left:14px}
+  .pds-bars li{display:flex;align-items:center;gap:0;min-height:clamp(96px,8.33vw,120px)}
+  .pds-bars__y{flex:0 0 clamp(110px,9.7vw,140px);gap:8px;font-size:15px}
+  .pds-bars__y em{padding:2px 8px;font-size:12px}
+  .pds-bars__bar{height:clamp(44px,3.9vw,56px);width:calc(var(--v) * (100% - clamp(110px,9.7vw,140px)) * .74)}
+  .pds-bars__bar::after{left:14px;right:14px;height:3px;margin-top:-1.5px;background:repeating-linear-gradient(90deg,#fff 0 16px,transparent 16px 28px)}
+  .pds-bars__n{margin-left:18px;font-size:18px}
+  .pds-bars__n .pds-n{font-size:clamp(40px,3.33vw,48px)}
+  .pds-bars li:nth-child(2) .pds-bars__n .pds-n{font-size:clamp(46px,3.9vw,56px)}
+  .pds-bars li:nth-child(3) .pds-bars__n .pds-n{font-size:clamp(56px,5.28vw,76px)}
+  .pds-grow__facts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px;margin-top:48px}
+  .pds-grow__add{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:end;column-gap:4px;padding:20px 0 0;background:transparent;border-top:2px solid var(--navy);font-size:22px}
+  .pds-grow__add .pds-grow__k{grid-column:1/-1;margin:0 0 10px;font-size:14px}
+  .pds-grow__add .pds-n{font-size:clamp(72px,6.67vw,96px);line-height:.8;margin-right:0}
+  .pds-grow__s{align-self:center;margin:0 0 0 24px;padding-left:24px;border-left:1px solid var(--line);font-size:15px;line-height:1.6;word-break:keep-all}
+  .pds-grow .pds-ul--sm{color:inherit}
+  .pds-grow__base{margin:0;padding:0;background:transparent;border-top:0}
+  .pds-grow__base>.pds-grow__k{padding-bottom:16px;border-bottom:2px solid var(--navy);font-size:18px;gap:8px;color:var(--navy)}
+  .pds-grow__base>.pds-grow__k svg{width:18px;height:18px}
+  .pds-grow__base ul{gap:0;margin-top:0}
+  .pds-grow__base li{gap:6px;padding:22px 24px 8px 0}
+  .pds-grow__base li+li{padding-left:28px}
+  .pds-grow__base small{font-size:13px}
+  .pds-grow__base b{font-size:clamp(22px,1.95vw,28px)}
+  .pds-grow__base span{font-size:14px}
+  .pds-grow .pds-note{margin-top:20px;font-size:12px}
+}
+@media (min-width:1024px){
+  .pds-grow__in{display:grid;grid-template-columns:minmax(0,495fr) minmax(0,695fr);column-gap:clamp(48px,6.25vw,90px);grid-auto-rows:auto}
+  .pds-grow__in>.pds-label{grid-column:1;grid-row:1}
+  .pds-grow__in>.pds-h2{grid-column:1;grid-row:2}
+  .pds-grow__in>.pds-grow__sub{grid-column:1;grid-row:3}
+  .pds-grow__in>.pds-lead{grid-column:1;grid-row:4}
+  .pds-grow__in>.pds-bars{grid-column:2;grid-row:1/6;margin-top:0}
+  .pds-grow__facts{display:contents}
+  .pds-grow__add{grid-column:1;grid-row:6;align-self:start;margin-top:48px}
+  .pds-grow__base{grid-column:2;grid-row:6;margin-top:48px}
+  .pds-grow__in>.pds-note{grid-column:2;grid-row:7}
+}
+
+/* ---------- 4. 02 保有車両・対応エリア・配送条件（タブを使わず、Figmaどおりすべて表示） ---------- */
+@media (min-width:768px){
+  .pds-seg{display:none}
+  .pds-seg-wrap{display:contents}
+  .pds-seg__panel[hidden]{display:block}
+  .pds-seg__panel{padding-top:0}
+  .pds-cond__in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"label" "h2" "lead" "fleet" "area" "ch" "ct" "ask"}
+  .pds-cond__in>.pds-label{grid-area:label}
+  .pds-cond__in>.pds-h2{grid-area:h2}
+  .pds-cond__in>.pds-lead{grid-area:lead}
+  #cond-p3{grid-area:fleet;margin-top:clamp(56px,5.56vw,80px)}
+  #cond-p2{grid-area:area;margin-top:clamp(72px,6.94vw,100px)}
+  #cond-p1{display:contents}
+  #cond-p1>.pds-vh3{grid-area:ch;margin-top:clamp(72px,8.33vw,120px)}
+  #cond-p1>.pds-ctable{grid-area:ct;margin-top:32px}
+  .pds-ask{grid-area:ask}
+  /* 保有車両 */
+  #cond-p3>.pds-vh3{flex-direction:row;align-items:baseline;gap:20px}
+  .pds-fleet{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,2.36vw,34px);margin-top:20px;align-items:start}
+  .pds-fleet__card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ph ph" "name name" "k plan" "n plan";padding:0 0 clamp(24px,2.2vw,32px);border:1px solid var(--line);border-top:1px solid var(--line)}
+  .pds-fleet__card+.pds-fleet__card{margin-top:clamp(40px,7vw,102px)}
+  .pds-fleet__ph{grid-area:ph;aspect-ratio:auto;height:clamp(240px,28.1vw,405px)}
+  .pds-fleet__card+.pds-fleet__card .pds-fleet__ph{height:clamp(200px,20.8vw,300px)}
+  .pds-fleet p{padding:0 clamp(20px,2.5vw,36px)}
+  .pds-fleet__name{grid-area:name;margin-top:clamp(20px,2.2vw,32px)!important;font-size:clamp(20px,1.67vw,24px)}
+  .pds-fleet__k{grid-area:k;margin-top:16px!important;font-size:13px}
+  .pds-fleet__k .pds-chip{font-size:11px;padding:3px 7px}
+  .pds-fleet__n{grid-area:n;font-size:20px;padding-right:clamp(20px,2.5vw,36px)!important}
+  .pds-fleet__n .pds-n{font-size:clamp(64px,6.67vw,96px);line-height:.85}
+  .pds-fleet__plan{grid-area:plan;align-self:end;margin:16px 0 4px!important;padding:12px 0 0 clamp(20px,2.5vw,36px)!important;border-top:0;border-left:1px solid var(--line);font-size:clamp(13px,1.1vw,16px);line-height:1.5}
+  .pds-fleet__plan::before{content:"";display:block;width:84px;height:3px;margin-bottom:14px;background:linear-gradient(90deg,var(--red) 0 40px,transparent 40px 48px,var(--red) 48px 62px,transparent 62px 70px,var(--red) 70px 84px)}
+  .pds-fleet__plan .pds-chip{display:table;margin:0 0 10px;font-size:11px;padding:3px 7px}
+  .pds-fleet__plan .pds-n{font-size:clamp(30px,3.06vw,44px);line-height:1}
+  /* 車両設備 */
+  #cond-p3 .pds-equip__h{margin:clamp(56px,6.67vw,96px) 0 0;padding-top:clamp(32px,2.8vw,40px);border-top:1px solid rgba(32,35,55,.25);gap:12px;font-size:clamp(22px,1.95vw,28px);line-height:1.6}
+  #cond-p3 .pds-equip__h span{font-size:13px}
+  .pds-equip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border:0;background:#fff}
+  .pds-equip li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:clamp(24px,2.8vw,40px) clamp(18px,2vw,28px) clamp(28px,2.5vw,36px);border:0}
+  .pds-equip li+li{border-left:1px solid var(--line)}
+  .pds-equip svg{align-self:center;width:clamp(96px,8.33vw,120px);height:auto;margin-bottom:clamp(16px,2.2vw,32px)}
+  .pds-equip__n{font:700 15px/1 var(--f-en);font-style:normal;color:var(--red)}
+  .pds-equip b{font-size:clamp(15px,1.2vw,17px)}
+  .pds-equip span{font-size:13px;line-height:1.9}
+  /* 対応エリア */
+  #cond-p2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"map h3" "map txt" "map bases" "map .";column-gap:clamp(28px,3.26vw,47px);align-items:start}
+  #cond-p2>.pds-vh3{grid-area:h3}
+  .pds-area{display:contents}
+  .pds-area__mapw{grid-area:map;margin:0;padding:clamp(12px,1.4vw,20px);background:#fff;align-self:stretch;display:flex;align-items:center}
+  .pds-area__mapw svg{display:block;width:100%;height:auto}
+  .pds-area__txt{grid-area:txt;margin-top:24px}
+  .pds-area__catch{font-size:clamp(17px,1.39vw,20px)}
+  .pds-area__k{margin:28px 0 10px;font-size:13px}
+  .pds-prefs{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--navy)}
+  .pds-prefs li{min-height:clamp(56px,4.86vw,70px);background:#fff;border-bottom:1px solid var(--line);font-size:clamp(17px,1.39vw,20px)}
+  .pds-prefs li+li{border-left:1px solid var(--line)}
+  .pds-area.is-flash .pds-area__mapw{box-shadow:inset 0 0 0 3px #F3C4CB}
+  #cond-p2>.pds-bases-acc{grid-area:bases;margin-top:28px;border:0}
+  .pds-bases-acc>summary{min-height:0;padding-bottom:10px;border-bottom:2px solid var(--navy);font-size:13px;color:var(--ink2);cursor:default;pointer-events:none}
+  .pds-bases-acc>summary .pds-pm{display:none}
+  .pds-bases-acc .pds-acc__body{padding:18px 0 0}
+  .pds-bases{gap:0;font-size:14px;line-height:1.75;color:var(--ink2)}
+  .pds-bases li{position:relative;padding:0 16px 0 28px}
+  .pds-bases li+li{border-left:1px solid var(--line);padding-left:44px}
+  .pds-bases li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M11 20s7-6.5 7-11.5a7 7 0 1 0-14 0C4 13.5 11 20 11 20z' fill='none' stroke='%23202337' stroke-width='1.8'/%3E%3Ccircle cx='11' cy='8.5' r='2.5' fill='%23CF1230'/%3E%3C/svg%3E") no-repeat center/contain}
+  .pds-bases li+li::before{left:16px}
+  .pds-bases b{font-size:16px;margin-bottom:4px}
+  /* 配送条件表 */
+  .pds-ctable>div{grid-template-columns:clamp(150px,16.3vw,235px) minmax(0,1fr);gap:16px;padding:clamp(16px,1.5vw,22px) 0}
+  .pds-ctable dt{gap:12px;font-size:15px;color:var(--navy)}
+  .pds-ctable dt svg{width:18px;height:18px}
+  .pds-ctable dd{font-size:15px}
+  .pds-ctable .pds-big{font-size:clamp(30px,2.5vw,36px)}
+  .pds-temps{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 0}
+  .pds-temps>span{flex:0 0 auto;white-space:nowrap}
+  .pds-temps>span+span::before{content:"・";margin:0 6px;color:var(--navy)}
+  .pds-temps b{min-width:0;font-size:15px}
+  .pds-temps em{font-size:clamp(30px,2.5vw,36px)}
+  .pds-temps em small{font-size:15px}
+  .pds-temps>span>small{font-size:14px}
+  /* 相談ボックス（Figma：赤の枠・ボタンは塗り） */
+  .pds-ask{margin-top:32px;padding:clamp(24px,2.2vw,32px) clamp(20px,2.2vw,32px);border-color:var(--red)}
+  .pds-ask__h{font-size:16px}
+  .pds-ask__t{margin:10px 0 24px;font-size:13.5px}
+  .pds-ask .pds-tlink{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 24px 0 28px;background:var(--red);color:#fff;border-radius:2px;font-size:15px;transition:background-color .2s}
+  .pds-ask .pds-tlink span{border:0;padding:0}
+  .pds-ask .pds-tlink:hover{background:var(--red-dk);color:#fff}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .pds-equip li{padding-left:16px;padding-right:16px}
+  .pds-bases{grid-template-columns:minmax(0,1fr)}
+  .pds-bases li+li{border-left:0;padding-left:28px;margin-top:14px}
+  .pds-bases li+li::before{left:0}
+  .pds-ask{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+  .pds-ask__t{margin-bottom:0}
+  .pds-ask .pds-tlink{grid-column:2;grid-row:1/3}
+}
+@media (min-width:1024px){
+  .pds-cond__in{grid-template-columns:minmax(0,405fr) minmax(0,810fr);column-gap:clamp(40px,4.4vw,63px);grid-template-areas:"label label" "h2 h2" "lead lead" "fleet fleet" "area area" "ch ct" "ask ct" ". ct"}
+  #cond-p1>.pds-ctable{margin-top:clamp(72px,8.33vw,120px)}
+  #cond-p1>.pds-vh3{align-self:start}
+  .pds-ask{align-self:start}
+  #cond-p2{grid-template-columns:minmax(0,610fr) minmax(0,621fr)}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .pds-ctable>div{grid-template-columns:150px minmax(0,1fr)}
+  .pds-ctable dt{font-size:14px}
+}
+
+/* ---------- 5. 03 DELIVERY TYPES：4つのサービス（PCは左右交互・段差のある2列） ---------- */
+@media (min-width:768px){
+  .pds-types>.pds-head2{display:grid;gap:20px}
+  .pds-tcar{margin-top:clamp(48px,5vw,72px)}
+  .pds-tnav{margin:0 var(--gut)}
+  .pds-tnav button{flex-direction:row;align-items:center;gap:clamp(10px,1.1vw,16px);min-height:clamp(68px,6.25vw,90px);padding:0 clamp(10px,1.4vw,20px) 0 0;color:var(--navy)}
+  .pds-tnav button+button{padding-left:clamp(14px,1.8vw,24px)}
+  .pds-tnav b{font-size:clamp(30px,2.78vw,40px);color:var(--red)}
+  .pds-tnav span{font-size:clamp(13px,1.1vw,15px);letter-spacing:.02em}
+  .pds-tnav button[aria-current="true"]::after{display:none}
+  .pds-tnav button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+  .pds-tnav button+button::after{left:clamp(14px,1.8vw,24px)}
+  .pds-tnav button:hover::after{transform:scaleX(1)}
+  .pds-car__track{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6.1vw,88px);row-gap:clamp(64px,8vw,120px);overflow:visible;scroll-snap-type:none;padding:clamp(48px,6.25vw,90px) var(--gut) 0}
+  .pds-tcard{scroll-margin-top:calc(var(--hd) + 24px)}
+  .pds-tcard__ph{aspect-ratio:3/2}
+  .pds-tcard:nth-child(4n+2) .pds-tcard__ph,.pds-tcard:nth-child(4n+3) .pds-tcard__ph{aspect-ratio:16/9}
+  .pds-tcard__num{bottom:clamp(-44px,-3vw,-30px);padding:clamp(8px,1vw,14px) clamp(12px,1.4vw,20px) 0 0;font-size:clamp(64px,6.67vw,96px)}
+  .pds-tcard__en{display:flex;margin-top:clamp(48px,4.6vw,66px);font-size:15px}
+  .pds-tcard__en::before{width:28px}
+  .pds-tcard__h{margin-top:14px;font-size:clamp(22px,1.95vw,28px);line-height:1.6}
+  .pds-tcard__txt{margin-top:16px;font-size:15px;line-height:1.95}
+  .pds-tpeer{display:flex;gap:14px;margin:24px 0 0;padding:18px 22px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);font-size:14px;line-height:1.8;color:var(--ink2)}
+  .pds-tpeer svg{flex:none;margin-top:4px}
+  .pds-tpeer b{color:var(--navy)}
+  .pds-trouble{margin-top:24px;padding:4px clamp(20px,2vw,28px) 12px;background:var(--off);border:0}
+  .pds-trouble>summary{min-height:0;padding:20px 0 14px;border-bottom:1px solid var(--line);font-size:15px;cursor:default;pointer-events:none}
+  .pds-trouble>summary .pds-pm{display:none}
+  .pds-trouble .pds-acc__body{gap:0;padding:0}
+  .pds-trouble li{padding:14px 0;background:transparent;font-size:14px;color:var(--ink2)}
+  .pds-trouble li+li{border-top:1px solid var(--line)}
+  .pds-types__more{flex-direction:column;align-items:flex-start;gap:8px;margin:48px 0 0;padding:0;border:0}
+  .pds-types__more small{font-size:13px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .pds-tnav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pds-tnav button:nth-child(3){padding-left:0;border-left:0}
+  .pds-tnav button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .pds-tnav button:nth-child(3)::after{left:0}
+}
+@media (min-width:1024px){
+  /* 左の列（01・03）は写真を画面の左端まで、右の列（02・04）は右端まで。右の列は200px下げる（Figma） */
+  .pds-tcard:nth-child(odd) .pds-tcard__ph{margin-left:calc(var(--gut) * -1)}
+  .pds-tcard:nth-child(odd) .pds-tcard__num{left:var(--gut)}
+  .pds-tcard:nth-child(even) .pds-tcard__ph{margin-right:calc(var(--gut) * -1)}
+  .pds-tcard:nth-child(even){position:relative;top:clamp(120px,13.9vw,200px)}
+  .pds-types>.pds-in:last-child{position:relative}
+  .pds-types__more{position:relative;top:clamp(120px,13.9vw,200px);margin:40px 0 clamp(120px,13.9vw,200px) calc(50% + clamp(16px,3.05vw,44px))}
+}
+
+/* ---------- 6. 04 USE CASES：業種別のお悩み（PCは2枚を並べて表示） ---------- */
+@media (min-width:768px){
+  .pds-use__lead{margin:0;font-size:16px;line-height:1.9}
+  .pds-use .pds-head2{display:grid;gap:24px}
+  .pds-utabs{display:none}
+  .pds-utab-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3.33vw,48px);align-items:start;margin-top:clamp(48px,5.56vw,80px)}
+  .pds-voicecard{margin:0}
+  .pds-voicecard[hidden]{display:block}
+  .pds-voicecard+.pds-voicecard{margin-top:clamp(40px,6.1vw,88px)}
+  .pds-voicecard__h.pds-sr{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;display:flex;align-items:center;gap:14px;padding:clamp(18px,1.7vw,24px) clamp(22px,2.8vw,40px);border-bottom:2px solid var(--navy);font:900 clamp(17px,1.39vw,20px)/1.4 var(--f-h)}
+  .pds-voicecard__q{padding:clamp(24px,2.5vw,36px) clamp(22px,2.8vw,40px) clamp(28px,2.8vw,40px)}
+  .pds-voicecard__q>svg{width:36px;height:27px}
+  .pds-voicecard__q p{margin-top:14px;font-size:clamp(16px,1.39vw,20px);line-height:1.8}
+  .pds-voicecard__a{padding:clamp(22px,2vw,28px) clamp(22px,2.8vw,40px) clamp(26px,2.2vw,32px)}
+  .pds-voicecard__a::before{left:clamp(32px,3.5vw,50px);top:-40px;height:30px}
+  .pds-voicecard__a .pds-voicecard__ah{font-size:clamp(18px,1.53vw,22px)}
+  .pds-voicecard__a p{font-size:14px;line-height:1.85}
+}
+
+/* ---------- 7. 05 VALUE：写真と本文を左右交互に（Figma） ---------- */
+@media (min-width:768px){
+  .pds-val .pds-head2{display:grid;gap:24px}
+  .pds-vrows{list-style:none;margin:clamp(56px,6.25vw,90px) 0 0;padding:0}
+  .pds-vrow{display:grid;grid-template-columns:minmax(0,700fr) minmax(0,498fr);column-gap:clamp(32px,5.7vw,82px);align-items:start}
+  .pds-vrow+.pds-vrow{margin-top:clamp(64px,8.33vw,120px)}
+  .pds-vrow__ph{aspect-ratio:3/2;margin-left:calc(var(--gut) * -1)}
+  .pds-vrow--r{grid-template-columns:minmax(0,498fr) minmax(0,700fr)}
+  .pds-vrow--r .pds-vrow__ph{grid-column:2;grid-row:1;margin-left:0;margin-right:calc(var(--gut) * -1)}
+  .pds-vrow--r .pds-vrow__body{grid-column:1;grid-row:1}
+  .pds-vrow__body{padding-top:clamp(8px,4.2vw,60px)}
+  .pds-vrow__num{margin:0;font:700 clamp(64px,6.67vw,96px)/.85 var(--f-en);color:var(--red)}
+  .pds-vrow__h{margin:clamp(24px,2.8vw,40px) 0 0;font:900 clamp(22px,1.95vw,28px)/1.6 var(--f-h)}
+  .pds-vrow__txt{margin:20px 0 0;font-size:15px;line-height:1.95;color:var(--ink2)}
+  .pds-vrow__txt+.pds-vrow__txt{margin-top:14px}
+  .pds-vrow__more{margin:36px 0 0}
+  .pds-vrow__more .pds-btn{min-height:56px;font-size:14.5px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .pds-vrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pds-vrow__ph{aspect-ratio:4/3}
+}
+
+/* ---------- 8. 06 EXPERIENCE：配送実績 ---------- */
+@media (min-width:768px){
+  .pds-vexp .pds-head2{display:grid;gap:24px}
+  .pds-rec{grid-template-columns:minmax(0,703fr) minmax(0,501fr);grid-template-areas:"ph tag" "ph h3" "ph kpi" "acc spec";column-gap:clamp(32px,5.1vw,74px);margin-top:clamp(48px,5.56vw,80px);padding:0;background:transparent;border-top:0}
+  .pds-rec__ph{grid-area:ph;aspect-ratio:auto;min-height:clamp(320px,31.8vw,458px);margin-left:calc(var(--gut) * -1)}
+  .pds-rec__tag{grid-area:tag;margin:clamp(8px,1.2vw,18px) 0 0;font-size:12px}
+  .pds-rec__tag::before{width:22px}
+  .pds-rec__h{grid-area:h3;align-self:start;margin:16px 0 0;font-size:clamp(22px,1.81vw,26px);line-height:1.6}
+  .pds-rec__kpi{grid-area:kpi;align-self:end;margin-top:24px}
+  .pds-rec__kpi>div{padding:20px 0 22px}
+  .pds-rec__kpi>div+div{padding-left:clamp(16px,2vw,28px)}
+  .pds-rec__kpi dt{font-size:13px}
+  .pds-rec__kpi dd{margin-top:14px;font-size:18px}
+  .pds-rec__kpi .pds-n{font-size:clamp(60px,5.56vw,80px);line-height:.85}
+  .pds-rec__spec{grid-area:spec;grid-template-columns:minmax(0,1fr);margin-top:12px}
+  .pds-rec__spec>div{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;padding:12px 0}
+  .pds-rec__spec>div:nth-child(even){padding-left:0;border-left:0}
+  .pds-rec__spec dt{font-size:13px}
+  .pds-rec__spec dd{margin:0;font-size:14.5px;font-weight:500}
+  .pds-rec .pds-rec__acc{grid-area:acc;margin-top:28px}
+  .pds-rec__acc>summary{min-height:0;padding:0;font:700 18px/1.5 var(--f-h);cursor:default;pointer-events:none}
+  .pds-rec__acc>summary .pds-pm{display:none}
+  .pds-rec__acc .pds-acc__body{padding:10px 0 0}
+  .pds-rec__acc .pds-acc__body p{font-size:15px;line-height:1.95}
+  .pds-rec__cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(56px,6.67vw,96px);padding-top:clamp(28px,2.8vw,40px);border-top:1px solid var(--line)}
+  .pds-rec__cta p{margin:0;font:700 clamp(16px,1.25vw,18px)/1.6 var(--f-h)}
+  .pds-rec__cta .pds-btn{flex:none;min-height:60px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .pds-rec{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* ---------- 9. 07 FLOW：ご相談から配送開始まで ---------- */
+/* タブレット：縦の道路（SPの部品を拡大） */
+@media (min-width:768px) and (max-width:1023px){
+  .pds-road__pc{display:none}
+  .pds-road{margin-top:36px}
+  .pds-road__lane{width:60px}
+  .pds-road__line,.pds-road__prog{left:29px}
+  .pds-road__steps li{grid-template-columns:60px minmax(0,1fr);column-gap:24px;min-height:84px}
+  .pds-road__n{width:48px;height:48px;margin-left:6px;font-size:19px}
+  .pds-road__steps h3{font-size:17px}
+  .pds-road__steps p{font-size:14px}
+}
+@media (min-width:768px){
+  .pds-flowcta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center;margin-top:clamp(56px,6.94vw,100px);padding-top:clamp(36px,3.33vw,48px)}
+  .pds-flowcta__h{max-width:15.5em;font-size:clamp(20px,1.95vw,28px);line-height:1.6}
+  .pds-flowcta__t{margin-top:12px;font-size:14px}
+  .pds-flowcta__btns{margin:0;gap:14px}
+  .pds-flowcta__btns .pds-btn{justify-content:space-between;min-height:60px}
+  .pds-flowcta__btns .pds-btn--s{background:transparent}
+  .pds-flowcta__btns .pds-btn--s:hover{background:var(--navy)}
+}
+/* PC：横の道路（Figma）。道路の帯は画面の左端から右端まで、右端で上へカーブ */
+@media (min-width:1024px){
+  .pds-road{margin-top:clamp(72px,8vw,120px);--pp:0}
+  .pds-road__lane{display:none}
+  .pds-road__pc{position:absolute;left:calc(50% - 50vw);width:100vw;top:-108px;height:300px;pointer-events:none;overflow:visible}
+  .pds-road__pcprog{clip-path:inset(0 calc((1 - var(--pp)) * 100%) 0 0)}
+  .pds-road__steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(20px,2.8vw,40px);padding:0}
+  .pds-road__steps li{display:flex;flex-direction:column;align-items:flex-start;min-height:0;padding:0}
+  .pds-road__n{width:84px;height:84px;margin:0;border-width:2px;font-size:30px;transition:border-color .35s,background-color .35s,color .35s,transform .35s cubic-bezier(.2,.7,.3,1)}
+  .pds-road__steps li.is-on .pds-road__n{transform:scale(1.04)}
+  .pds-road__steps li>div{margin-top:clamp(36px,3.33vw,48px)}
+  .pds-road__steps h3{font-size:clamp(16px,1.39vw,20px);line-height:1.55}
+  .pds-road__steps p{margin-top:12px;font-size:14px;line-height:1.85}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .pds-road__n{width:72px;height:72px;font-size:26px}
+  .pds-road__pc{top:-114px}
+}
+
+/* ---------- 10. 08 FAQ（PAGE 01のFAQ部品：左に見出し・右に質問。7問すべて表示） ---------- */
+@media (min-width:768px){
+  .pds--vehicle .pds-faq summary{font-size:18px}
+  .pds-faq__rest>.pds-faq__restbtn{display:none}
+  .pds-faq__rest[open]>.pds-faq__restbtn{display:none}
+}
+
+/* ---------- 11. 09 CONTACT（PAGE 01と共通。吹き出し・ほかのページへの導線） ---------- */
+@media (min-width:768px){
+  .pds-contact .pds-vsticker>svg:last-child{width:100%;height:100%}
+  .pds-contact .pds-vsticker--w{right:calc(var(--gut) + 8px);top:-48px;width:clamp(116px,9.7vw,140px);height:clamp(116px,9.7vw,140px)}
+  .pds-vvoices{flex-wrap:wrap;gap:14px;margin:48px 0 0;padding:0;overflow:visible}
+  .pds-vvoices li{padding:12px 22px;border-width:2px;border-radius:28px 28px 28px 4px;font-size:17px}
+  .pds-vvoices li:nth-child(1){transform:rotate(-2deg)}
+  .pds-vvoices li:nth-child(2){transform:rotate(1.5deg) translateY(6px)}
+  .pds-vvoices li:nth-child(3){transform:rotate(-1deg)}
+  .pds-xlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(72px,8.33vw,120px);border-bottom:1px solid rgba(255,255,255,.45)}
+  .pds-xlinks a{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:20px;min-height:0;padding:26px 28px 26px 0;border-bottom:0;transition:background-color .2s}
+  .pds-xlinks a+a{padding-left:28px;border-left:1px solid rgba(255,255,255,.45)}
+  .pds-xlinks a:hover{background:rgba(255,255,255,.08)}
+  .pds-xlinks b{font-size:clamp(18px,1.39vw,20px)}
+  .pds-xlinks small{margin-top:6px;font-size:14px}
+  .pds-xlinks .pds-circle{width:48px;height:48px;transition:background-color .2s,color .2s}
+  .pds-xlinks a:hover .pds-circle{background:#fff;color:var(--red)}
+}
+
+/* ---------- 12. 追従CTA＋目次（タブレット） ---------- */
+@media (min-width:768px){
+  .pds-vsticky{grid-template-columns:60px minmax(0,520px);justify-content:center}
+  .pds-vsticky .pds-btn{width:100%}
+  .pds-toc__sheet{left:max(0px,calc(50% - 320px));right:max(0px,calc(50% - 320px))}
+}
+
+/* ---------- 13. 常時動く装飾（PAGE 01と同じ仕組み：画面内のセクションだけ再生／停止ボタン／動きを減らす設定で停止） ---------- */
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){
+  /* 円形ステッカー：文字の輪だけを約26秒で1周（中央の「365」とトラックは正立のまま） */
+  .pds-vfv .pds-sticker>svg:first-child{animation:pds-spin 26s linear infinite paused}
+  /* 道路の白い破線がゆっくり流れる（FVの斜めの道路・FLOWの横の道路） */
+  .pds-vfv .pds-roadline{animation:pds-vroad-fv 2.6s linear infinite paused}
+  .pds-flow .pds-roadline{animation:pds-vroad-flow 2.2s linear infinite paused}
+  .pds-run .pds-roadline{animation-play-state:running}
+  .pds-run.pds-vfv .pds-sticker>svg:first-child{animation-play-state:running}
+  html.pds-still .pds .pds-roadline{animation-play-state:paused!important}
+  /* FLOWの進捗（赤い破線）と番号の点灯 */
+  .pds-road__pcprog{transition:clip-path .15s linear}
+}
+@keyframes pds-vroad-fv{to{stroke-dashoffset:48}}
+@keyframes pds-vroad-flow{to{stroke-dashoffset:-42}}
+@media (min-width:768px) and (prefers-reduced-motion:reduce){
+  .pds-road{--pp:1!important}
+}
+
+/* ---------- 14. 印刷 ---------- */
+@media print{
+  .pds-seg__panel[hidden],.pds-voicecard[hidden]{display:block!important}
+}
